@@ -1,0 +1,44 @@
+{
+  "name": "the-united-indo-master-video-studio",
+  "version": "1.0.0",
+  "description": "Portable Master Remotion + GSAP Video Composition Studio for The United Indo (9:16 Video + 4:5 Thumbnail, 15% safe area, CapCut Selected Text subtitles, multi-track ducked audio)",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "private": true,
+  "dependencies": {
+    "@remotion/captions": "4.0.548",
+    "@remotion/cli": "4.0.548",
+    "@remotion/google-fonts": "4.0.548",
+    "@remotion/gsap": "4.0.548",
+    "@remotion/install-whisper-cpp": "4.0.548",
+    "@remotion/media": "4.0.548",
+    "@remotion/media-utils": "4.0.548",
+    "@remotion/shapes": "4.0.548",
+    "@remotion/transitions": "4.0.548",
+    "gsap": "^3.12.7",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/web": "0.0.166",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion bundle",
+    "typecheck": "tsc --noEmit",
+    "setup:whisper": "node scripts/setup-whisper.mjs",
+    "audio:align": "node scripts/align-audio.mjs",
+    "audio:bgm": "node scripts/generate-bgm.mjs",
+    "preset": "node scripts/use-preset.mjs",
+    "render": "remotion render TheUnitedIndoMaster out/video.mp4 --codec=h264 --crf=18",
+    "render:60": "remotion render TheUnitedIndoMaster out/video.mp4 --codec=h264 --crf=18 --props=./video-data.json",
+    "render:thumb": "remotion still TheUnitedIndoThumbnail out/thumbnail-4x5.png",
+    "render:all": "npm run render && npm run render:thumb",
+    "upgrade": "remotion upgrade"
+  }
+}

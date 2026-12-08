@@ -1,0 +1,393 @@
+import type { AvailabilityCategory } from "./theme";
+
+export type CameraMovementType =
+  | "orbit"
+  | "dolly-in"
+  | "dolly-out"
+  | "track-left"
+  | "track-right"
+  | "vertical-reveal"
+  | "perspective-arc"
+  | "push-through";
+
+export type EntryTransitionType =
+  | "none"
+  | "perspective-swing"
+  | "depth-wipe-left"
+  | "depth-wipe-right"
+  | "mask-reveal-up"
+  | "push-in-blur"
+  | "editorial-cut";
+
+export type ParallaxMotion =
+  | "dolly-in"
+  | "dolly-out"
+  | "pan-left"
+  | "pan-right"
+  | "arc-depth"
+  | "static";
+
+export type PhotoGrade =
+  | "cinema"
+  | "dark-tension"
+  | "crimson-drama"
+  | "triumph-warm"
+  | "hopeful-green"
+  | "ucl-night";
+
+export type CaptionWord = {
+  readonly word: string;
+  readonly startMs: number;
+  readonly endMs: number;
+};
+
+export type CaptionGroup = {
+  readonly id: number;
+  readonly text: string;
+  readonly startMs: number;
+  readonly endMs: number;
+  readonly words: readonly CaptionWord[];
+};
+
+export type SilenceSpan = {
+  readonly startMs: number;
+  readonly endMs: number;
+  readonly durationMs: number;
+};
+
+export type SfxCue = {
+  readonly id: string;
+  readonly src: string; // e.g. "audio/sfx/impact-deep.wav"
+  readonly atMs: number;
+  readonly volume?: number;
+};
+
+export type MatchupPillConfig = {
+  readonly homeName: string;
+  readonly homeCrest: string;
+  readonly awayName: string;
+  readonly awayCrest: string;
+  readonly separator?: string; // default "VS"
+};
+
+export type IntroSupportItem = {
+  readonly photo: string;
+  readonly tag: string;
+  readonly name: string;
+  readonly note: string;
+  readonly accentColor?: string;
+  readonly objectPosition?: string;
+};
+
+export type IntroConfig = {
+  readonly durationMs: number; // default 1500ms
+  readonly backdropImage?: string;
+  readonly heroPhoto: string;
+  readonly heroObjectPosition?: string;
+  readonly heroCaption?: string;
+  readonly heroCaptionColor?: string;
+  readonly alertCounter?: {
+    readonly value: string;
+    readonly line1: string;
+    readonly line2: string;
+  };
+  readonly competitionBadge?: {
+    readonly logo: string;
+    readonly label: string;
+  };
+  readonly supportStrip?: readonly IntroSupportItem[];
+  readonly matchupPill?: MatchupPillConfig;
+  readonly kicker: string;
+  readonly headlineLine1: string;
+  readonly headlineLine2: string;
+  readonly subheadline?: string;
+};
+
+export type OutroSubject = {
+  readonly name: string;
+  readonly tag: string;
+  readonly photo: string;
+  readonly objectPosition?: string;
+  readonly accentColor?: string;
+  readonly isCenter?: boolean;
+};
+
+export type OutroConfig = {
+  readonly backdropImage?: string;
+  readonly matchupPill?: MatchupPillConfig;
+  readonly subjects: readonly OutroSubject[];
+  readonly questionKicker: string;
+  readonly questionTitle: string;
+  readonly ctaText: string; // e.g. "TULIS DI KOLOM KOMENTAR!"
+  readonly ctaDelaySec?: number;
+  readonly followText: string; // e.g. "FOLLOW THE UNITED INDO"
+  readonly followDelaySec?: number;
+};
+
+export type PlayerCardData = {
+  readonly id: string;
+  readonly name: string;
+  readonly shortName?: string;
+  readonly number: string;
+  readonly position: string;
+  readonly category: AvailabilityCategory;
+  readonly statusLabel: string;
+  readonly detail: string;
+  readonly subTag?: string;
+  readonly photo: string;
+  readonly objectPosition?: string;
+};
+
+export type PlayerRatingData = {
+  readonly name: string;
+  readonly shirtNumber: string;
+  readonly roleLabel: string;
+  readonly rating: number | null;
+  readonly potm?: boolean;
+  readonly standout?: boolean;
+  readonly photo: string;
+  readonly secondaryPhoto?: string;
+  readonly isMatchAction?: boolean;
+  readonly objectPosition?: string;
+  readonly minuteOn?: number;
+  readonly note?: string;
+  readonly yellowCard?: boolean;
+  readonly yellowCardAtSec?: number;
+  readonly highlightTag: string;
+  readonly summaryNote: string;
+  readonly miniStats?: ReadonlyArray<{
+    readonly value: string;
+    readonly label: string;
+    readonly revealAtSec: number;
+    readonly accent?: string;
+  }>;
+};
+
+export type TacticalMarker = {
+  readonly id: string;
+  readonly label: string;
+  readonly role: string;
+  readonly x: number; // 0..100%
+  readonly y: number; // 0..100%
+  readonly status: "available" | "concern" | "out";
+};
+
+export type BaseSceneConfig = {
+  readonly id: string;
+  readonly name: string;
+  readonly startMs: number;
+  readonly endMs: number;
+  readonly cuePhrase?: string; // optional phrase for scripts/align-audio.mjs
+  readonly backdrop?: string;
+  readonly backdropMotion?: ParallaxMotion;
+  readonly backdropGrade?: PhotoGrade;
+  readonly cameraMovement?: CameraMovementType;
+  readonly cameraEntry?: EntryTransitionType;
+  readonly sfx?: string; // optional auto-triggered SFX on scene start
+  readonly sfxVolume?: number;
+};
+
+export type HeroStoryScene = BaseSceneConfig & {
+  readonly type: "hero-story";
+  readonly badge?: string;
+  readonly badgeAccent?: string;
+  readonly scoreboard?: {
+    readonly homeName: string;
+    readonly homeCrest: string;
+    readonly awayName: string;
+    readonly awayCrest: string;
+    readonly centerLabel: string;
+    readonly subtitle?: string;
+    readonly subtitleLogo?: string;
+  };
+  readonly photo: string;
+  readonly photoObjectPosition?: string;
+  readonly secondaryPhoto?: string;
+  readonly secondaryPhotoObjectPosition?: string;
+  readonly secondaryWipeAtSec?: number;
+  readonly headlineLines?: ReadonlyArray<{
+    readonly text: string;
+    readonly color?: string;
+    readonly size?: number;
+  }>;
+  readonly alertBanner?: {
+    readonly kicker: string;
+    readonly title: string;
+    readonly accentColor?: string;
+    readonly revealAtSec?: number;
+  };
+};
+
+export type BigStatScene = BaseSceneConfig & {
+  readonly type: "big-stat";
+  readonly badge: string;
+  readonly badgeAccent?: string;
+  readonly statValue: string;
+  readonly statLabel: string;
+  readonly statSubLabel?: string;
+  readonly photo?: string;
+  readonly photoObjectPosition?: string;
+  readonly captionPill?: string;
+};
+
+export type PlayerSpotlightScene = BaseSceneConfig & {
+  readonly type: "player-spotlight";
+  readonly direction?: "left" | "right" | "up";
+  readonly badgeHeader?: string;
+  readonly extraCrest?: string;
+  readonly extraCrestLabel?: string;
+  readonly player: PlayerCardData;
+};
+
+export type PlayerGridScene = BaseSceneConfig & {
+  readonly type: "player-grid";
+  readonly headerBadge: string;
+  readonly titleLine1: string;
+  readonly titleLine2: string;
+  readonly accentColor: string;
+  readonly layout: "three-col" | "two-by-two" | "two-col";
+  readonly footerNote?: string;
+  readonly items: ReadonlyArray<{
+    readonly player: PlayerCardData;
+    readonly revealAtSec: number;
+  }>;
+};
+
+export type PlayerRatingScene = BaseSceneConfig & {
+  readonly type: "player-rating";
+  readonly sectionTitle: string;
+  readonly indexInSection: number;
+  readonly totalInSection: number;
+  readonly heroMode?: boolean;
+  readonly transitionDirection?: "left" | "right" | "up";
+  readonly scoreBadge?: {
+    readonly homeCrest: string;
+    readonly awayCrest: string;
+    readonly homeScore: number;
+    readonly awayScore: number;
+    readonly highlightSide?: "home" | "away";
+  };
+  readonly player: PlayerRatingData;
+};
+
+export type NewsQuoteScene = BaseSceneConfig & {
+  readonly type: "news-quote";
+  readonly badge?: string;
+  readonly sourceLabel: string;
+  readonly dateLabel: string;
+  readonly kicker: string;
+  readonly headline: string;
+  readonly summary: string;
+  readonly subjectPhoto?: string;
+  readonly subjectObjectPosition?: string;
+};
+
+export type PlayerStatsScene = BaseSceneConfig & {
+  readonly type: "player-stats";
+  readonly matchLabel: string;
+  readonly playerTitle: string;
+  readonly roleBadge: string;
+  readonly stats: ReadonlyArray<{
+    readonly value: number;
+    readonly suffix?: string;
+    readonly label: string;
+    readonly sublabel: string;
+    readonly revealAtSec: number;
+    readonly accent: string;
+    readonly highlight?: boolean;
+  }>;
+};
+
+export type TacticalPitchScene = BaseSceneConfig & {
+  readonly type: "tactical-pitch";
+  readonly headerBadge: string;
+  readonly titleLine1: string;
+  readonly titleLine2: string;
+  readonly subtitleNote?: string;
+  readonly markers: readonly TacticalMarker[];
+};
+
+export type MatchFixtureScene = BaseSceneConfig & {
+  readonly type: "match-fixture";
+  readonly headerBadge?: string;
+  readonly competition: string;
+  readonly competitionLogo: string;
+  readonly matchday: string;
+  readonly homeName: string;
+  readonly homeCrest: string;
+  readonly awayName: string;
+  readonly awayCrest: string;
+  readonly dateIndonesia: string;
+  readonly kickoffWib: string;
+  readonly venue: string;
+  readonly bottomQuestion?: string;
+};
+
+export type ScoreboardStoryScene = BaseSceneConfig & {
+  readonly type: "scoreboard-story";
+  readonly badge?: string;
+  readonly statusLabel: string;
+  readonly dateLabel?: string;
+  readonly venueLabel?: string;
+  readonly home: {
+    readonly code: string;
+    readonly name: string;
+    readonly primaryColor: string;
+    readonly secondaryColor: string;
+    readonly crest?: string;
+  };
+  readonly away: {
+    readonly code: string;
+    readonly name: string;
+    readonly primaryColor: string;
+    readonly secondaryColor: string;
+    readonly crest?: string;
+  };
+  readonly homeScore: number;
+  readonly awayScore: number;
+  readonly highlightSide?: "home" | "away" | "none";
+  readonly pulseAtSec?: number;
+  readonly headlineLines?: ReadonlyArray<{
+    readonly text: string;
+    readonly color?: string;
+    readonly size?: number;
+  }>;
+};
+
+export type MasterSceneConfig =
+  | HeroStoryScene
+  | BigStatScene
+  | PlayerSpotlightScene
+  | PlayerGridScene
+  | PlayerRatingScene
+  | NewsQuoteScene
+  | PlayerStatsScene
+  | TacticalPitchScene
+  | MatchFixtureScene
+  | ScoreboardStoryScene;
+
+export type AudioConfig = {
+  readonly narrationSrc?: string; // e.g. "audio/narration.mp3" (optional for silent visual preview)
+  readonly bgmSrc?: string; // e.g. "audio/bgm/documentary-score.wav"
+  readonly bgmSpeakingVolume?: number; // default 0.075 (~-22 dB under narration)
+  readonly bgmPauseVolume?: number; // default 0.12 (lifted during pauses)
+  readonly bgmSoloVolume?: number; // default 0.24 (when no narration is present)
+  readonly sfx?: readonly SfxCue[];
+};
+
+export type MasterVideoConfig = {
+  readonly projectTitle: string;
+  readonly fps: number; // 60 (fast office PC render) or 120 (ultra-smooth flagship)
+  readonly durationMs: number;
+  readonly showProgressBar?: boolean;
+  readonly showCaptions?: boolean;
+  readonly showSafeGuides?: boolean;
+  readonly defaultBackdrop?: string;
+  readonly audio: AudioConfig;
+  readonly intro: IntroConfig;
+  readonly scenes: readonly MasterSceneConfig[];
+  readonly outroStartMs: number;
+  readonly outro: OutroConfig;
+  readonly captions?: readonly CaptionGroup[];
+  readonly silences?: readonly SilenceSpan[];
+};

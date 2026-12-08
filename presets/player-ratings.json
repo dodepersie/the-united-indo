@@ -1,0 +1,194 @@
+{
+  "projectTitle": "The United Indo — Player Ratings FotMob (Template)",
+  "fps": 60,
+  "durationMs": 16000,
+  "showProgressBar": true,
+  "showCaptions": true,
+  "showSafeGuides": false,
+  "defaultBackdrop": "images/old-trafford.jpg",
+  "audio": {
+    "bgmSrc": "audio/bgm/documentary-score.wav",
+    "bgmSpeakingVolume": 0.075,
+    "bgmPauseVolume": 0.12,
+    "bgmSoloVolume": 0.22,
+    "sfx": [
+      { "id": "intro_impact", "src": "audio/sfx/impact-deep.wav", "atMs": 0, "volume": 0.22 },
+      { "id": "potm_hit", "src": "audio/sfx/victory-impact.wav", "atMs": 6500, "volume": 0.22 }
+    ]
+  },
+  "intro": {
+    "durationMs": 1500,
+    "backdropImage": "images/old-trafford.jpg",
+    "heroPhoto": "images/bruno-match-celebration.jpg",
+    "heroObjectPosition": "50% 18%",
+    "alertCounter": {
+      "value": "9.3",
+      "line1": "FOTMOB",
+      "line2": "POTM"
+    },
+    "competitionBadge": {
+      "logo": "images/logo-premier-league.png",
+      "label": "FT 3-1"
+    },
+    "matchupPill": {
+      "homeName": "MAN UNITED",
+      "homeCrest": "images/crest-man-utd.png",
+      "awayName": "COVENTRY",
+      "awayCrest": "images/crest-coventry.png",
+      "separator": "3-1"
+    },
+    "kicker": "PLAYER RATINGS • FOTMOB",
+    "headlineLine1": "RATING PEMAIN",
+    "headlineLine2": "MANCHESTER UNITED!",
+    "subheadline": "SIAPA PEMAIN TERBAIK LAGA INI?"
+  },
+  "scenes": [
+    {
+      "id": "rate_01",
+      "name": "Rating - Matheus Cunha",
+      "type": "player-rating",
+      "startMs": 1500,
+      "endMs": 6500,
+      "backdrop": "images/old-trafford.jpg",
+      "backdropMotion": "dolly-in",
+      "backdropGrade": "triumph-warm",
+      "cameraMovement": "dolly-in",
+      "cameraEntry": "depth-wipe-left",
+      "sfx": "audio/sfx/stat-tick.wav",
+      "sectionTitle": "LINI DEPAN",
+      "indexInSection": 0,
+      "totalInSection": 2,
+      "heroMode": true,
+      "transitionDirection": "left",
+      "scoreBadge": {
+        "homeCrest": "images/crest-man-utd.png",
+        "awayCrest": "images/crest-coventry.png",
+        "homeScore": 3,
+        "awayScore": 1,
+        "highlightSide": "home"
+      },
+      "player": {
+        "name": "MATHEUS CUNHA",
+        "shirtNumber": "10",
+        "roleLabel": "PENYERANG • STARTER",
+        "rating": 8.9,
+        "standout": true,
+        "isMatchAction": true,
+        "photo": "images/cunha-match-celebration.jpg",
+        "objectPosition": "50% 20%",
+        "highlightTag": "BRACE PENENTU KEMENANGAN",
+        "summaryNote": "Mencetak dua gol krusial yang memastikan tiga poin di Old Trafford.",
+        "miniStats": [
+          { "value": "2", "label": "GOL", "revealAtSec": 0.7, "accent": "#FFD43B" },
+          { "value": "4", "label": "SHOTS", "revealAtSec": 1.6, "accent": "#22C55E" }
+        ]
+      }
+    },
+    {
+      "id": "rate_02",
+      "name": "Rating POTM - Bruno Fernandes",
+      "type": "player-rating",
+      "startMs": 6500,
+      "endMs": 12000,
+      "backdrop": "images/old-trafford-stand.jpg",
+      "backdropMotion": "arc-depth",
+      "backdropGrade": "crimson-drama",
+      "cameraMovement": "orbit",
+      "cameraEntry": "perspective-swing",
+      "sfx": "audio/sfx/goal-impact.wav",
+      "sectionTitle": "PLAYER OF THE MATCH",
+      "indexInSection": 1,
+      "totalInSection": 2,
+      "heroMode": true,
+      "transitionDirection": "up",
+      "scoreBadge": {
+        "homeCrest": "images/crest-man-utd.png",
+        "awayCrest": "images/crest-coventry.png",
+        "homeScore": 3,
+        "awayScore": 1,
+        "highlightSide": "home"
+      },
+      "player": {
+        "name": "BRUNO FERNANDES",
+        "shirtNumber": "8",
+        "roleLabel": "GELANDANG SERANG • CAPTAIN",
+        "rating": 9.3,
+        "potm": true,
+        "standout": true,
+        "isMatchAction": true,
+        "photo": "images/bruno-match-celebration.jpg",
+        "secondaryPhoto": "images/bruno-fernandes-kit.jpg",
+        "objectPosition": "50% 18%",
+        "highlightTag": "MASTERCLASS SANG KAPTEN",
+        "summaryNote": "Terlibat langsung dalam semua gol Manchester United dengan 1 gol dan 2 assist.",
+        "miniStats": [
+          { "value": "1", "label": "GOL", "revealAtSec": 0.6, "accent": "#DA291C" },
+          { "value": "2", "label": "ASSIST", "revealAtSec": 1.4, "accent": "#FFD43B" },
+          { "value": "POTM", "label": "FOTMOB", "revealAtSec": 2.3, "accent": "#0EA5E9" }
+        ]
+      }
+    }
+  ],
+  "outroStartMs": 12000,
+  "outro": {
+    "backdropImage": "images/old-trafford.jpg",
+    "matchupPill": {
+      "homeName": "MAN UNITED",
+      "homeCrest": "images/crest-man-utd.png",
+      "awayName": "COVENTRY",
+      "awayCrest": "images/crest-coventry.png",
+      "separator": "3-1"
+    },
+    "subjects": [
+      {
+        "name": "CUNHA",
+        "tag": "RATING 8.9",
+        "photo": "images/cunha-match-celebration.jpg",
+        "accentColor": "#16A34A"
+      },
+      {
+        "name": "BRUNO",
+        "tag": "POTM 9.3",
+        "photo": "images/bruno-match-celebration.jpg",
+        "accentColor": "#0EA5E9",
+        "isCenter": true
+      }
+    ],
+    "questionKicker": "SETUJU DENGAN RATING FOTMOB?",
+    "questionTitle": "SIAPA MOTM VERSI KALIAN?",
+    "ctaText": "TULIS DI KOLOM KOMENTAR!",
+    "ctaDelaySec": 0.9,
+    "followText": "FOLLOW THE UNITED INDO",
+    "followDelaySec": 1.9
+  },
+  "captions": [
+    {
+      "id": 1,
+      "text": "Matheus Cunha tampil tajam dengan 8.9!",
+      "startMs": 1800,
+      "endMs": 5500,
+      "words": [
+        { "word": "Matheus", "startMs": 1800, "endMs": 2400 },
+        { "word": "Cunha", "startMs": 2400, "endMs": 3000 },
+        { "word": "tampil", "startMs": 3000, "endMs": 3600 },
+        { "word": "tajam", "startMs": 3600, "endMs": 4200 },
+        { "word": "dengan", "startMs": 4200, "endMs": 4800 },
+        { "word": "8.9!", "startMs": 4800, "endMs": 5500 }
+      ]
+    },
+    {
+      "id": 2,
+      "text": "Bruno Fernandes raih POTM 9.3!",
+      "startMs": 6800,
+      "endMs": 10800,
+      "words": [
+        { "word": "Bruno", "startMs": 6800, "endMs": 7450 },
+        { "word": "Fernandes", "startMs": 7450, "endMs": 8250 },
+        { "word": "raih", "startMs": 8250, "endMs": 8850 },
+        { "word": "POTM", "startMs": 8850, "endMs": 9700 },
+        { "word": "9.3!", "startMs": 9700, "endMs": 10800 }
+      ]
+    }
+  ],
+  "silences": []
+}

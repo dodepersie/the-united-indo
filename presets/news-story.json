@@ -1,0 +1,195 @@
+{
+  "projectTitle": "The United Indo — Breaking News & Analisis (Template)",
+  "fps": 60,
+  "durationMs": 20000,
+  "showProgressBar": true,
+  "showCaptions": true,
+  "showSafeGuides": false,
+  "defaultBackdrop": "images/old-trafford.jpg",
+  "audio": {
+    "bgmSrc": "audio/bgm/documentary-score.wav",
+    "bgmSpeakingVolume": 0.075,
+    "bgmPauseVolume": 0.12,
+    "bgmSoloVolume": 0.22,
+    "sfx": [
+      { "id": "intro_impact", "src": "audio/sfx/impact-deep.wav", "atMs": 0, "volume": 0.22 },
+      { "id": "intro_whoosh", "src": "audio/sfx/whoosh-news.wav", "atMs": 1400, "volume": 0.18 },
+      { "id": "outro_cta", "src": "audio/sfx/comment-notification.wav", "atMs": 17000, "volume": 0.22 }
+    ]
+  },
+  "intro": {
+    "durationMs": 1500,
+    "backdropImage": "images/old-trafford.jpg",
+    "heroPhoto": "images/bruno-match-celebration.jpg",
+    "heroObjectPosition": "50% 18%",
+    "heroCaption": "BRUNO FERNANDES • CAPTAIN MASTERCLASS",
+    "heroCaptionColor": "#FFD43B",
+    "competitionBadge": {
+      "logo": "images/logo-premier-league.png",
+      "label": "PREMIER LEAGUE"
+    },
+    "kicker": "BREAKING ANALYSIS • THE UNITED INDO",
+    "headlineLine1": "BRUNO FERNANDES",
+    "headlineLine2": "JAWAB KRITIK!",
+    "subheadline": "1 GOL & 2 ASSIST DI OLD TRAFFORD"
+  },
+  "scenes": [
+    {
+      "id": "news_01",
+      "name": "Broadcast News Report",
+      "type": "news-quote",
+      "startMs": 1500,
+      "endMs": 6000,
+      "backdrop": "images/old-trafford-stand.jpg",
+      "backdropMotion": "dolly-in",
+      "backdropGrade": "dark-tension",
+      "cameraMovement": "dolly-in",
+      "cameraEntry": "perspective-swing",
+      "sfx": "audio/sfx/whoosh-news.wav",
+      "badge": "LAPORAN MEDIA INGGRIS",
+      "sourceLabel": "SKY SPORTS",
+      "dateLabel": "DESEMBER 2026",
+      "kicker": "SOROTAN JELANG PERTANDINGAN",
+      "headline": "PERFORMA KAPTEN UNITED JADI SOROTAN",
+      "summary": "Sorotan tajam sempat mengarah pada konsistensi lini tengah Manchester United sebelum Bruno Fernandes memberi jawaban telak di lapangan.",
+      "subjectPhoto": "images/pochettino.jpg",
+      "subjectObjectPosition": "54% 20%"
+    },
+    {
+      "id": "news_02",
+      "name": "Animated Match Scoreboard",
+      "type": "scoreboard-story",
+      "startMs": 6000,
+      "endMs": 10000,
+      "backdrop": "images/coventry-celebration.jpg",
+      "backdropMotion": "pan-left",
+      "backdropGrade": "triumph-warm",
+      "cameraMovement": "track-right",
+      "cameraEntry": "depth-wipe-left",
+      "sfx": "audio/sfx/goal-impact.wav",
+      "badge": "HASIL AKHIR OLD TRAFFORD",
+      "statusLabel": "FULL TIME • PREMIER LEAGUE",
+      "dateLabel": "5 DESEMBER 2026",
+      "venueLabel": "OLD TRAFFORD, MANCHESTER",
+      "home": {
+        "code": "MUN",
+        "name": "MAN UNITED",
+        "primaryColor": "#DA291C",
+        "secondaryColor": "#8B110B",
+        "crest": "images/crest-man-utd.png"
+      },
+      "away": {
+        "code": "COV",
+        "name": "COVENTRY",
+        "primaryColor": "#38BDF8",
+        "secondaryColor": "#0369A1",
+        "crest": "images/crest-coventry.png"
+      },
+      "homeScore": 3,
+      "awayScore": 1,
+      "highlightSide": "home",
+      "pulseAtSec": 0.9,
+      "headlineLines": [
+        { "text": "KEMENANGAN PENTING", "color": "#FFFFFF", "size": 76 },
+        { "text": "DI TEATER IMPIAN!", "color": "#FFD43B", "size": 72 }
+      ]
+    },
+    {
+      "id": "news_03",
+      "name": "Sequential Player Stats",
+      "type": "player-stats",
+      "startMs": 10000,
+      "endMs": 15500,
+      "backdrop": "images/bruno-match-celebration.jpg",
+      "backdropMotion": "dolly-in",
+      "backdropGrade": "crimson-drama",
+      "cameraMovement": "perspective-arc",
+      "cameraEntry": "mask-reveal-up",
+      "sfx": "audio/sfx/stat-tick.wav",
+      "matchLabel": "MAN UNITED 3-1 COVENTRY • PREMIER LEAGUE",
+      "playerTitle": "BRUNO FERNANDES #8",
+      "roleBadge": "CAPTAIN",
+      "stats": [
+        {
+          "value": 1,
+          "label": "GOL PENENTU",
+          "sublabel": "Finishing tenang di momen krusial",
+          "revealAtSec": 0.4,
+          "accent": "#DA291C"
+        },
+        {
+          "value": 2,
+          "label": "ASSIST MATANG",
+          "sublabel": "Kreator utama serangan Manchester United",
+          "revealAtSec": 1.6,
+          "accent": "#FFD43B"
+        },
+        {
+          "value": 9.3,
+          "label": "FOTMOB RATING",
+          "sublabel": "Player of the Match pilihan statistik",
+          "revealAtSec": 2.8,
+          "accent": "#0EA5E9",
+          "highlight": true
+        }
+      ]
+    }
+  ],
+  "outroStartMs": 15500,
+  "outro": {
+    "backdropImage": "images/old-trafford.jpg",
+    "subjects": [
+      {
+        "name": "BRUNO FERNANDES",
+        "tag": "CAPTAIN #8",
+        "photo": "images/bruno-match-celebration.jpg",
+        "objectPosition": "50% 18%",
+        "accentColor": "#FFD43B",
+        "isCenter": true
+      },
+      {
+        "name": "POCHETTINO",
+        "tag": "HEAD COACH",
+        "photo": "images/pochettino.jpg",
+        "objectPosition": "54% 20%",
+        "accentColor": "#DA291C",
+        "isCenter": false
+      }
+    ],
+    "questionKicker": "MENURUT KALIAN GIMANA?",
+    "questionTitle": "LAYAK JADI PEMAIN TERBAIK?",
+    "ctaText": "TULIS DI KOLOM KOMENTAR!",
+    "ctaDelaySec": 1.1,
+    "followText": "FOLLOW THE UNITED INDO",
+    "followDelaySec": 2.3
+  },
+  "captions": [
+    {
+      "id": 1,
+      "text": "Bruno Fernandes jawab semua kritik!",
+      "startMs": 200,
+      "endMs": 2600,
+      "words": [
+        { "word": "Bruno", "startMs": 200, "endMs": 680 },
+        { "word": "Fernandes", "startMs": 680, "endMs": 1200 },
+        { "word": "jawab", "startMs": 1200, "endMs": 1650 },
+        { "word": "semua", "startMs": 1650, "endMs": 2100 },
+        { "word": "kritik!", "startMs": 2100, "endMs": 2600 }
+      ]
+    },
+    {
+      "id": 2,
+      "text": "Satu gol dan dua assist!",
+      "startMs": 10400,
+      "endMs": 13500,
+      "words": [
+        { "word": "Satu", "startMs": 10400, "endMs": 10950 },
+        { "word": "gol", "startMs": 10950, "endMs": 11450 },
+        { "word": "dan", "startMs": 11450, "endMs": 11900 },
+        { "word": "dua", "startMs": 11900, "endMs": 12600 },
+        { "word": "assist!", "startMs": 12600, "endMs": 13500 }
+      ]
+    }
+  ],
+  "silences": []
+}
