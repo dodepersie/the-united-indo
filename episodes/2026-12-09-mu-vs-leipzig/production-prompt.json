@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "2026-12-09-mu-vs-leipzig",
+  "createdAt": "2026-12-09T01:51:40.480Z",
+  "topicType": "post-match-review",
+  "editorialBrief": {
+    "title": "Manchester United vs RB Leipzig",
+    "summary": "UEFA Champions League 2026/27 Matchday 6 Post Match Review (Man United 1-1 RB Leipzig at Old Trafford, Dec 8, 2026).",
+    "language": "id-ID",
+    "introHeadline": [
+      "MU BERUNTUNG",
+      "TIDAK KALAH?"
+    ],
+    "supportingHeadline": "14 TEMBAKAN DALAM SATU BABAK!",
+    "deliverables": {
+      "video": true,
+      "thumbnail": true,
+      "poster": false
+    }
+  },
+  "narration": {
+    "provider": "elevenlabs",
+    "audioFile": "public/episodes/2026-12-09-mu-vs-leipzig/voiceover.mp3",
+    "durationSeconds": 106.60575,
+    "wordCount": 209,
+    "captionGroups": 73
+  },
+  "notes": [
+    "Uploaded Image 1 and Image 2 had identical SHA-256 hashes (both Matheus Cunha vs RB Leipzig). Ridle Baku's verified FotMob portrait and Patrick Dorgu's uploaded match photo were used for the 63' equaliser scene without mislabeling Cunha."
+  ]
+}

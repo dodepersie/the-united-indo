@@ -3,7 +3,7 @@ import fs from "fs";
 import path from "path";
 import {
   PROJECT_ROOT,
-  findFfmpegBinary,
+  findBundledBinary,
   getEpisodePaths,
   parseCliArgs,
 } from "./lib/episode-utils.mjs";
@@ -85,7 +85,7 @@ if (!fs.existsSync(narrationPath)) {
 }
 
 // 1. Convert narration.mp3 -> 16kHz mono PCM WAV
-const ffmpeg = findFfmpegBinary();
+const ffmpeg = findBundledBinary("ffmpeg");
 console.log(`1. Converting ${narrationRel} -> narration_16k.wav via ${ffmpeg}`);
 const r1 = cp.spawnSync(
   ffmpeg,

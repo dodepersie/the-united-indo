@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "2026-12-09-mu-vs-leipzig",
+  "verifiedAt": "2026-12-09T01:51:40.480Z",
+  "facts": [
+    "UEFA Champions League 2026/27 League Phase Matchday 6: Manchester United 1-1 RB Leipzig at Old Trafford on Dec 8, 2026 (Attendance: 73,357).",
+    "Goalscorers: 33' Mason Mount (assist Joshua Zirkzee, 1-0); 63' Ridle Baku (assist Brajan Gruda, 1-1). Player of the Match: Mason Mount (8.5).",
+    "First-half shots: RB Leipzig 14 vs Man United 3 (most first-half shots faced by Man United in a UCL home match on record). Full-time shots: RB Leipzig 28 vs Man United 8; xG: 2.39 vs 1.22; Saves: Senne Lammens 6.",
+    "Man United Starting XI (4-2-3-1): Lammens; Mazraoui, De Ligt, Heaven, Shaw; Santos, Mount; Mbeumo, Zirkzee, Fernandes; Cunha. Coach: Mauricio Pochettino.",
+    "Historical encounter: Dec 8, 2020 — RB Leipzig 3-2 Man United (Champions League group stage elimination, exactly 6 years earlier).",
+    "League phase standings after MD6: Man United #17 with 8 points from 6 matches."
+  ],
+  "sources": [
+    {
+      "title": "FotMob Match Center — Manchester United vs RB Leipzig (Match ID 6106292)",
+      "url": "https://www.fotmob.com/matches/manchester-united-vs-rb-leipzig/86k1lsb#6106292:tab=ticker",
+      "accessedAt": "2026-12-09T01:51:40.480Z"
+    },
+    {
+      "title": "Sky Sports / Goal / ManUtd.com Match Reports (Dec 8, 2026)",
+      "url": "https://www.manutd.com",
+      "accessedAt": "2026-12-09T01:51:40.480Z"
+    }
+  ]
+}

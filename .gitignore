@@ -23,3 +23,8 @@
 # Operating system
 Thumbs.db
 .DS_Store/whisper.cpp/ggml-*.bin
+
+# Whisper models and build artifacts
+/whisper.cpp/ggml-*.bin
+/whisper.cpp/models/*.bin
+/whisper.cpp/build/

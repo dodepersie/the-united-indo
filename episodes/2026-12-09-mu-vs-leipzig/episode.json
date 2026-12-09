@@ -1,0 +1,2406 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "2026-12-09-mu-vs-leipzig",
+  "topicType": "post-match-review",
+  "status": "ready",
+  "createdAt": "2026-12-09T01:51:40.480Z",
+  "updatedAt": "2026-12-09T01:51:40.480Z",
+  "projectTitle": "The United Indo — Manchester United vs RB Leipzig (Post Match Review)",
+  "fps": 120,
+  "durationMs": 106606,
+  "showProgressBar": true,
+  "showCaptions": true,
+  "showSafeGuides": false,
+  "defaultBackdrop": "shared/backdrops/old-trafford.jpg",
+  "audio": {
+    "narrationSrc": "episodes/2026-12-09-mu-vs-leipzig/voiceover.mp3",
+    "bgmSrc": "episodes/2026-12-09-mu-vs-leipzig/audio/documentary-score.wav",
+    "bgmSpeakingVolume": 0.07,
+    "bgmPauseVolume": 0.115,
+    "bgmSoloVolume": 0.2,
+    "sfx": [
+      {
+        "id": "intro_impact",
+        "src": "shared/sfx/impact-deep.wav",
+        "atMs": 0,
+        "volume": 0.22
+      },
+      {
+        "id": "intro_riser",
+        "src": "shared/sfx/tension-riser.wav",
+        "atMs": 250,
+        "volume": 0.11
+      },
+      {
+        "id": "mount_goal_hit",
+        "src": "shared/sfx/goal-impact.wav",
+        "atMs": 54500,
+        "volume": 0.22
+      },
+      {
+        "id": "baku_eq_hit",
+        "src": "shared/sfx/warning-impact.wav",
+        "atMs": 65800,
+        "volume": 0.2
+      },
+      {
+        "id": "stat_14_hit",
+        "src": "shared/sfx/sub-hit.wav",
+        "atMs": 72900,
+        "volume": 0.22
+      },
+      {
+        "id": "outro_comment",
+        "src": "shared/sfx/comment-notification.wav",
+        "atMs": 99800,
+        "volume": 0.2
+      },
+      {
+        "id": "outro_follow",
+        "src": "shared/sfx/victory-impact.wav",
+        "atMs": 102300,
+        "volume": 0.16
+      }
+    ]
+  },
+  "intro": {
+    "durationMs": 2100,
+    "backdropImage": "shared/backdrops/old-trafford.jpg",
+    "heroPhoto": "episodes/2026-12-09-mu-vs-leipzig/images/cunha-vs-leipzig.jpg",
+    "heroObjectPosition": "50% 56%",
+    "heroCaption": "OLD TRAFFORD • UCL MATCHDAY 6",
+    "heroCaptionColor": "#FFD43B",
+    "alertCounter": {
+      "value": "1-1",
+      "line1": "FULL",
+      "line2": "TIME"
+    },
+    "competitionBadge": {
+      "logo": "shared/logos/logo-ucl.png",
+      "label": "MD 6"
+    },
+    "supportStrip": [
+      {
+        "photo": "episodes/2026-12-09-mu-vs-leipzig/images/mason-mount.png",
+        "tag": "33' GOL MU",
+        "name": "MASON MOUNT",
+        "note": "ASSIST ZIRKZEE • POTM 8.5",
+        "accentColor": "#43A047",
+        "objectPosition": "50% 14%"
+      },
+      {
+        "photo": "episodes/2026-12-09-mu-vs-leipzig/images/ridle-baku.png",
+        "tag": "63' GOL LEIPZIG",
+        "name": "RIDLE BAKU",
+        "note": "14 SHOTS DI BABAK 1",
+        "accentColor": "#DA291C",
+        "objectPosition": "50% 14%"
+      }
+    ],
+    "matchupPill": {
+      "homeName": "MAN UNITED",
+      "homeCrest": "shared/logos/crest-man-utd.png",
+      "awayName": "RB LEIPZIG",
+      "awayCrest": "shared/logos/crest-rb-leipzig.png",
+      "separator": "1 - 1"
+    },
+    "kicker": "CHAMPIONS LEAGUE • POST MATCH REVIEW",
+    "headlineLine1": "MU BERUNTUNG",
+    "headlineLine2": "TIDAK KALAH?",
+    "subheadline": "14 TEMBAKAN DALAM SATU BABAK!"
+  },
+  "scenes": [
+    {
+      "id": "scene_01_fulltime",
+      "name": "Full-Time Scoreboard 1-1",
+      "type": "scoreboard-story",
+      "startMs": 2100,
+      "endMs": 13600,
+      "backdrop": "shared/backdrops/old-trafford.jpg",
+      "backdropMotion": "dolly-in",
+      "backdropGrade": "crimson-drama",
+      "cameraMovement": "perspective-arc",
+      "cameraEntry": "perspective-swing",
+      "sfx": "shared/sfx/scoreboard-flip.wav",
+      "sfxVolume": 0.18,
+      "badge": "UEFA CHAMPIONS LEAGUE • MATCHDAY 6",
+      "statusLabel": "FULL TIME",
+      "dateLabel": "8 DESEMBER 2026",
+      "venueLabel": "OLD TRAFFORD • 73.357 PENONTON",
+      "home": {
+        "code": "MUN",
+        "name": "MANCHESTER UNITED",
+        "primaryColor": "#DA291C",
+        "secondaryColor": "#8B110B",
+        "crest": "shared/logos/crest-man-utd.png"
+      },
+      "away": {
+        "code": "RBL",
+        "name": "RB LEIPZIG",
+        "primaryColor": "#DD0741",
+        "secondaryColor": "#0A1A33",
+        "crest": "shared/logos/crest-rb-leipzig.png"
+      },
+      "homeScore": 1,
+      "awayScore": 1,
+      "highlightSide": "none",
+      "pulseAtSec": 6.2,
+      "headlineLines": [
+        {
+          "text": "UNGGUL LEBIH DULU",
+          "color": "#FFFFFF",
+          "size": 64
+        },
+        {
+          "text": "GAGAL MENANG DI OLD TRAFFORD",
+          "color": "#FFD43B",
+          "size": 50
+        }
+      ]
+    },
+    {
+      "id": "scene_02_changes",
+      "name": "Four Starting XI Changes",
+      "type": "hero-story",
+      "startMs": 13600,
+      "endMs": 21100,
+      "backdrop": "shared/backdrops/old-trafford-stand.jpg",
+      "backdropMotion": "pan-left",
+      "backdropGrade": "dark-tension",
+      "cameraMovement": "track-left",
+      "cameraEntry": "depth-wipe-left",
+      "sfx": "shared/sfx/whoosh-news.wav",
+      "sfxVolume": 0.16,
+      "scoreboard": {
+        "homeName": "MAN UNITED",
+        "homeCrest": "shared/logos/crest-man-utd.png",
+        "awayName": "COVENTRY CITY",
+        "awayCrest": "shared/logos/crest-coventry.png",
+        "centerLabel": "3 - 1",
+        "subtitle": "PREMIER LEAGUE • LAGA SEBELUMNYA",
+        "subtitleLogo": "shared/logos/logo-premier-league.png"
+      },
+      "photo": "episodes/2026-12-09-mu-vs-leipzig/images/pochettino.jpg",
+      "photoObjectPosition": "54% 18%",
+      "secondaryPhoto": "episodes/2026-12-09-mu-vs-leipzig/images/coventry-celebration.jpg",
+      "secondaryPhotoObjectPosition": "50% 30%",
+      "secondaryWipeAtSec": 3.6,
+      "alertBanner": {
+        "kicker": "ROTASI STARTING XI",
+        "title": "POCHETTINO BUAT 4 PERUBAHAN",
+        "accentColor": "#DA291C",
+        "revealAtSec": 1.4
+      }
+    },
+    {
+      "id": "scene_03_midfield",
+      "name": "Midfield Pivot Setup",
+      "type": "player-grid",
+      "startMs": 21100,
+      "endMs": 28660,
+      "backdrop": "shared/backdrops/old-trafford.jpg",
+      "backdropMotion": "arc-depth",
+      "backdropGrade": "ucl-night",
+      "cameraMovement": "dolly-in",
+      "cameraEntry": "mask-reveal-up",
+      "sfx": "shared/sfx/whoosh-metallic.wav",
+      "sfxVolume": 0.16,
+      "headerBadge": "KOMPOSISI LINI TENGAH • 4-2-3-1",
+      "titleLine1": "PERUBAHAN",
+      "titleLine2": "DOUBLE PIVOT MU",
+      "accentColor": "#FFD43B",
+      "layout": "three-col",
+      "footerNote": "LINI DEPAN: MBEUMO • ZIRKZEE • BRUNO • CUNHA",
+      "items": [
+        {
+          "revealAtSec": 0.1,
+          "player": {
+            "id": "tielemans",
+            "name": "YOURI TIELEMANS",
+            "number": "8",
+            "position": "CM",
+            "category": "injured",
+            "statusLabel": "ABSEN",
+            "detail": "TIDAK TERSEDIA",
+            "photo": "episodes/2026-12-09-mu-vs-leipzig/images/youri-tielemans.jpg",
+            "objectPosition": "50% 16%"
+          }
+        },
+        {
+          "revealAtSec": 1.4,
+          "player": {
+            "id": "mount",
+            "name": "MASON MOUNT",
+            "number": "7",
+            "position": "CDM",
+            "category": "solution",
+            "statusLabel": "LEBIH DALAM",
+            "detail": "STARTER PIVOT",
+            "photo": "episodes/2026-12-09-mu-vs-leipzig/images/mason-mount.png",
+            "objectPosition": "50% 14%"
+          }
+        },
+        {
+          "revealAtSec": 5.2,
+          "player": {
+            "id": "santos",
+            "name": "ANDREY SANTOS",
+            "number": "17",
+            "position": "CDM",
+            "category": "highlight",
+            "statusLabel": "LINI TENGAH",
+            "detail": "DUET BERSAMA MOUNT",
+            "photo": "episodes/2026-12-09-mu-vs-leipzig/images/andrey-santos.jpg",
+            "objectPosition": "50% 16%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scene_04_history_2020",
+      "name": "2020 UCL Encounter Flashback",
+      "type": "scoreboard-story",
+      "startMs": 28660,
+      "endMs": 38480,
+      "backdrop": "shared/backdrops/old-trafford-stand.jpg",
+      "backdropMotion": "dolly-out",
+      "backdropGrade": "dark-tension",
+      "cameraMovement": "orbit",
+      "cameraEntry": "push-in-blur",
+      "sfx": "shared/sfx/riser-cinematic.wav",
+      "sfxVolume": 0.15,
+      "badge": "ARSIP • KILAS BALIK 6 TAHUN LALU",
+      "statusLabel": "ARSIP UCL • 8 DESEMBER 2020",
+      "dateLabel": "FASE GRUP UCL 2020/21",
+      "venueLabel": "RED BULL ARENA, LEIPZIG",
+      "home": {
+        "code": "RBL",
+        "name": "RB LEIPZIG",
+        "primaryColor": "#DD0741",
+        "secondaryColor": "#0A1A33",
+        "crest": "shared/logos/crest-rb-leipzig.png"
+      },
+      "away": {
+        "code": "MUN",
+        "name": "MANCHESTER UNITED",
+        "primaryColor": "#DA291C",
+        "secondaryColor": "#8B110B",
+        "crest": "shared/logos/crest-man-utd.png"
+      },
+      "homeScore": 3,
+      "awayScore": 2,
+      "highlightSide": "home",
+      "pulseAtSec": 4.5,
+      "headlineLines": [
+        {
+          "text": "TEPAT 6 TAHUN LALU",
+          "color": "#FFFFFF",
+          "size": 60
+        },
+        {
+          "text": "LEIPZIG SINGKIRKAN UNITED",
+          "color": "#FFD43B",
+          "size": 52
+        }
+      ]
+    },
+    {
+      "id": "scene_05_early_pressure",
+      "name": "Early Pressure & Lammens Saves",
+      "type": "player-grid",
+      "startMs": 38480,
+      "endMs": 47800,
+      "backdrop": "shared/backdrops/old-trafford.jpg",
+      "backdropMotion": "pan-right",
+      "backdropGrade": "crimson-drama",
+      "cameraMovement": "track-right",
+      "cameraEntry": "depth-wipe-right",
+      "sfx": "shared/sfx/crowd-swell.wav",
+      "sfxVolume": 0.14,
+      "headerBadge": "TEKANAN AWAL RB LEIPZIG",
+      "titleLine1": "LINI BELAKANG",
+      "titleLine2": "DAN AKSI LAMMENS",
+      "accentColor": "#DA291C",
+      "layout": "three-col",
+      "footerNote": "7 TEMBAKAN LEIPZIG DALAM 20 MENIT PERTAMA",
+      "items": [
+        {
+          "revealAtSec": 0.1,
+          "player": {
+            "id": "deligt",
+            "name": "MATTHIJS DE LIGT",
+            "number": "4",
+            "position": "CB",
+            "category": "doubtful",
+            "statusLabel": "RATING 7.1",
+            "detail": "DIGEMPUR SEJAK AWAL",
+            "photo": "episodes/2026-12-09-mu-vs-leipzig/images/de-ligt-vs-leipzig.jpg",
+            "objectPosition": "50% 18%"
+          }
+        },
+        {
+          "revealAtSec": 1.5,
+          "player": {
+            "id": "mazraoui",
+            "name": "NOUSSAIR MAZRAOUI",
+            "number": "3",
+            "position": "RB",
+            "category": "doubtful",
+            "statusLabel": "RATING 7.4",
+            "detail": "BLOK PENTING SISI KANAN",
+            "photo": "episodes/2026-12-09-mu-vs-leipzig/images/mazraoui-vs-leipzig.jpg",
+            "objectPosition": "55% 18%"
+          }
+        },
+        {
+          "revealAtSec": 3.8,
+          "player": {
+            "id": "lammens",
+            "name": "SENNE LAMMENS",
+            "number": "1",
+            "position": "GK",
+            "category": "solution",
+            "statusLabel": "6 SAVES",
+            "detail": "PENYELAMATAN MENIT AWAL",
+            "photo": "episodes/2026-12-09-mu-vs-leipzig/images/senne-lammens.png",
+            "objectPosition": "50% 14%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scene_06a_counter",
+      "name": "United Counter-Attack Phase",
+      "type": "hero-story",
+      "startMs": 47800,
+      "endMs": 53000,
+      "backdrop": "shared/backdrops/old-trafford.jpg",
+      "backdropMotion": "dolly-in",
+      "backdropGrade": "triumph-warm",
+      "cameraMovement": "push-through",
+      "cameraEntry": "depth-wipe-left",
+      "sfx": "shared/sfx/remotion-whoosh.wav",
+      "sfxVolume": 0.18,
+      "scoreboard": {
+        "homeName": "MAN UNITED",
+        "homeCrest": "shared/logos/crest-man-utd.png",
+        "awayName": "RB LEIPZIG",
+        "awayCrest": "shared/logos/crest-rb-leipzig.png",
+        "centerLabel": "1 - 0",
+        "subtitle": "33' MASON MOUNT • MAN UNITED UNGGUL",
+        "subtitleLogo": "shared/logos/logo-ucl.png"
+      },
+      "photo": "episodes/2026-12-09-mu-vs-leipzig/images/cunha-vs-leipzig.jpg",
+      "photoObjectPosition": "50% 56%",
+      "secondaryPhoto": "episodes/2026-12-09-mu-vs-leipzig/images/mbeumo-vs-leipzig.jpg",
+      "secondaryPhotoObjectPosition": "50% 20%",
+      "secondaryWipeAtSec": 2.3,
+      "alertBanner": {
+        "kicker": "TRANSISI CEPAT • MENIT 33",
+        "title": "SKEMA SERANGAN BALIK MU",
+        "accentColor": "#43A047",
+        "revealAtSec": 1.2
+      }
+    },
+    {
+      "id": "scene_06b_mount_goal",
+      "name": "Zirkzee Assist & Mount Goal 33'",
+      "type": "player-grid",
+      "startMs": 53000,
+      "endMs": 59560,
+      "backdrop": "shared/backdrops/old-trafford-stand.jpg",
+      "backdropMotion": "dolly-in",
+      "backdropGrade": "hopeful-green",
+      "cameraMovement": "perspective-arc",
+      "cameraEntry": "perspective-swing",
+      "sfx": "shared/sfx/remotion-shutter.wav",
+      "sfxVolume": 0.16,
+      "headerBadge": "MENIT KE-33 • MAN UNITED 1 - 0 RB LEIPZIG",
+      "titleLine1": "GOL PEMBUKA",
+      "titleLine2": "MASON MOUNT",
+      "accentColor": "#43A047",
+      "layout": "two-col",
+      "footerNote": "GOL UCL PERTAMA MASON MOUNT UNTUK MAN UNITED",
+      "items": [
+        {
+          "revealAtSec": 0.1,
+          "player": {
+            "id": "zirkzee",
+            "name": "JOSHUA ZIRKZEE",
+            "number": "11",
+            "position": "CAM",
+            "category": "highlight",
+            "statusLabel": "ASSIST 33'",
+            "detail": "UMPAN TEROBOSAN • RATING 7.3",
+            "photo": "episodes/2026-12-09-mu-vs-leipzig/images/joshua-zirkzee.png",
+            "objectPosition": "50% 14%"
+          }
+        },
+        {
+          "revealAtSec": 1.5,
+          "player": {
+            "id": "mount_goal",
+            "name": "MASON MOUNT",
+            "number": "7",
+            "position": "CDM",
+            "category": "solution",
+            "statusLabel": "GOL 33' • 1-0",
+            "detail": "FINISHING KANAN • POTM 8.5",
+            "photo": "episodes/2026-12-09-mu-vs-leipzig/images/mason-mount.png",
+            "objectPosition": "50% 14%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scene_07_equaliser",
+      "name": "Ridle Baku Equaliser 63'",
+      "type": "hero-story",
+      "startMs": 59560,
+      "endMs": 69440,
+      "backdrop": "shared/backdrops/old-trafford.jpg",
+      "backdropMotion": "pan-left",
+      "backdropGrade": "crimson-drama",
+      "cameraMovement": "dolly-out",
+      "cameraEntry": "depth-wipe-right",
+      "sfx": "shared/sfx/break-impact.wav",
+      "sfxVolume": 0.18,
+      "scoreboard": {
+        "homeName": "MAN UNITED",
+        "homeCrest": "shared/logos/crest-man-utd.png",
+        "awayName": "RB LEIPZIG",
+        "awayCrest": "shared/logos/crest-rb-leipzig.png",
+        "centerLabel": "1 - 1",
+        "subtitle": "63' RIDLE BAKU • ASSIST BRAJAN GRUDA",
+        "subtitleLogo": "shared/logos/logo-ucl.png"
+      },
+      "photo": "episodes/2026-12-09-mu-vs-leipzig/images/dorgu-vs-leipzig.jpg",
+      "photoObjectPosition": "50% 22%",
+      "secondaryPhoto": "episodes/2026-12-09-mu-vs-leipzig/images/ridle-baku.png",
+      "secondaryPhotoObjectPosition": "50% 16%",
+      "secondaryWipeAtSec": 5.9,
+      "alertBanner": {
+        "kicker": "MENIT KE-63 • SKOR IMBANG 1-1",
+        "title": "RIDLE BAKU SAMAKAN KEDUDUKAN",
+        "accentColor": "#DA291C",
+        "revealAtSec": 4.1
+      }
+    },
+    {
+      "id": "scene_08a_14shots",
+      "name": "14 First-Half Shots Stat",
+      "type": "big-stat",
+      "startMs": 69440,
+      "endMs": 78900,
+      "backdrop": "shared/backdrops/old-trafford-stand.jpg",
+      "backdropMotion": "dolly-in",
+      "backdropGrade": "dark-tension",
+      "cameraMovement": "push-through",
+      "cameraEntry": "mask-reveal-up",
+      "sfx": "shared/sfx/warning-tone.wav",
+      "sfxVolume": 0.14,
+      "badge": "STATISTIK MENGGEMPARKAN • BABAK 1",
+      "badgeAccent": "#DA291C",
+      "statValue": "14",
+      "statLabel": "TEMBAKAN RB LEIPZIG DI BABAK PERTAMA",
+      "statSubLabel": "VS 3 TEMBAKAN MU • 2 KENA MISTAR GAWANG",
+      "photo": "episodes/2026-12-09-mu-vs-leipzig/images/de-ligt-vs-leipzig.jpg",
+      "photoObjectPosition": "50% 10%",
+      "captionPill": "TEKANAN BERTUBI-TUBI DI OLD TRAFFORD"
+    },
+    {
+      "id": "scene_08b_match_stats",
+      "name": "UCL Home Shots Record & Match Stats",
+      "type": "player-stats",
+      "startMs": 78900,
+      "endMs": 85520,
+      "backdrop": "shared/backdrops/old-trafford.jpg",
+      "backdropMotion": "arc-depth",
+      "backdropGrade": "ucl-night",
+      "cameraMovement": "perspective-arc",
+      "cameraEntry": "depth-wipe-left",
+      "sfx": "shared/sfx/stat-tick.wav",
+      "sfxVolume": 0.18,
+      "matchLabel": "MAN UNITED 1 - 1 RB LEIPZIG • UCL MD 6",
+      "playerTitle": "STATISTIK PERTANDINGAN",
+      "roleBadge": "REKOR KANDANG UCL",
+      "stats": [
+        {
+          "value": 14,
+          "label": "TEMBAKAN LEIPZIG (BABAK 1)",
+          "sublabel": "Terbanyak dihadapi MU di babak 1 kandang UCL",
+          "revealAtSec": 0.15,
+          "accent": "#DA291C",
+          "highlight": true
+        },
+        {
+          "value": 28,
+          "label": "TOTAL TEMBAKAN LEIPZIG (FT)",
+          "sublabel": "Berbanding 8 tembakan Manchester United",
+          "revealAtSec": 1.5,
+          "accent": "#FFD43B"
+        },
+        {
+          "value": 6,
+          "label": "PENYELAMATAN SENNE LAMMENS",
+          "sublabel": "xG Leipzig 2.39 vs xG Man United 1.22",
+          "revealAtSec": 3.1,
+          "accent": "#43A047"
+        }
+      ]
+    },
+    {
+      "id": "scene_09_ucl_points",
+      "name": "Champions League Points Table",
+      "type": "big-stat",
+      "startMs": 85520,
+      "endMs": 91780,
+      "backdrop": "shared/backdrops/old-trafford.jpg",
+      "backdropMotion": "dolly-out",
+      "backdropGrade": "ucl-night",
+      "cameraMovement": "dolly-in",
+      "cameraEntry": "perspective-swing",
+      "sfx": "shared/sfx/scoreboard-flip.wav",
+      "sfxVolume": 0.18,
+      "badge": "KLASEMEN FASE LIGA UCL • MATCHDAY 6",
+      "badgeAccent": "#1D4ED8",
+      "statValue": "8 POIN",
+      "statLabel": "DARI 6 PERTANDINGAN LIGA CHAMPIONS",
+      "statSubLabel": "PERINGKAT #17 • ZONA PLAY-OFF 1/16 FINAL",
+      "photo": "episodes/2026-12-09-mu-vs-leipzig/images/mazraoui-vs-leipzig.jpg",
+      "photoObjectPosition": "54% 18%",
+      "captionPill": "2 LAGA TERSISA DI FASE LIGA UCL"
+    }
+  ],
+  "outroStartMs": 91780,
+  "outro": {
+    "backdropImage": "shared/backdrops/old-trafford.jpg",
+    "matchupPill": {
+      "homeName": "MAN UNITED",
+      "homeCrest": "shared/logos/crest-man-utd.png",
+      "awayName": "RB LEIPZIG",
+      "awayCrest": "shared/logos/crest-rb-leipzig.png",
+      "separator": "1 - 1"
+    },
+    "subjects": [
+      {
+        "name": "DE LIGT",
+        "tag": "LINI BELAKANG",
+        "photo": "episodes/2026-12-09-mu-vs-leipzig/images/de-ligt-vs-leipzig.jpg",
+        "objectPosition": "50% 18%",
+        "accentColor": "#FFD43B",
+        "isCenter": false
+      },
+      {
+        "name": "POCHETTINO",
+        "tag": "HEAD COACH",
+        "photo": "episodes/2026-12-09-mu-vs-leipzig/images/pochettino.jpg",
+        "objectPosition": "54% 18%",
+        "accentColor": "#DA291C",
+        "isCenter": true
+      },
+      {
+        "name": "MATHEUS CUNHA",
+        "tag": "LINI SERANG",
+        "photo": "episodes/2026-12-09-mu-vs-leipzig/images/cunha-vs-leipzig.jpg",
+        "objectPosition": "50% 22%",
+        "accentColor": "#FFD43B",
+        "isCenter": false
+      }
+    ],
+    "questionKicker": "MENURUT KALIAN?",
+    "questionTitle": "KEHILANGAN 2 POIN ATAU BERUNTUNG 1 POIN?",
+    "ctaText": "TULIS DI KOLOM KOMENTAR!",
+    "ctaDelaySec": 8,
+    "followText": "FOLLOW THE UNITED INDO",
+    "followDelaySec": 10.5
+  },
+  "captions": [
+    {
+      "id": 1,
+      "text": "Unggul lebih dulu,",
+      "startMs": 220,
+      "endMs": 2100,
+      "words": [
+        {
+          "word": "Unggul",
+          "startMs": 220,
+          "endMs": 680
+        },
+        {
+          "word": "lebih",
+          "startMs": 680,
+          "endMs": 1140
+        },
+        {
+          "word": "dulu,",
+          "startMs": 1140,
+          "endMs": 2100
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "text": "tapi lagi-lagi",
+      "startMs": 2100,
+      "endMs": 3090,
+      "words": [
+        {
+          "word": "tapi",
+          "startMs": 2100,
+          "endMs": 2380
+        },
+        {
+          "word": "lagi-lagi",
+          "startMs": 2380,
+          "endMs": 3090
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "text": "Manchester United gagal",
+      "startMs": 3380,
+      "endMs": 4600,
+      "words": [
+        {
+          "word": "Manchester",
+          "startMs": 3380,
+          "endMs": 3730
+        },
+        {
+          "word": "United",
+          "startMs": 3780,
+          "endMs": 4240
+        },
+        {
+          "word": "gagal",
+          "startMs": 4360,
+          "endMs": 4600
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "text": "mempertahankan keunggulan.",
+      "startMs": 4780,
+      "endMs": 7000,
+      "words": [
+        {
+          "word": "mempertahankan",
+          "startMs": 4780,
+          "endMs": 5500
+        },
+        {
+          "word": "keunggulan.",
+          "startMs": 5500,
+          "endMs": 7000
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "text": "United harus puas",
+      "startMs": 7260,
+      "endMs": 8340,
+      "words": [
+        {
+          "word": "United",
+          "startMs": 7260,
+          "endMs": 7590
+        },
+        {
+          "word": "harus",
+          "startMs": 7640,
+          "endMs": 8020
+        },
+        {
+          "word": "puas",
+          "startMs": 8020,
+          "endMs": 8340
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "text": "bermain imbang satu sama",
+      "startMs": 8340,
+      "endMs": 10100,
+      "words": [
+        {
+          "word": "bermain",
+          "startMs": 8340,
+          "endMs": 8800
+        },
+        {
+          "word": "imbang",
+          "startMs": 8800,
+          "endMs": 9340
+        },
+        {
+          "word": "satu",
+          "startMs": 9340,
+          "endMs": 9580
+        },
+        {
+          "word": "sama",
+          "startMs": 9580,
+          "endMs": 10100
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "text": "satu melawan",
+      "startMs": 10100,
+      "endMs": 11140,
+      "words": [
+        {
+          "word": "satu",
+          "startMs": 10100,
+          "endMs": 10580
+        },
+        {
+          "word": "melawan",
+          "startMs": 10580,
+          "endMs": 11140
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "text": "RB Leipzig di",
+      "startMs": 11140,
+      "endMs": 12210,
+      "words": [
+        {
+          "word": "RB",
+          "startMs": 11140,
+          "endMs": 11380
+        },
+        {
+          "word": "Leipzig",
+          "startMs": 11380,
+          "endMs": 11900
+        },
+        {
+          "word": "di",
+          "startMs": 11900,
+          "endMs": 12210
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "text": "Old Trafford.",
+      "startMs": 12220,
+      "endMs": 13600,
+      "words": [
+        {
+          "word": "Old",
+          "startMs": 12220,
+          "endMs": 12400
+        },
+        {
+          "word": "Trafford.",
+          "startMs": 12400,
+          "endMs": 13600
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "text": "Sebelum pertandingan,",
+      "startMs": 13600,
+      "endMs": 15080,
+      "words": [
+        {
+          "word": "Sebelum",
+          "startMs": 13600,
+          "endMs": 14040
+        },
+        {
+          "word": "pertandingan,",
+          "startMs": 14040,
+          "endMs": 15080
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "text": "Pochettino melakukan",
+      "startMs": 15080,
+      "endMs": 16320,
+      "words": [
+        {
+          "word": "Pochettino",
+          "startMs": 15080,
+          "endMs": 15660
+        },
+        {
+          "word": "melakukan",
+          "startMs": 15660,
+          "endMs": 16320
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "text": "empat perubahan dari",
+      "startMs": 16320,
+      "endMs": 17580,
+      "words": [
+        {
+          "word": "empat",
+          "startMs": 16320,
+          "endMs": 16600
+        },
+        {
+          "word": "perubahan",
+          "startMs": 16600,
+          "endMs": 17240
+        },
+        {
+          "word": "dari",
+          "startMs": 17340,
+          "endMs": 17580
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "text": "Starting XI saat",
+      "startMs": 17660,
+      "endMs": 18800,
+      "words": [
+        {
+          "word": "Starting",
+          "startMs": 17660,
+          "endMs": 18140
+        },
+        {
+          "word": "XI",
+          "startMs": 18140,
+          "endMs": 18600
+        },
+        {
+          "word": "saat",
+          "startMs": 18600,
+          "endMs": 18800
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "text": "mengalahkan Coventry City.",
+      "startMs": 18800,
+      "endMs": 21060,
+      "words": [
+        {
+          "word": "mengalahkan",
+          "startMs": 18800,
+          "endMs": 19460
+        },
+        {
+          "word": "Coventry",
+          "startMs": 19460,
+          "endMs": 20120
+        },
+        {
+          "word": "City.",
+          "startMs": 20120,
+          "endMs": 21060
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "text": "Absennya Youri Tielemans",
+      "startMs": 21140,
+      "endMs": 22580,
+      "words": [
+        {
+          "word": "Absennya",
+          "startMs": 21140,
+          "endMs": 21680
+        },
+        {
+          "word": "Youri",
+          "startMs": 21680,
+          "endMs": 21900
+        },
+        {
+          "word": "Tielemans",
+          "startMs": 21900,
+          "endMs": 22580
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "text": "membuat Mason Mount",
+      "startMs": 22580,
+      "endMs": 23740,
+      "words": [
+        {
+          "word": "membuat",
+          "startMs": 22580,
+          "endMs": 23110
+        },
+        {
+          "word": "Mason",
+          "startMs": 23180,
+          "endMs": 23480
+        },
+        {
+          "word": "Mount",
+          "startMs": 23500,
+          "endMs": 23740
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "text": "diturunkan lebih dalam",
+      "startMs": 23760,
+      "endMs": 25440,
+      "words": [
+        {
+          "word": "diturunkan",
+          "startMs": 23760,
+          "endMs": 24440
+        },
+        {
+          "word": "lebih",
+          "startMs": 24440,
+          "endMs": 24820
+        },
+        {
+          "word": "dalam",
+          "startMs": 24820,
+          "endMs": 25440
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "text": "untuk mendampingi",
+      "startMs": 25480,
+      "endMs": 26380,
+      "words": [
+        {
+          "word": "untuk",
+          "startMs": 25480,
+          "endMs": 25680
+        },
+        {
+          "word": "mendampingi",
+          "startMs": 25680,
+          "endMs": 26380
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "text": "Andrey Santos di lini tengah.",
+      "startMs": 26380,
+      "endMs": 28660,
+      "words": [
+        {
+          "word": "Andrey",
+          "startMs": 26380,
+          "endMs": 26840
+        },
+        {
+          "word": "Santos",
+          "startMs": 26840,
+          "endMs": 27180
+        },
+        {
+          "word": "di",
+          "startMs": 27180,
+          "endMs": 27320
+        },
+        {
+          "word": "lini",
+          "startMs": 27320,
+          "endMs": 27620
+        },
+        {
+          "word": "tengah.",
+          "startMs": 27620,
+          "endMs": 28660
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "text": "Menariknya,",
+      "startMs": 28660,
+      "endMs": 29650,
+      "words": [
+        {
+          "word": "Menariknya,",
+          "startMs": 28660,
+          "endMs": 29650
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "text": "pertandingan ini juga",
+      "startMs": 29800,
+      "endMs": 30800,
+      "words": [
+        {
+          "word": "pertandingan",
+          "startMs": 29800,
+          "endMs": 30360
+        },
+        {
+          "word": "ini",
+          "startMs": 30360,
+          "endMs": 30600
+        },
+        {
+          "word": "juga",
+          "startMs": 30600,
+          "endMs": 30800
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "text": "berlangsung tepat 6",
+      "startMs": 30800,
+      "endMs": 32320,
+      "words": [
+        {
+          "word": "berlangsung",
+          "startMs": 30800,
+          "endMs": 31380
+        },
+        {
+          "word": "tepat",
+          "startMs": 31540,
+          "endMs": 32070
+        },
+        {
+          "word": "6",
+          "startMs": 32080,
+          "endMs": 32320
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "text": "tahun setelah Leipzig",
+      "startMs": 32500,
+      "endMs": 33700,
+      "words": [
+        {
+          "word": "tahun",
+          "startMs": 32500,
+          "endMs": 32780
+        },
+        {
+          "word": "setelah",
+          "startMs": 32820,
+          "endMs": 33200
+        },
+        {
+          "word": "Leipzig",
+          "startMs": 33200,
+          "endMs": 33700
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "text": "menyingkirkan United",
+      "startMs": 33700,
+      "endMs": 34890,
+      "words": [
+        {
+          "word": "menyingkirkan",
+          "startMs": 33700,
+          "endMs": 34450
+        },
+        {
+          "word": "United",
+          "startMs": 34510,
+          "endMs": 34890
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "text": "dari Liga Champions pada",
+      "startMs": 34940,
+      "endMs": 36460,
+      "words": [
+        {
+          "word": "dari",
+          "startMs": 34940,
+          "endMs": 35140
+        },
+        {
+          "word": "Liga",
+          "startMs": 35140,
+          "endMs": 35520
+        },
+        {
+          "word": "Champions",
+          "startMs": 35680,
+          "endMs": 36120
+        },
+        {
+          "word": "pada",
+          "startMs": 36120,
+          "endMs": 36460
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "text": "tahun 2020.",
+      "startMs": 36460,
+      "endMs": 38360,
+      "words": [
+        {
+          "word": "tahun",
+          "startMs": 36460,
+          "endMs": 37050
+        },
+        {
+          "word": "2020.",
+          "startMs": 37220,
+          "endMs": 38360
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "text": "Sejak kickoff,",
+      "startMs": 38480,
+      "endMs": 39450,
+      "words": [
+        {
+          "word": "Sejak",
+          "startMs": 38480,
+          "endMs": 38740
+        },
+        {
+          "word": "kickoff,",
+          "startMs": 38860,
+          "endMs": 39450
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "text": "Leipzig langsung",
+      "startMs": 39720,
+      "endMs": 40700,
+      "words": [
+        {
+          "word": "Leipzig",
+          "startMs": 39720,
+          "endMs": 40090
+        },
+        {
+          "word": "langsung",
+          "startMs": 40320,
+          "endMs": 40700
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "text": "memberikan tekanan.",
+      "startMs": 40840,
+      "endMs": 42260,
+      "words": [
+        {
+          "word": "memberikan",
+          "startMs": 40840,
+          "endMs": 41200
+        },
+        {
+          "word": "tekanan.",
+          "startMs": 41210,
+          "endMs": 42260
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "text": "Senne Lammens bahkan",
+      "startMs": 42380,
+      "endMs": 43420,
+      "words": [
+        {
+          "word": "Senne",
+          "startMs": 42380,
+          "endMs": 42620
+        },
+        {
+          "word": "Lammens",
+          "startMs": 42660,
+          "endMs": 43010
+        },
+        {
+          "word": "bahkan",
+          "startMs": 43140,
+          "endMs": 43420
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "text": "sudah harus melakukan",
+      "startMs": 43560,
+      "endMs": 44500,
+      "words": [
+        {
+          "word": "sudah",
+          "startMs": 43560,
+          "endMs": 43800
+        },
+        {
+          "word": "harus",
+          "startMs": 43860,
+          "endMs": 44000
+        },
+        {
+          "word": "melakukan",
+          "startMs": 44000,
+          "endMs": 44500
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "text": "beberapa penyelamatan",
+      "startMs": 44500,
+      "endMs": 45580,
+      "words": [
+        {
+          "word": "beberapa",
+          "startMs": 44500,
+          "endMs": 44940
+        },
+        {
+          "word": "penyelamatan",
+          "startMs": 44940,
+          "endMs": 45580
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "text": "penting di menit-menit awal.",
+      "startMs": 45580,
+      "endMs": 47660,
+      "words": [
+        {
+          "word": "penting",
+          "startMs": 45580,
+          "endMs": 46040
+        },
+        {
+          "word": "di",
+          "startMs": 46040,
+          "endMs": 46160
+        },
+        {
+          "word": "menit-menit",
+          "startMs": 46160,
+          "endMs": 46720
+        },
+        {
+          "word": "awal.",
+          "startMs": 46720,
+          "endMs": 47660
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "text": "Tapi justru",
+      "startMs": 47800,
+      "endMs": 48430,
+      "words": [
+        {
+          "word": "Tapi",
+          "startMs": 47800,
+          "endMs": 48040
+        },
+        {
+          "word": "justru",
+          "startMs": 48060,
+          "endMs": 48430
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "text": "United yang berhasil",
+      "startMs": 48730,
+      "endMs": 49620,
+      "words": [
+        {
+          "word": "United",
+          "startMs": 48730,
+          "endMs": 48960
+        },
+        {
+          "word": "yang",
+          "startMs": 49000,
+          "endMs": 49140
+        },
+        {
+          "word": "berhasil",
+          "startMs": 49140,
+          "endMs": 49620
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "text": "unggul lebih dulu,",
+      "startMs": 49620,
+      "endMs": 51160,
+      "words": [
+        {
+          "word": "unggul",
+          "startMs": 49620,
+          "endMs": 49900
+        },
+        {
+          "word": "lebih",
+          "startMs": 49900,
+          "endMs": 50260
+        },
+        {
+          "word": "dulu,",
+          "startMs": 50260,
+          "endMs": 51160
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "text": "lewat skema serangan balik,",
+      "startMs": 51160,
+      "endMs": 52900,
+      "words": [
+        {
+          "word": "lewat",
+          "startMs": 51160,
+          "endMs": 51500
+        },
+        {
+          "word": "skema",
+          "startMs": 51500,
+          "endMs": 51820
+        },
+        {
+          "word": "serangan",
+          "startMs": 51820,
+          "endMs": 52280
+        },
+        {
+          "word": "balik,",
+          "startMs": 52280,
+          "endMs": 52900
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "text": "Joshua Zirkzee memberikan",
+      "startMs": 53160,
+      "endMs": 54560,
+      "words": [
+        {
+          "word": "Joshua",
+          "startMs": 53160,
+          "endMs": 53410
+        },
+        {
+          "word": "Zirkzee",
+          "startMs": 53420,
+          "endMs": 53910
+        },
+        {
+          "word": "memberikan",
+          "startMs": 53980,
+          "endMs": 54560
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "text": "assist kepada Mason Mount",
+      "startMs": 54560,
+      "endMs": 56260,
+      "words": [
+        {
+          "word": "assist",
+          "startMs": 54560,
+          "endMs": 55000
+        },
+        {
+          "word": "kepada",
+          "startMs": 55000,
+          "endMs": 55400
+        },
+        {
+          "word": "Mason",
+          "startMs": 55400,
+          "endMs": 55760
+        },
+        {
+          "word": "Mount",
+          "startMs": 55760,
+          "endMs": 56260
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "text": "yang mencetak gol pada",
+      "startMs": 56260,
+      "endMs": 57440,
+      "words": [
+        {
+          "word": "yang",
+          "startMs": 56260,
+          "endMs": 56400
+        },
+        {
+          "word": "mencetak",
+          "startMs": 56400,
+          "endMs": 56960
+        },
+        {
+          "word": "gol",
+          "startMs": 56960,
+          "endMs": 57220
+        },
+        {
+          "word": "pada",
+          "startMs": 57220,
+          "endMs": 57440
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "text": "menit ke-33.",
+      "startMs": 57440,
+      "endMs": 59400,
+      "words": [
+        {
+          "word": "menit",
+          "startMs": 57440,
+          "endMs": 57700
+        },
+        {
+          "word": "ke-33.",
+          "startMs": 57800,
+          "endMs": 59400
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "text": "Sayangnya,",
+      "startMs": 59560,
+      "endMs": 60110,
+      "words": [
+        {
+          "word": "Sayangnya,",
+          "startMs": 59560,
+          "endMs": 60110
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "text": "keunggulan itu nggak",
+      "startMs": 60280,
+      "endMs": 61300,
+      "words": [
+        {
+          "word": "keunggulan",
+          "startMs": 60280,
+          "endMs": 60750
+        },
+        {
+          "word": "itu",
+          "startMs": 60900,
+          "endMs": 61060
+        },
+        {
+          "word": "nggak",
+          "startMs": 61060,
+          "endMs": 61300
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "text": "bertahan sampai akhir pertandingan.",
+      "startMs": 61330,
+      "endMs": 63600,
+      "words": [
+        {
+          "word": "bertahan",
+          "startMs": 61330,
+          "endMs": 61800
+        },
+        {
+          "word": "sampai",
+          "startMs": 61940,
+          "endMs": 62200
+        },
+        {
+          "word": "akhir",
+          "startMs": 62200,
+          "endMs": 62400
+        },
+        {
+          "word": "pertandingan.",
+          "startMs": 62400,
+          "endMs": 63600
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "text": "Leipzig berhasil",
+      "startMs": 63660,
+      "endMs": 64760,
+      "words": [
+        {
+          "word": "Leipzig",
+          "startMs": 63660,
+          "endMs": 64120
+        },
+        {
+          "word": "berhasil",
+          "startMs": 64120,
+          "endMs": 64760
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "text": "menyamakan kedudukan",
+      "startMs": 64760,
+      "endMs": 65840,
+      "words": [
+        {
+          "word": "menyamakan",
+          "startMs": 64760,
+          "endMs": 65200
+        },
+        {
+          "word": "kedudukan",
+          "startMs": 65200,
+          "endMs": 65840
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "text": "lewat Ridle Baku pada",
+      "startMs": 65840,
+      "endMs": 67380,
+      "words": [
+        {
+          "word": "lewat",
+          "startMs": 65840,
+          "endMs": 66240
+        },
+        {
+          "word": "Ridle",
+          "startMs": 66240,
+          "endMs": 66630
+        },
+        {
+          "word": "Baku",
+          "startMs": 66670,
+          "endMs": 67140
+        },
+        {
+          "word": "pada",
+          "startMs": 67140,
+          "endMs": 67380
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "text": "menit ke-63.",
+      "startMs": 67380,
+      "endMs": 69400,
+      "words": [
+        {
+          "word": "menit",
+          "startMs": 67380,
+          "endMs": 67660
+        },
+        {
+          "word": "ke-63.",
+          "startMs": 67660,
+          "endMs": 69400
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "text": "Dan ada satu statistik",
+      "startMs": 69440,
+      "endMs": 70760,
+      "words": [
+        {
+          "word": "Dan",
+          "startMs": 69440,
+          "endMs": 69660
+        },
+        {
+          "word": "ada",
+          "startMs": 69660,
+          "endMs": 69900
+        },
+        {
+          "word": "satu",
+          "startMs": 69960,
+          "endMs": 70200
+        },
+        {
+          "word": "statistik",
+          "startMs": 70240,
+          "endMs": 70760
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "text": "yang cukup mengkhawatirkan.",
+      "startMs": 70760,
+      "endMs": 72900,
+      "words": [
+        {
+          "word": "yang",
+          "startMs": 70760,
+          "endMs": 71090
+        },
+        {
+          "word": "cukup",
+          "startMs": 71170,
+          "endMs": 71460
+        },
+        {
+          "word": "mengkhawatirkan.",
+          "startMs": 71460,
+          "endMs": 72900
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "text": "Leipzig melepaskan 14",
+      "startMs": 72960,
+      "endMs": 74780,
+      "words": [
+        {
+          "word": "Leipzig",
+          "startMs": 72960,
+          "endMs": 73400
+        },
+        {
+          "word": "melepaskan",
+          "startMs": 73400,
+          "endMs": 74310
+        },
+        {
+          "word": "14",
+          "startMs": 74340,
+          "endMs": 74780
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "text": "tembakan hanya dalam",
+      "startMs": 74780,
+      "endMs": 76000,
+      "words": [
+        {
+          "word": "tembakan",
+          "startMs": 74780,
+          "endMs": 75390
+        },
+        {
+          "word": "hanya",
+          "startMs": 75540,
+          "endMs": 75800
+        },
+        {
+          "word": "dalam",
+          "startMs": 75820,
+          "endMs": 76000
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "text": "babak pertama.",
+      "startMs": 76000,
+      "endMs": 77480,
+      "words": [
+        {
+          "word": "babak",
+          "startMs": 76000,
+          "endMs": 76580
+        },
+        {
+          "word": "pertama.",
+          "startMs": 76580,
+          "endMs": 77480
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "text": "Terbanyak yang dihadapi",
+      "startMs": 77480,
+      "endMs": 78890,
+      "words": [
+        {
+          "word": "Terbanyak",
+          "startMs": 77480,
+          "endMs": 78090
+        },
+        {
+          "word": "yang",
+          "startMs": 78160,
+          "endMs": 78300
+        },
+        {
+          "word": "dihadapi",
+          "startMs": 78300,
+          "endMs": 78890
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "text": "United dalam satu babak",
+      "startMs": 79010,
+      "endMs": 80240,
+      "words": [
+        {
+          "word": "United",
+          "startMs": 79010,
+          "endMs": 79370
+        },
+        {
+          "word": "dalam",
+          "startMs": 79380,
+          "endMs": 79620
+        },
+        {
+          "word": "satu",
+          "startMs": 79820,
+          "endMs": 80000
+        },
+        {
+          "word": "babak",
+          "startMs": 80000,
+          "endMs": 80240
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "text": "pertama laga kandang",
+      "startMs": 80460,
+      "endMs": 81240,
+      "words": [
+        {
+          "word": "pertama",
+          "startMs": 80460,
+          "endMs": 80700
+        },
+        {
+          "word": "laga kandang",
+          "startMs": 80700,
+          "endMs": 81240
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "text": "Liga Champions sejak",
+      "startMs": 81240,
+      "endMs": 82730,
+      "words": [
+        {
+          "word": "Liga",
+          "startMs": 81240,
+          "endMs": 81680
+        },
+        {
+          "word": "Champions",
+          "startMs": 81880,
+          "endMs": 82360
+        },
+        {
+          "word": "sejak",
+          "startMs": 82400,
+          "endMs": 82730
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "text": "pencatatan statistik",
+      "startMs": 82800,
+      "endMs": 83820,
+      "words": [
+        {
+          "word": "pencatatan",
+          "startMs": 82800,
+          "endMs": 83420
+        },
+        {
+          "word": "statistik",
+          "startMs": 83420,
+          "endMs": 83820
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "text": "tersebut dimulai.",
+      "startMs": 83820,
+      "endMs": 85500,
+      "words": [
+        {
+          "word": "tersebut",
+          "startMs": 83820,
+          "endMs": 84340
+        },
+        {
+          "word": "dimulai.",
+          "startMs": 84340,
+          "endMs": 85500
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "text": "Dengan hasil ini,",
+      "startMs": 85520,
+      "endMs": 86900,
+      "words": [
+        {
+          "word": "Dengan",
+          "startMs": 85520,
+          "endMs": 85800
+        },
+        {
+          "word": "hasil",
+          "startMs": 85800,
+          "endMs": 86220
+        },
+        {
+          "word": "ini,",
+          "startMs": 86220,
+          "endMs": 86900
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "text": "United mengoleksi 8 poin",
+      "startMs": 87100,
+      "endMs": 88900,
+      "words": [
+        {
+          "word": "United",
+          "startMs": 87100,
+          "endMs": 87340
+        },
+        {
+          "word": "mengoleksi",
+          "startMs": 87380,
+          "endMs": 88160
+        },
+        {
+          "word": "8",
+          "startMs": 88160,
+          "endMs": 88520
+        },
+        {
+          "word": "poin",
+          "startMs": 88520,
+          "endMs": 88900
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "text": "dari 6 pertandingan",
+      "startMs": 88920,
+      "endMs": 90100,
+      "words": [
+        {
+          "word": "dari",
+          "startMs": 88920,
+          "endMs": 89220
+        },
+        {
+          "word": "6",
+          "startMs": 89320,
+          "endMs": 89560
+        },
+        {
+          "word": "pertandingan",
+          "startMs": 89560,
+          "endMs": 90100
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "text": "Liga Champions.",
+      "startMs": 90100,
+      "endMs": 91700,
+      "words": [
+        {
+          "word": "Liga",
+          "startMs": 90100,
+          "endMs": 90700
+        },
+        {
+          "word": "Champions.",
+          "startMs": 90780,
+          "endMs": 91700
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "text": "Kalau melihat jalannya pertandingan,",
+      "startMs": 91780,
+      "endMs": 93880,
+      "words": [
+        {
+          "word": "Kalau",
+          "startMs": 91780,
+          "endMs": 91980
+        },
+        {
+          "word": "melihat",
+          "startMs": 91980,
+          "endMs": 92340
+        },
+        {
+          "word": "jalannya",
+          "startMs": 92340,
+          "endMs": 92720
+        },
+        {
+          "word": "pertandingan,",
+          "startMs": 92720,
+          "endMs": 93880
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "text": "menurut kalian,",
+      "startMs": 93880,
+      "endMs": 95060,
+      "words": [
+        {
+          "word": "menurut",
+          "startMs": 93880,
+          "endMs": 94420
+        },
+        {
+          "word": "kalian,",
+          "startMs": 94460,
+          "endMs": 95060
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "text": "United kehilangan 2 poin",
+      "startMs": 95060,
+      "endMs": 96800,
+      "words": [
+        {
+          "word": "United",
+          "startMs": 95060,
+          "endMs": 95340
+        },
+        {
+          "word": "kehilangan",
+          "startMs": 95340,
+          "endMs": 95800
+        },
+        {
+          "word": "2",
+          "startMs": 95800,
+          "endMs": 96140
+        },
+        {
+          "word": "poin",
+          "startMs": 96140,
+          "endMs": 96800
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "text": "atau justru beruntung",
+      "startMs": 96900,
+      "endMs": 98000,
+      "words": [
+        {
+          "word": "atau",
+          "startMs": 96900,
+          "endMs": 97140
+        },
+        {
+          "word": "justru",
+          "startMs": 97180,
+          "endMs": 97500
+        },
+        {
+          "word": "beruntung",
+          "startMs": 97500,
+          "endMs": 98000
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "text": "mendapatkan 1 poin.",
+      "startMs": 98000,
+      "endMs": 99700,
+      "words": [
+        {
+          "word": "mendapatkan",
+          "startMs": 98000,
+          "endMs": 98520
+        },
+        {
+          "word": "1",
+          "startMs": 98520,
+          "endMs": 98820
+        },
+        {
+          "word": "poin.",
+          "startMs": 98820,
+          "endMs": 99700
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "text": "Tulis pendapat kalian di",
+      "startMs": 99800,
+      "endMs": 100920,
+      "words": [
+        {
+          "word": "Tulis",
+          "startMs": 99800,
+          "endMs": 100060
+        },
+        {
+          "word": "pendapat",
+          "startMs": 100060,
+          "endMs": 100570
+        },
+        {
+          "word": "kalian",
+          "startMs": 100580,
+          "endMs": 100760
+        },
+        {
+          "word": "di",
+          "startMs": 100770,
+          "endMs": 100920
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "text": "kolom komentar dan",
+      "startMs": 100920,
+      "endMs": 102300,
+      "words": [
+        {
+          "word": "kolom",
+          "startMs": 100920,
+          "endMs": 101180
+        },
+        {
+          "word": "komentar",
+          "startMs": 101180,
+          "endMs": 102000
+        },
+        {
+          "word": "dan",
+          "startMs": 102060,
+          "endMs": 102300
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "text": "jangan lupa follow",
+      "startMs": 102300,
+      "endMs": 103320,
+      "words": [
+        {
+          "word": "jangan",
+          "startMs": 102300,
+          "endMs": 102480
+        },
+        {
+          "word": "lupa",
+          "startMs": 102480,
+          "endMs": 103070
+        },
+        {
+          "word": "follow",
+          "startMs": 103080,
+          "endMs": 103320
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "text": "The United Indo untuk",
+      "startMs": 103320,
+      "endMs": 104730,
+      "words": [
+        {
+          "word": "The",
+          "startMs": 103320,
+          "endMs": 103600
+        },
+        {
+          "word": "United",
+          "startMs": 103600,
+          "endMs": 104050
+        },
+        {
+          "word": "Indo",
+          "startMs": 104080,
+          "endMs": 104450
+        },
+        {
+          "word": "untuk",
+          "startMs": 104460,
+          "endMs": 104730
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "text": "update Manchester United lainnya.",
+      "startMs": 104900,
+      "endMs": 106466,
+      "words": [
+        {
+          "word": "update",
+          "startMs": 104900,
+          "endMs": 105150
+        },
+        {
+          "word": "Manchester",
+          "startMs": 105340,
+          "endMs": 105740
+        },
+        {
+          "word": "United",
+          "startMs": 105760,
+          "endMs": 106100
+        },
+        {
+          "word": "lainnya.",
+          "startMs": 106100,
+          "endMs": 106466
+        }
+      ]
+    }
+  ],
+  "silences": [
+    {
+      "startMs": 1430,
+      "endMs": 1650,
+      "durationMs": 220
+    },
+    {
+      "startMs": 1760,
+      "endMs": 1910,
+      "durationMs": 150
+    },
+    {
+      "startMs": 6150,
+      "endMs": 6900,
+      "durationMs": 750
+    },
+    {
+      "startMs": 12670,
+      "endMs": 13500,
+      "durationMs": 830
+    },
+    {
+      "startMs": 14830,
+      "endMs": 14980,
+      "durationMs": 150
+    },
+    {
+      "startMs": 20170,
+      "endMs": 20610,
+      "durationMs": 440
+    },
+    {
+      "startMs": 20750,
+      "endMs": 20940,
+      "durationMs": 190
+    },
+    {
+      "startMs": 27870,
+      "endMs": 28560,
+      "durationMs": 690
+    },
+    {
+      "startMs": 31380,
+      "endMs": 31550,
+      "durationMs": 170
+    },
+    {
+      "startMs": 37590,
+      "endMs": 38340,
+      "durationMs": 750
+    },
+    {
+      "startMs": 39250,
+      "endMs": 39600,
+      "durationMs": 350
+    },
+    {
+      "startMs": 41680,
+      "endMs": 42160,
+      "durationMs": 480
+    },
+    {
+      "startMs": 46960,
+      "endMs": 47210,
+      "durationMs": 250
+    },
+    {
+      "startMs": 47430,
+      "endMs": 47610,
+      "durationMs": 180
+    },
+    {
+      "startMs": 50400,
+      "endMs": 50690,
+      "durationMs": 290
+    },
+    {
+      "startMs": 52500,
+      "endMs": 52640,
+      "durationMs": 140
+    },
+    {
+      "startMs": 52680,
+      "endMs": 52820,
+      "durationMs": 140
+    },
+    {
+      "startMs": 58660,
+      "endMs": 59300,
+      "durationMs": 640
+    },
+    {
+      "startMs": 62980,
+      "endMs": 63210,
+      "durationMs": 230
+    },
+    {
+      "startMs": 68590,
+      "endMs": 69020,
+      "durationMs": 430
+    },
+    {
+      "startMs": 69130,
+      "endMs": 69330,
+      "durationMs": 200
+    },
+    {
+      "startMs": 72250,
+      "endMs": 72510,
+      "durationMs": 260
+    },
+    {
+      "startMs": 76770,
+      "endMs": 77110,
+      "durationMs": 340
+    },
+    {
+      "startMs": 77260,
+      "endMs": 77400,
+      "durationMs": 140
+    },
+    {
+      "startMs": 84720,
+      "endMs": 85160,
+      "durationMs": 440
+    },
+    {
+      "startMs": 85170,
+      "endMs": 85390,
+      "durationMs": 220
+    },
+    {
+      "startMs": 90950,
+      "endMs": 91610,
+      "durationMs": 660
+    },
+    {
+      "startMs": 93350,
+      "endMs": 93570,
+      "durationMs": 220
+    },
+    {
+      "startMs": 96370,
+      "endMs": 96510,
+      "durationMs": 140
+    },
+    {
+      "startMs": 99040,
+      "endMs": 99660,
+      "durationMs": 620
+    },
+    {
+      "startMs": 106420,
+      "endMs": 106600,
+      "durationMs": 180
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import path from "path";
 import {
   parseCliArgs,
   resolveOutputTarget,
+  resolveWithin,
   runRemotionCli,
   validateEpisode,
   writeCreditsFromEpisode,
@@ -37,6 +38,18 @@ try {
     typeof flags.composition === "string" && flags.composition.trim()
       ? flags.composition.trim()
       : "FootballShort";
+
+  const videoOnly = Boolean(flags["video-only"] || flags["no-poster"]);
+  const posterCompositionId =
+    typeof flags["poster-composition"] === "string" &&
+    flags["poster-composition"].trim()
+      ? flags["poster-composition"].trim()
+      : "InstagramPoster";
+  const posterFilename =
+    typeof flags["poster-filename"] === "string" &&
+    flags["poster-filename"].trim()
+      ? flags["poster-filename"].trim()
+      : "poster.png";
 
   const crf =
     typeof flags.crf === "string" && flags.crf.trim() ? flags.crf.trim() : "17";
@@ -95,11 +108,50 @@ try {
   console.log(
     `  Output      : ${target.outputPath}${target.isRevision ? ` (revision: ${target.revisionLabel})` : ""}`,
   );
+  console.log(
+    `  Auto-Poster : ${videoOnly ? "disabled (--video-only)" : `${posterCompositionId} -> ${posterFilename}`}`,
+  );
   if (flags.frames) {
     console.log(`  Frame range : ${flags.frames}`);
   }
 
   runRemotionCli(remotionArgs);
+
+  let posterOutputPath = null;
+  if (!videoOnly) {
+    const candidatePosterPath = resolveWithin(target.outputDir, posterFilename);
+    let posterTarget = {
+      outputDir: target.outputDir,
+      outputPath: candidatePosterPath,
+      isRevision: target.isRevision,
+      revisionLabel: target.revisionLabel,
+    };
+
+    if (fs.existsSync(candidatePosterPath) && !flags.overwrite) {
+      posterTarget = resolveOutputTarget(
+        validation.paths.outDir,
+        posterFilename,
+        { overwrite: false },
+      );
+    }
+
+    const posterArgs = [
+      "still",
+      posterCompositionId,
+      posterTarget.outputPath,
+      `--props=${tempPropsPath}`,
+      "--image-format=png",
+    ];
+
+    console.log(`Rendering paired 4:5 poster for "${validation.paths.id}"`);
+    console.log(`  Composition : ${posterCompositionId}`);
+    console.log(
+      `  Output      : ${posterTarget.outputPath}${posterTarget.isRevision ? ` (revision: ${posterTarget.revisionLabel})` : ""}`,
+    );
+
+    runRemotionCli(posterArgs);
+    posterOutputPath = posterTarget.outputPath;
+  }
 
   const srtPath = path.join(target.outputDir, "captions.srt");
   if (writeSrtFromCaptions(configToRender.captions, srtPath)) {
@@ -115,6 +167,9 @@ try {
   );
   console.log(`  Exported    : ${creditsPath}`);
   console.log(`Render complete: ${target.outputPath}`);
+  if (posterOutputPath) {
+    console.log(`Poster complete: ${posterOutputPath}`);
+  }
 } catch (err) {
   console.error(
     `[episode:render] Error: ${err instanceof Error ? err.message : String(err)}`,

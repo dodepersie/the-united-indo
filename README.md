@@ -57,7 +57,7 @@ the-united-indo/
     episode-create.mjs                       # Buat scaffold episode baru
     episode-list.mjs                         # Daftar semua episode dan status output
     episode-validate.mjs                     # Validasi metadata, schema, dan aset lokal
-    episode-render.mjs                       # Render video MP4 + captions.srt + credits.txt
+    episode-render.mjs                       # Render video MP4 + poster 4:5 PNG otomatis + captions.srt + credits.txt
     episode-thumbnail.mjs                    # Render thumbnail 4:5 PNG
     episode-poster.mjs                       # Render poster statis 4:5 PNG
     align-audio.mjs                          # Transkrip Whisper + alignment kata + update episode.json
@@ -160,8 +160,11 @@ npm run dev
 ### 6. Render Video, Thumbnail, atau Poster Statis
 
 ```powershell
-# Render video utama 1080x1920 120 FPS + captions.srt + credits.txt
+# Render video utama 1080x1920 120 FPS + poster 4:5 otomatis (poster.png) + captions.srt + credits.txt
 npm run episode:render -- --id 2026-12-10-preview-mu-vs-arsenal
+
+# Render video saja tanpa poster otomatis (khusus jika diminta video only)
+npm run episode:render -- --id 2026-12-10-preview-mu-vs-arsenal --video-only
 
 # Render potongan pendek untuk cek cepat (contoh: 24 frame pertama)
 npm run episode:render -- --id 2026-12-10-preview-mu-vs-arsenal --frames=0-23
@@ -174,6 +177,9 @@ npm run episode:poster -- --id 2026-12-10-preview-mu-vs-arsenal
 ```
 
 Opsi tambahan yang didukung pada `episode:render`:
+- `--video-only` (atau `--no-poster`): lewati render poster 4:5 otomatis jika hanya butuh video.
+- `--poster-composition=<id>`: override komposisi poster (default `InstagramPoster`).
+- `--poster-filename=<nama.png>`: override nama file poster (default `poster.png`).
 - `--frames=<start-end>`: render rentang frame tertentu.
 - `--crf=<16|17|18>`: kualitas H.264 (default `17`).
 - `--fps=<angka>`: override FPS saat render jika diperlukan.
@@ -200,7 +206,7 @@ Untuk merender ulang episode lama, cukup jalankan kembali `episode:render`, `epi
 | `npm run episode:create` | Membuat scaffold episode terisolasi baru | `--id`, `--topic`, `--preset`, `--title`, `--fps` |
 | `npm run episode:list` | Menampilkan daftar episode dan status output | `--json` |
 | `npm run episode:validate` | Memvalidasi metadata JSON, durasi audio, dan aset lokal | `--id`, `--mode <video\|thumbnail\|poster>`, `--require-narration` |
-| `npm run episode:render` | Merender video `1080x1920` H.264 MP4 + `captions.srt` + `credits.txt` | `--id`, `--frames`, `--revision`, `--crf`, `--fps`, `--overwrite`, `--show-safe-guides` |
+| `npm run episode:render` | Merender video `1080x1920` H.264 MP4 + poster `1080x1350` PNG otomatis + `captions.srt` + `credits.txt` | `--id`, `--video-only`, `--frames`, `--revision`, `--crf`, `--fps`, `--overwrite`, `--show-safe-guides` |
 | `npm run episode:thumbnail` | Merender thumbnail `1080x1350` PNG | `--id`, `--revision`, `--overwrite`, `--filename`, `--show-safe-guides` |
 | `npm run episode:poster` | Merender poster statis `1080x1350` PNG + `credits.txt` | `--id`, `--revision`, `--overwrite`, `--filename`, `--show-safe-guides` |
 | `npm run preset` | Membuat episode baru dari preset (`injury-update`, `news-story`, `player-ratings`) | `<preset>`, `--id`, `--title`, `--fps` |

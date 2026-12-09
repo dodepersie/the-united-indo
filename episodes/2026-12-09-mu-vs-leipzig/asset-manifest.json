@@ -1,0 +1,157 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "2026-12-09-mu-vs-leipzig",
+  "updatedAt": "2026-12-09T01:51:40.480Z",
+  "assets": [
+    {
+      "path": "episodes/2026-12-09-mu-vs-leipzig/voiceover.mp3",
+      "role": "narration",
+      "sourcePageUrl": "user-upload://WhatsApp_Audio_2026-12-09_at_06.10.16.mpeg",
+      "creatorCredit": "User-uploaded ElevenLabs narration",
+      "date": "2026-12-09",
+      "verified": true,
+      "licenseOrPermission": "User-supplied original narration",
+      "status": "present"
+    },
+    {
+      "path": "episodes/2026-12-09-mu-vs-leipzig/images/cunha-vs-leipzig.jpg",
+      "role": "uploaded-match-photo",
+      "sourcePageUrl": "user-upload://Image-2-Matheus-Cunha-vs-RB-Leipzig",
+      "creatorCredit": "User-uploaded match photography",
+      "date": "2026-12-08",
+      "verified": true,
+      "licenseOrPermission": "User-supplied priority asset (note: uploaded Image 1 was byte-identical to Image 2)",
+      "status": "present"
+    },
+    {
+      "path": "episodes/2026-12-09-mu-vs-leipzig/images/mbeumo-vs-leipzig.jpg",
+      "role": "uploaded-match-photo",
+      "sourcePageUrl": "user-upload://Image-3-Bryan-Mbeumo-vs-RB-Leipzig",
+      "creatorCredit": "User-uploaded match photography",
+      "date": "2026-12-08",
+      "verified": true,
+      "licenseOrPermission": "User-supplied priority asset",
+      "status": "present"
+    },
+    {
+      "path": "episodes/2026-12-09-mu-vs-leipzig/images/de-ligt-vs-leipzig.jpg",
+      "role": "uploaded-match-photo",
+      "sourcePageUrl": "user-upload://Image-4-Matthijs-de-Ligt-vs-RB-Leipzig",
+      "creatorCredit": "User-uploaded match photography",
+      "date": "2026-12-08",
+      "verified": true,
+      "licenseOrPermission": "User-supplied priority asset",
+      "status": "present"
+    },
+    {
+      "path": "episodes/2026-12-09-mu-vs-leipzig/images/mazraoui-vs-leipzig.jpg",
+      "role": "uploaded-match-photo",
+      "sourcePageUrl": "user-upload://Image-5-Noussair-Mazraoui-vs-RB-Leipzig",
+      "creatorCredit": "User-uploaded match photography",
+      "date": "2026-12-08",
+      "verified": true,
+      "licenseOrPermission": "User-supplied priority asset",
+      "status": "present"
+    },
+    {
+      "path": "episodes/2026-12-09-mu-vs-leipzig/images/dorgu-vs-leipzig.jpg",
+      "role": "uploaded-match-photo",
+      "sourcePageUrl": "user-upload://Image-6-Patrick-Dorgu-vs-RB-Leipzig",
+      "creatorCredit": "User-uploaded match photography",
+      "date": "2026-12-08",
+      "verified": true,
+      "licenseOrPermission": "User-supplied priority asset",
+      "status": "present"
+    },
+    {
+      "path": "episodes/2026-12-09-mu-vs-leipzig/images/mason-mount.png",
+      "role": "player-portrait",
+      "sourcePageUrl": "https://www.fotmob.com/players/750032/mason-mount",
+      "creatorCredit": "FotMob Player Image (ID 750032)",
+      "date": "2026-12-09",
+      "verified": true,
+      "licenseOrPermission": "Editorial player portrait",
+      "status": "present"
+    },
+    {
+      "path": "episodes/2026-12-09-mu-vs-leipzig/images/joshua-zirkzee.png",
+      "role": "player-portrait",
+      "sourcePageUrl": "https://www.fotmob.com/players/950830/joshua-zirkzee",
+      "creatorCredit": "FotMob Player Image (ID 950830)",
+      "date": "2026-12-09",
+      "verified": true,
+      "licenseOrPermission": "Editorial player portrait",
+      "status": "present"
+    },
+    {
+      "path": "episodes/2026-12-09-mu-vs-leipzig/images/senne-lammens.png",
+      "role": "player-portrait",
+      "sourcePageUrl": "https://www.fotmob.com/players/1178602/senne-lammens",
+      "creatorCredit": "FotMob Player Image (ID 1178602)",
+      "date": "2026-12-09",
+      "verified": true,
+      "licenseOrPermission": "Editorial player portrait",
+      "status": "present"
+    },
+    {
+      "path": "episodes/2026-12-09-mu-vs-leipzig/images/ridle-baku.png",
+      "role": "player-portrait",
+      "sourcePageUrl": "https://www.fotmob.com/players/883087/ridle-baku",
+      "creatorCredit": "FotMob Player Image (ID 883087)",
+      "date": "2026-12-09",
+      "verified": true,
+      "licenseOrPermission": "Editorial player portrait",
+      "status": "present"
+    },
+    {
+      "path": "episodes/2026-12-09-mu-vs-leipzig/images/pochettino.jpg",
+      "role": "coach-photo",
+      "sourcePageUrl": "local://public/images/pochettino.jpg",
+      "creatorCredit": "Studio local archive",
+      "date": "2026-12-05",
+      "verified": true,
+      "licenseOrPermission": "Existing studio archive asset",
+      "status": "present"
+    },
+    {
+      "path": "episodes/2026-12-09-mu-vs-leipzig/images/andrey-santos.jpg",
+      "role": "player-photo",
+      "sourcePageUrl": "local://public/images/andrey-santos.jpg",
+      "creatorCredit": "Studio local archive",
+      "date": "2026-12-05",
+      "verified": true,
+      "licenseOrPermission": "Existing studio archive asset",
+      "status": "present"
+    },
+    {
+      "path": "episodes/2026-12-09-mu-vs-leipzig/images/youri-tielemans.jpg",
+      "role": "player-photo",
+      "sourcePageUrl": "local://public/images/youri-tielemans.jpg",
+      "creatorCredit": "Studio local archive",
+      "date": "2026-12-05",
+      "verified": true,
+      "licenseOrPermission": "Existing studio archive asset",
+      "status": "present"
+    },
+    {
+      "path": "episodes/2026-12-09-mu-vs-leipzig/images/coventry-celebration.jpg",
+      "role": "archive-match-photo",
+      "sourcePageUrl": "local://public/images/coventry-celebration.jpg",
+      "creatorCredit": "Studio local archive (Man United vs Coventry City)",
+      "date": "2026-12-05",
+      "verified": true,
+      "licenseOrPermission": "Existing studio archive asset",
+      "status": "present"
+    },
+    {
+      "path": "episodes/2026-12-09-mu-vs-leipzig/audio/documentary-score.wav",
+      "role": "bgm",
+      "sourcePageUrl": "local://scripts/generate-bgm.mjs",
+      "creatorCredit": "Synthesized locally by scripts/generate-bgm.mjs",
+      "date": "2026-12-09",
+      "verified": true,
+      "licenseOrPermission": "Project-generated original BGM",
+      "status": "present"
+    }
+  ]
+}

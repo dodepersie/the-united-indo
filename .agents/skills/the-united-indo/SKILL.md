@@ -14,9 +14,10 @@ ChatGPT handles research for editorial scripts and Indonesian ElevenLabs narrati
 Choose the mode from the user's request:
 
 - **REFACTOR**: only when explicitly asked to migrate, refactor or initialize the multi-episode architecture. Never repeat migration on each production request.
-- **PRODUCTION**: create a new episode from the user's JSON and uploaded audio, using the existing studio. If architecture is missing, report it and perform migration only when authorized; do not silently replace the project.
-- **REVISION**: edit the named episode only. Preserve its source and prior deliverables; output a versioned revision unless overwrite is explicitly authorized.
-- **POSTER**: render a static 4:5 editorial image, with no narration required.
+- **AUTO PRODUCTION**: create a new episode directly from the user's topic, editorial brief, and uploaded audio by building the verified episode configuration and assets automatically in the existing studio. Automatically generates both the 9:16 video (`video.mp4`, 1080×1920, native 120 FPS) and the paired 4:5 poster (`poster.png`, 1080×1350, PNG) by default unless the user explicitly requests video only.
+- **JSON PRODUCTION**: create a new episode from the user's supplied episode JSON and uploaded audio, using the existing studio. Automatically generates both the 9:16 video (`video.mp4`, 1080×1920, native 120 FPS) and the paired 4:5 poster (`poster.png`, 1080×1350, PNG) by default unless the user explicitly requests video only. If architecture is missing, report it and perform migration only when authorized; do not silently replace the project.
+- **REVISION**: edit the named episode only. Preserve its source and prior deliverables; output a versioned revision (including the paired poster unless video-only is requested) unless overwrite is explicitly authorized.
+- **POSTER**: render a static 4:5 editorial image (`poster.png`), with no narration required.
 
 Always inspect relevant existing source, AGENTS.md, skills, package scripts and brand settings first. Reuse the approved studio. If another existing skill is present, preserve its non-conflicting project-specific requirements. Do not create a second Remotion project inside the existing one.
 
@@ -72,6 +73,7 @@ the-united-indo/
       alignment.json
   out/<episode_id>/
     video.mp4
+    poster.png
     thumbnail.png
     captions.srt
     credits.txt
@@ -129,15 +131,17 @@ Explain that Git synchronizes tracked source/metadata, not ignored audio, photos
 
 Run TypeScript checks and existing tests, load compositions, verify two isolated test episodes, validate create/list/render commands, perform a short test render, verify old outputs unchanged, inspect Git diff. Clean only temporary fixtures created by this task. Report created/modified files, migrated episodes, missing assets, verified commands, test results and remaining issues. Do not generate a news video during migration unless separately requested. Leave commit/push to the user.
 
-## 3. PRODUCTION — every new video
+## 3. PRODUCTION — every new video (AUTO PRODUCTION & JSON PRODUCTION)
 
-1. Read the episode JSON, detect the uploaded ElevenLabs audio (MP3/WAV/M4A/AAC) and check current project configuration. If multiple audio files are ambiguous, do not guess. If no narration is present, do not synthesize one; report the missing input.
-2. Create an isolated episode with unique ID. Save the actual prompt, sources, manifests and typed episode props. Keep previous content untouched.
+Both **AUTO PRODUCTION** and **JSON PRODUCTION** follow this workflow and **automatically generate both the 9:16 video (`1080×1920`, native 120 FPS) and the paired 4:5 poster (`1080×1350`, high-resolution PNG) inside the same episode output directory (`out/<episode_id>/`) by default**, unless the user explicitly requests video only (pass `--video-only` to `episode:render`).
+
+1. Read the episode brief/JSON, detect the uploaded ElevenLabs audio (MP3/WAV/M4A/AAC) and check current project configuration. If multiple audio files are ambiguous, do not guess. If no narration is present, do not synthesize one; report the missing input.
+2. Create an isolated episode with unique ID. Save the actual prompt, sources, manifests and typed episode props. Keep previous episodes and outputs untouched.
 3. Verify material match facts, names, dates, transfers and source attribution. Use authoritative, current sources; clearly distinguish confirmed facts, rumors, opinions, predictions and archives. Do not silently invent data or URLs. Flag conflicts with recorded narration; do not silently change the audio.
 4. Independently retrieve authorized photographs, crests, competition logos, music and SFX. No routine manual image uploads required. Use user-provided assets if explicitly requested.
 5. Measure narration using FFprobe or equivalent; build actual word-level alignment and scene timing from the audio. No guessed timing. Build the visual sequence from spoken cues.
-6. Implement the episode using the approved reusable design. Preview and fix layout, timing, animation and asset issues. Render the actual video and verify the result. Render the requested thumbnail/poster as a dedicated still. Do not stop after generating code or a website.
-7. Return output paths, resolution/FPS/duration, credits, verified QA and any blockers. Do not claim a render or retrieval succeeded without checking the actual files.
+6. Implement the episode using the approved reusable design. Preview and fix layout, timing, animation and asset issues. Render the 9:16 video (`video.mp4`) and automatically render the paired 4:5 poster (`poster.png`) via the dedicated `InstagramPoster` Remotion Still composition into the same episode directory (unless the user explicitly requested video only). Verify both outputs. Do not stop after generating code or a website.
+7. Return output paths (both `video.mp4` and `poster.png` unless video-only), resolution/FPS/duration, credits, verified QA and any blockers. Do not claim a render or retrieval succeeded without checking the actual files.
 
 Supported topics: match preview, post-match review, player ratings, tactical analysis, transfer rumors and confirmations, injury updates, manager interviews, breaking news, historical football facts, and static Instagram news posters. Do not hardcode one match as the default content of the studio.
 
@@ -198,28 +202,31 @@ CapCut Selected Text: white words, only currently spoken word yellow `#FFD43B`, 
 
 Select authorized cinematic BGM and scene-specific SFX (impact, whoosh, scoreboard click, crowd ambience, count-up, tension and CTA). Duck under narration; avoid excessive volume, clipping, and repeated generic whooshes. Aim for roughly -14 LUFS integrated and no more than -1 dBTP as suitable for the final mix; prioritize clear narration. Do not pass stock crowd sound off as authentic event audio.
 
-## 9. Thumbnails and static posters
+## 9. Automatic 4:5 posters and thumbnails
 
-Dedicated Remotion still 1080×1350, 4:5, PNG, no crop of the 9:16 frame. Respect 203px top/bottom branding areas and 48px side margins. Match approved intro/visual style; no automatic channel logo, subtitles, progress bar or watermark. Dark full-bleed background, stable rounded red editorial card if consistent with reference, authentic focal photos and concise white/yellow headline. Official transparent competition and club logos where relevant. Render a separate thumbnail still only when requested or specified by the episode workflow; otherwise preserve the intro as the intended thumbnail reference. Static posters require no audio and export separately as `poster.png` (or the requested filename) without pretending to render a video.
+Whenever a 9:16 video is requested — in both **AUTO PRODUCTION** and **JSON PRODUCTION** modes — **automatically generate a paired 4:5 poster (`poster.png`) alongside `video.mp4` inside the same episode output directory (`out/<episode_id>/`, or `out/<episode_id>/revisions/<label>/` for revisions)** by default, unless the user explicitly requests video only (`--video-only`).
+
+Dedicated Remotion Still composition (`InstagramPoster` / `src/compositions/PosterComposition.tsx`):
+- Resolution and format: `1080×1350` (4:5), high-resolution PNG (`--image-format=png`).
+- Layout adaptation: adapted specifically for 4:5 (`CinematicIntro` in `thumbnail` mode), never a crop of the 9:16 video frame.
+- Visual continuity: uses the same headline, visual identity, dark full-bleed backdrop, stable rounded red editorial card, and main photographs as the video intro (with optional `config.poster` overrides when needed).
+- Safe areas: strictly reserves 15% top (`203px`) and 15% bottom (`203px`, content inside `y=203..1147`) for manual branding, with at least `48px` side margins.
+- Clean overlay rules: hides subtitles and the video progress bar; never automatically inserts The United Indo logo or watermark.
+- Authentic logos: uses authentic transparent full-color club crests and competition logos (`objectFit: "contain"`).
+
+Standalone `POSTER` mode (`npm run episode:poster -- --id <episode_id>`) requires no narration audio and exports `poster.png` (or the requested `--filename`) without rendering a video. The dedicated `Thumbnail` Still composition (`npm run episode:thumbnail -- --id <episode_id>`) remains available whenever a separate `thumbnail.png` is explicitly requested.
 
 ## 10. QA and output contract
 
-Before finalizing: verify source facts, photo identities/dates/permissions, logos/alpha, typography, 15% safe areas, 50px progress spacing, stable borders, correct score/lineup/stat values, actual audio and caption sync, deterministic GSAP, 120 FPS video, dedicated 4:5 still when requested, no clipping/black frames or missing assets. Use preview and consecutive-frame inspection; run typecheck and FFprobe or equivalent on actual outputs. Never overwrite prior renders by default. If required assets, alignment, environment, renderer or authorization is missing, state the exact blocker and what succeeded; no false completion claims.
+Before finalizing: verify source facts, photo identities/dates/permissions, logos/alpha, typography, 15% safe areas, 50px progress spacing, stable borders, correct score/lineup/stat values, actual audio and caption sync, deterministic GSAP, 120 FPS video, dedicated 4:5 poster (1080×1350 PNG, unless video-only was explicitly requested), no clipping/black frames or missing assets. Use preview and consecutive-frame inspection; run typecheck and FFprobe or equivalent on actual outputs. Never overwrite prior renders by default. If required assets, alignment, environment, renderer or authorization is missing, state the exact blocker and what succeeded; no false completion claims.
 
-Video outputs: `out/<episode_id>/video.mp4`, optional `thumbnail.png`, `captions.srt`, `credits.txt`; static `poster.png` as requested. Retain editable episode props, source metadata, manifest and alignment for reproducibility. Report actual paths and test results, unresolved issues, any intentional deviations, and whether the media are local-only. Do not automatically commit or push. Do not change permanent studio design during ordinary episode production without explicit instruction.
+Video outputs (default, AUTO PRODUCTION & JSON PRODUCTION): `out/<episode_id>/video.mp4`, `out/<episode_id>/poster.png` (automatically generated unless the user explicitly requests video only), optional `thumbnail.png`, `captions.srt`, `credits.txt`; standalone static poster mode exports `out/<episode_id>/poster.png` + `credits.txt`. Retain editable episode props, source metadata, manifest and alignment for reproducibility. Report actual paths and test results, unresolved issues, any intentional deviations, and whether the media are local-only. Do not automatically commit or push. Do not change permanent studio design during ordinary episode production without explicit instruction.
 
 ## 11. Implemented Studio Mapping
 
-- **Canonical compositions (`src/Root.tsx`):** `FootballShort` (1080×1920, default native 120 FPS, `calculateMetadata` driven by `audioDurationSeconds` or `config.durationMs`), `Thumbnail` (1080×1350 4:5 PNG still), `InstagramPoster` (1080×1350 4:5 PNG still via `src/compositions/PosterComposition.tsx`). Legacy `TheUnitedIndoMaster`, `TheUnitedIndoThumbnail`, and `Presets/*` remain registered for backward compatibility.
+- **Canonical compositions (`src/Root.tsx`):** `FootballShort` (`src/MasterComposition.tsx`, 1080×1920, default native 120 FPS, `calculateMetadata` driven by `audioDurationSeconds` or `config.durationMs`), `InstagramPoster` (`src/compositions/PosterComposition.tsx`, 1080×1350 4:5 PNG Still), `Thumbnail` (`src/ThumbnailComposition.tsx`, 1080×1350 4:5 PNG Still). Legacy `TheUnitedIndoMaster`, `TheUnitedIndoThumbnail`, and `Presets/*` remain registered for backward compatibility.
+- **Reusable modules:** `src/components/`, `src/scenes/SceneRenderer.tsx`, `src/lib/{schema,theme,fonts,assets}.ts`.
 - **Episode metadata & templates:** `episodes/<episode_id>/{episode.json,production-prompt.json,sources.json,asset-manifest.json}` scaffolded from `templates/*.template.json`.
 - **Shared vs isolated media:** Reusable assets live in `public/shared/{logos,backdrops,sfx,music,fonts}`; per-episode media live in gitignored `public/episodes/<episode_id>/`; renders export to gitignored `out/<episode_id>/` with automatic non-destructive versioning into `out/<episode_id>/revisions/` when an output already exists.
-- **Verified cross-platform scripts (`scripts/`):** `npm run typecheck`, `npm run episode:create -- --id <id>`, `npm run episode:list`, `npm run episode:validate -- --id <id>`, `npm run episode:render -- --id <id>` (supports `--frames`, `--revision`, `--crf`, `--overwrite`), `npm run episode:thumbnail -- --id <id>`, `npm run episode:poster -- --id <id>`.
+- **Verified cross-platform scripts (`scripts/`):** `npm run typecheck`, `npm run episode:create -- --id <id>`, `npm run episode:list`, `npm run episode:validate -- --id <id>`, `npm run episode:render -- --id <id>` (renders `video.mp4` + paired `poster.png` + `captions.srt` + `credits.txt` by default; supports `--video-only`, `--frames`, `--revision`, `--crf`, `--fps`, `--overwrite`, `--poster-composition`, `--poster-filename`), `npm run episode:thumbnail -- --id <id>`, `npm run episode:poster -- --id <id>`.
 - **Legacy migration & single source of truth:** Root `video-data.json` was retired after migrating its content to `episodes/2026-12-05-injury-update-rb-leipzig/episode.json`. `src/Root.tsx` loads neutral `templates/episode.template.json` by default and dynamically injects each episode's `episodes/<id>/episode.json` via Remotion `--props`. Original `public/audio/` and `public/images/` were preserved non-destructively.
-
-## 11. Implemented studio map (post-REFACTOR)
-
-- **Canonical compositions (`src/Root.tsx`)**: `FootballShort` (`src/MasterComposition.tsx`, 1080×1920, default 120 FPS, `calculateMetadata`), `Thumbnail` (`src/ThumbnailComposition.tsx`, 1080×1350 PNG), `InstagramPoster` (`src/compositions/PosterComposition.tsx`, 1080×1350 PNG). Legacy IDs `TheUnitedIndoMaster`, `TheUnitedIndoThumbnail`, and `Presets/*` remain available for backward compatibility.
-- **Reusable modules**: `src/components/`, `src/scenes/SceneRenderer.tsx`, `src/lib/{schema,theme,fonts,assets}.ts`.
-- **Shared assets**: `public/shared/{sfx,music,logos,backdrops,fonts}/`. Legacy `public/audio/` and `public/images/` were preserved non-destructively.
-- **Episode templates & CLI**: `templates/*.template.json` and `scripts/{episode-create,episode-list,episode-validate,episode-render,episode-thumbnail,episode-poster}.mjs` powered by `scripts/lib/episode-utils.mjs`.
-- **Tested npm commands**: `npm run typecheck`, `npm run episode:create -- --id <id>`, `npm run episode:list`, `npm run episode:validate -- --id <id>`, `npm run episode:render -- --id <id> [--frames 0-29] [--revision <label>]`, `npm run episode:thumbnail -- --id <id>`, `npm run episode:poster -- --id <id>`.
