@@ -33,7 +33,7 @@ npm run setup:whisper
 ### Batas Sinkronisasi Git Antar PC
 
 - **Ikut Git (version-controlled)**: kode sumber (`src/`), script (`scripts/`), skill (`.agents/skills/the-united-indo/SKILL.md`), template (`templates/`), aset bersama (`public/shared/`), dan konfigurasi/metadata episode (`episodes/<episode_id>/*.json`).
-- **Diabaikan Git (`.gitignore`)**: media khusus per episode (`public/episodes/`), hasil render (`out/`), file sementara (`.tmp/`, `.cache/`), dan kredensial lokal (`.env`).
+- **Diabaikan Git (`.gitignore`)**: media khusus per episode (`public/episodes/`), hasil render (`out/`), bundle & state cloud sementara (`.cloud/`), model Whisper (`whisper.cpp/*.bin`), file sementara (`.tmp/`, `.cache/`), dan kredensial lokal (`.env`). Jangan pernah `git add -f` file yang diabaikan atau commit file berukuran besar.
 - Untuk merender ulang episode lama di PC lain, salin folder `public/episodes/<episode_id>/` dari PC asal atau ambil ulang aset resminya mengikuti catatan di `episodes/<episode_id>/asset-manifest.json`.
 
 ## Struktur Direktori dan Data Episode
@@ -199,6 +199,43 @@ npm run episode:list -- --json
 
 Untuk merender ulang episode lama, cukup jalankan kembali `episode:render`, `episode:thumbnail`, atau `episode:poster` dengan `--id` episode tersebut. File lama di `out/<id>/` **tidak pernah ditimpa secara default**: hasil render baru otomatis masuk ke `out/<id>/revisions/rev-001/`, `rev-002/`, dan seterusnya, kecuali jika kamu menambahkan `--revision <nama>` atau `--overwrite`.
 
+### 8. Render di Cloud via GitHub Actions (`GITHUB` Mode)
+
+Mode default tetap **`LOCAL`** hingga cloud rendering selesai diuji. Untuk merender di runner Linux GitHub Actions (`ubuntu-latest`) tanpa memakai penyimpanan cloud eksternal:
+
+**Prasyarat sekali per PC:**
+1. Instal GitHub CLI (`gh`) dan login: `gh auth login` (akses ke repo privat `dodepersie/the-united-indo`).
+2. Pastikan commit kode/workflow terbaru sudah di-push ke remote (script tidak pernah auto-commit atau auto-push).
+
+**Alur Cloud Rendering (disarankan mulai dari smoke test 5 detik):**
+
+```powershell
+# 1. Smoke test 5 detik (600 frame @ 120 FPS + poster 4:5 otomatis)
+npm run cloud:submit -- --id 2026-12-10-preview-mu-vs-arsenal --smoke
+
+# 2. Render penuh 120 FPS + poster 4:5 otomatis
+npm run cloud:submit -- --id 2026-12-10-preview-mu-vs-arsenal
+
+# (Alternatif lewat episode:render dengan mode eksplisit, tanpa fallback lokal)
+npm run episode:render -- --id 2026-12-10-preview-mu-vs-arsenal --mode=github
+
+# 3. Cek status, durasi render, dan penggunaan runner
+npm run cloud:status -- --run <run_id>
+npm run cloud:status -- --run <run_id> --watch
+
+# 4. Download hasil artifact ke out/<episode_id>/ (non-destruktif)
+npm run cloud:download -- --run <run_id>
+
+# 5. Bersihkan Release privat sementara, tag, artifact, dan file sementara .cloud/
+npm run cloud:cleanup -- --run <run_id>
+```
+
+**Kontrol Biaya & Keamanan Cloud:**
+- Hanya berjalan via `workflow_dispatch` manual (tidak pernah otomatis pada `git push`).
+- Runner standar `ubuntu-latest` saja (tanpa paid runner fallback), maksimal **1 job simultan** (`concurrency`), timeout maksimal **120 menit**, dan retensi artifact **1 hari**.
+- Media episode dikirim lewat temporary private GitHub Release (`episode-bundle.zip` + verifikasi SHA-256), lalu dihapus via `cloud:cleanup`.
+- Jika cloud render gagal, script **tidak pernah diam-diam fallback ke render lokal**.
+
 ## Ringkasan Semua Script (`package.json`)
 
 | Perintah | Fungsi | Flag Utama |
@@ -206,9 +243,13 @@ Untuk merender ulang episode lama, cukup jalankan kembali `episode:render`, `epi
 | `npm run episode:create` | Membuat scaffold episode terisolasi baru | `--id`, `--topic`, `--preset`, `--title`, `--fps` |
 | `npm run episode:list` | Menampilkan daftar episode dan status output | `--json` |
 | `npm run episode:validate` | Memvalidasi metadata JSON, durasi audio, dan aset lokal | `--id`, `--mode <video\|thumbnail\|poster>`, `--require-narration` |
-| `npm run episode:render` | Merender video `1080x1920` H.264 MP4 + poster `1080x1350` PNG otomatis + `captions.srt` + `credits.txt` | `--id`, `--video-only`, `--frames`, `--revision`, `--crf`, `--fps`, `--overwrite`, `--show-safe-guides` |
+| `npm run episode:render` | Merender video `1080x1920` H.264 MP4 + poster `1080x1350` PNG otomatis + `captions.srt` + `credits.txt` (`LOCAL` default / `GITHUB`) | `--id`, `--mode <local\|github>`, `--video-only`, `--frames`, `--revision`, `--crf`, `--fps`, `--overwrite`, `--show-safe-guides` |
 | `npm run episode:thumbnail` | Merender thumbnail `1080x1350` PNG | `--id`, `--revision`, `--overwrite`, `--filename`, `--show-safe-guides` |
 | `npm run episode:poster` | Merender poster statis `1080x1350` PNG + `credits.txt` | `--id`, `--revision`, `--overwrite`, `--filename`, `--show-safe-guides` |
+| `npm run cloud:submit` | Paketkan aset episode ke private Release sementara dan jalankan GitHub Actions | `--id`, `--smoke`, `--video-only`, `--fps`, `--crf`, `--frames`, `--ref`, `--watch`, `--dry-run` |
+| `npm run cloud:status` | Pantau status run GitHub Actions, durasi render, dan runner | `--run`, `--watch`, `--repo` |
+| `npm run cloud:download` | Unduh artifact hasil render cloud ke `out/<episode_id>/` | `--run`, `--id`, `--revision`, `--overwrite`, `--repo` |
+| `npm run cloud:cleanup` | Hapus private Release sementara, tag, artifact Actions, dan file sementara `.cloud/` | `--run`, `--tag`, `--repo` |
 | `npm run preset` | Membuat episode baru dari preset (`injury-update`, `news-story`, `player-ratings`) | `<preset>`, `--id`, `--title`, `--fps` |
 | `npm run audio:align` | Transkrip Whisper + alignment kata + update `episode.json` | `--id`, `--audio`, `--sync-scenes`, `--skip-whisper` |
 | `npm run audio:bgm` | Generate BGM dokumenter WAV sesuai durasi | `--id`, `--duration` |

@@ -1,6 +1,8 @@
+import cp from "child_process";
 import fs from "fs";
 import os from "os";
 import path from "path";
+import { fileURLToPath } from "url";
 import {
   parseCliArgs,
   resolveOutputTarget,
@@ -11,7 +13,32 @@ import {
   writeSrtFromCaptions,
 } from "./lib/episode-utils.mjs";
 
-const { flags } = parseCliArgs(process.argv.slice(2));
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const rawArgs = process.argv.slice(2);
+const { flags } = parseCliArgs(rawArgs);
+const renderMode = String(
+  flags.mode ?? process.env.RENDER_MODE ?? "local",
+)
+  .trim()
+  .toLowerCase();
+
+if (renderMode !== "local" && renderMode !== "github") {
+  console.error(
+    `[episode:render] Invalid --mode "${renderMode}". Supported modes: local (default), github.`,
+  );
+  process.exit(1);
+}
+
+if (renderMode === "github") {
+  const cloudSubmitScript = path.join(__dirname, "cloud-submit.mjs");
+  const res = cp.spawnSync(process.execPath, [cloudSubmitScript, ...rawArgs], {
+    stdio: "inherit",
+  });
+  process.exit(res.status ?? 1);
+}
+
 let tempPropsPath = null;
 
 try {

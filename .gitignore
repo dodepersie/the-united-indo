@@ -10,6 +10,9 @@
 /public/downloads/
 /public/generated/
 
+# Cloud rendering temporary bundles and state
+/.cloud/
+
 # Temporary files
 /.cache/
 /.tmp/
@@ -22,9 +25,10 @@
 
 # Operating system
 Thumbs.db
-.DS_Store/whisper.cpp/ggml-*.bin
+.DS_Store
 
 # Whisper models and build artifacts
 /whisper.cpp/ggml-*.bin
+/whisper.cpp/*.bin
 /whisper.cpp/models/*.bin
 /whisper.cpp/build/

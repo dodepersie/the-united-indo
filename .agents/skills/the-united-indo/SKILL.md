@@ -14,10 +14,14 @@ ChatGPT handles research for editorial scripts and Indonesian ElevenLabs narrati
 Choose the mode from the user's request:
 
 - **REFACTOR**: only when explicitly asked to migrate, refactor or initialize the multi-episode architecture. Never repeat migration on each production request.
-- **AUTO PRODUCTION**: create a new episode directly from the user's topic, editorial brief, and uploaded audio by building the verified episode configuration and assets automatically in the existing studio. Automatically generates both the 9:16 video (`video.mp4`, 1080×1920, native 120 FPS) and the paired 4:5 poster (`poster.png`, 1080×1350, PNG) by default unless the user explicitly requests video only.
+- **AUTO PRODUCTION**: create a new episode directly from the user's topic, editorial brief, uploaded narration, and/or uploaded images by automatically generating the verified episode configuration (`episodes/<id>/episode.json`, `sources.json`, `asset-manifest.json`) and retrieving any remaining authentic assets in the existing studio. Automatically generates both the 9:16 video (`video.mp4`, 1080×1920, native 120 FPS) and the paired 4:5 poster (`poster.png`, 1080×1350, PNG) by default unless the user explicitly requests video only.
 - **JSON PRODUCTION**: create a new episode from the user's supplied episode JSON and uploaded audio, using the existing studio. Automatically generates both the 9:16 video (`video.mp4`, 1080×1920, native 120 FPS) and the paired 4:5 poster (`poster.png`, 1080×1350, PNG) by default unless the user explicitly requests video only. If architecture is missing, report it and perform migration only when authorized; do not silently replace the project.
 - **REVISION**: edit the named episode only. Preserve its source and prior deliverables; output a versioned revision (including the paired poster unless video-only is requested) unless overwrite is explicitly authorized.
 - **POSTER**: render a static 4:5 editorial image (`poster.png`), with no narration required.
+
+Rendering target modes (applies to AUTO PRODUCTION, JSON PRODUCTION, and REVISION):
+- **LOCAL (default)**: renders on the current machine using `npm run episode:render -- --id <episode_id>` (`--mode=local`). Keep `LOCAL` as the default until GitHub Actions cloud rendering has been successfully tested end-to-end.
+- **GITHUB (cloud)**: renders on GitHub Actions (`ubuntu-latest`, `.github/workflows/render-video.yml`) using `npm run cloud:submit -- --id <episode_id>` (or `npm run episode:render -- --id <episode_id> --mode=github`). Triggered when the user asks in natural language to render in the cloud / GitHub Actions (e.g. "render di cloud", "render via GitHub Actions", "smoke test cloud", "cek status cloud", "download hasil cloud", "cleanup cloud"). **Never silently fall back to local rendering** if GitHub cloud rendering fails or is blocked — report the exact blocker and stop. Neither mode requires `npm run dev`.
 
 Always inspect relevant existing source, AGENTS.md, skills, package scripts and brand settings first. Reuse the approved studio. If another existing skill is present, preserve its non-conflicting project-specific requirements. Do not create a second Remotion project inside the existing one.
 
@@ -110,6 +114,7 @@ Merge the following exclusions into `.gitignore`, retaining existing project-spe
 node_modules/
 out/
 dist/
+.cloud/
 .cache/
 .tmp/
 .env
@@ -119,6 +124,10 @@ dist/
 public/episodes/
 public/downloads/
 public/generated/
+whisper.cpp/ggml-*.bin
+whisper.cpp/*.bin
+whisper.cpp/models/*.bin
+whisper.cpp/build/
 Thumbs.db
 .DS_Store
 ```
@@ -222,11 +231,26 @@ Before finalizing: verify source facts, photo identities/dates/permissions, logo
 
 Video outputs (default, AUTO PRODUCTION & JSON PRODUCTION): `out/<episode_id>/video.mp4`, `out/<episode_id>/poster.png` (automatically generated unless the user explicitly requests video only), optional `thumbnail.png`, `captions.srt`, `credits.txt`; standalone static poster mode exports `out/<episode_id>/poster.png` + `credits.txt`. Retain editable episode props, source metadata, manifest and alignment for reproducibility. Report actual paths and test results, unresolved issues, any intentional deviations, and whether the media are local-only. Do not automatically commit or push. Do not change permanent studio design during ordinary episode production without explicit instruction.
 
-## 11. Implemented Studio Mapping
+## 11. GitHub Actions Cloud Rendering (`GITHUB` Mode)
+
+Repository: `dodepersie/the-united-indo` | Workflow: `.github/workflows/render-video.yml`
+
+- **Transport & Storage**: Uses GitHub CLI (`gh`) authentication — no external cloud storage and no committed credentials. Episode metadata + local media are packaged into a temporary ZIP (`.cloud/runs/<job_id>/episode-bundle.zip` with SHA-256 manifest) and uploaded to a temporary private GitHub Release (`cloud-render-<job_id>`). Rendered outputs (`video.mp4`, `poster.png`, `captions.srt`, `credits.txt`, `render-report.json`) are uploaded as GitHub Actions Artifacts with **1-day retention**.
+- **Source Pinning**: Checks out the exact remotely available commit SHA (`source_sha`). Never auto-commit, auto-push, or force-push; if local tracked changes are unpushed, ask the user to push first or specify `--ref <remote-branch-or-sha>`.
+- **Cost Controls**: Manual `workflow_dispatch` only (never on push), standard `ubuntu-latest` hosted runner only (no paid runner fallback), max 1 simultaneous render job (`concurrency.group: the-united-indo-cloud-render`), 120-minute max job timeout.
+- **Smoke Test First**: Run a 5-second smoke test (`npm run cloud:submit -- --id <episode_id> --smoke`, frames `0-599` at 120 FPS + paired 4:5 `poster.png`) before rendering a full episode in the cloud.
+- **Cloud CLI Commands**:
+  - `npm run cloud:submit -- --id <episode_id> [--smoke] [--video-only] [--ref <branch|sha>] [--watch] [--dry-run]`
+  - `npm run cloud:status -- --run <run_id> [--watch]`
+  - `npm run cloud:download -- --run <run_id> [--revision <label>] [--overwrite]`
+  - `npm run cloud:cleanup -- --run <run_id>` (deletes temporary private Release + tag, deletes Actions artifact, removes local `.cloud/` temp files)
+- **Strict Non-Fallback & Reporting**: Never silently fall back to local rendering when cloud rendering fails. Always report actual render duration, runner usage, output dimensions/FPS, and cleanup status from `render-report.json` / `cloud:status`.
+
+## 12. Implemented Studio Mapping
 
 - **Canonical compositions (`src/Root.tsx`):** `FootballShort` (`src/MasterComposition.tsx`, 1080×1920, default native 120 FPS, `calculateMetadata` driven by `audioDurationSeconds` or `config.durationMs`), `InstagramPoster` (`src/compositions/PosterComposition.tsx`, 1080×1350 4:5 PNG Still), `Thumbnail` (`src/ThumbnailComposition.tsx`, 1080×1350 4:5 PNG Still). Legacy `TheUnitedIndoMaster`, `TheUnitedIndoThumbnail`, and `Presets/*` remain registered for backward compatibility.
 - **Reusable modules:** `src/components/`, `src/scenes/SceneRenderer.tsx`, `src/lib/{schema,theme,fonts,assets}.ts`.
 - **Episode metadata & templates:** `episodes/<episode_id>/{episode.json,production-prompt.json,sources.json,asset-manifest.json}` scaffolded from `templates/*.template.json`.
-- **Shared vs isolated media:** Reusable assets live in `public/shared/{logos,backdrops,sfx,music,fonts}`; per-episode media live in gitignored `public/episodes/<episode_id>/`; renders export to gitignored `out/<episode_id>/` with automatic non-destructive versioning into `out/<episode_id>/revisions/` when an output already exists.
-- **Verified cross-platform scripts (`scripts/`):** `npm run typecheck`, `npm run episode:create -- --id <id>`, `npm run episode:list`, `npm run episode:validate -- --id <id>`, `npm run episode:render -- --id <id>` (renders `video.mp4` + paired `poster.png` + `captions.srt` + `credits.txt` by default; supports `--video-only`, `--frames`, `--revision`, `--crf`, `--fps`, `--overwrite`, `--poster-composition`, `--poster-filename`), `npm run episode:thumbnail -- --id <id>`, `npm run episode:poster -- --id <id>`.
+- **Shared vs isolated media:** Reusable assets live in `public/shared/{logos,backdrops,sfx,music,fonts}`; per-episode media live in gitignored `public/episodes/<episode_id>/`; renders export to gitignored `out/<episode_id>/` with automatic non-destructive versioning into `out/<episode_id>/revisions/` when an output already exists; cloud temporary bundles/state live in gitignored `.cloud/`.
+- **Verified cross-platform scripts (`scripts/`):** `npm run typecheck`, `npm run episode:create -- --id <id>`, `npm run episode:list`, `npm run episode:validate -- --id <id>`, `npm run episode:render -- --id <id>` (default `LOCAL` mode; supports `--mode=local|github`, `--video-only`, `--frames`, `--revision`, `--crf`, `--fps`, `--overwrite`, `--poster-composition`, `--poster-filename`), `npm run episode:thumbnail -- --id <id>`, `npm run episode:poster -- --id <id>`, `npm run cloud:submit -- --id <id>`, `npm run cloud:status -- --run <run_id>`, `npm run cloud:download -- --run <run_id>`, `npm run cloud:cleanup -- --run <run_id>`.
 - **Legacy migration & single source of truth:** Root `video-data.json` was retired after migrating its content to `episodes/2026-12-05-injury-update-rb-leipzig/episode.json`. `src/Root.tsx` loads neutral `templates/episode.template.json` by default and dynamically injects each episode's `episodes/<id>/episode.json` via Remotion `--props`. Original `public/audio/` and `public/images/` were preserved non-destructively.

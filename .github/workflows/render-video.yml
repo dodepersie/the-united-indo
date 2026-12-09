@@ -1,0 +1,211 @@
+name: Render Episode Video (Cloud)
+
+run-name: "Cloud Render | ${{ inputs.episode_id }} | ${{ inputs.smoke_test && 'SMOKE-5S' || 'FULL' }} | ${{ inputs.job_id || github.run_id }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode_id:
+        description: "Episode ID (YYYY-MM-DD-topic-slug)"
+        required: true
+        type: string
+      release_tag:
+        description: "Temporary private GitHub Release tag holding episode-bundle.zip"
+        required: true
+        type: string
+      source_sha:
+        description: "Exact remotely available commit SHA to check out (optional, defaults to workflow ref)"
+        required: false
+        default: ""
+        type: string
+      job_id:
+        description: "Unique client job identifier for deterministic run tracking"
+        required: false
+        default: ""
+        type: string
+      smoke_test:
+        description: "Render a 5-second smoke test (frames 0..(5*fps-1)) plus paired 4:5 poster"
+        required: false
+        default: false
+        type: boolean
+      video_only:
+        description: "Skip automatic 4:5 poster generation (only when video-only is explicitly requested)"
+        required: false
+        default: false
+        type: boolean
+      fps:
+        description: "Target frame rate (studio flagship default: 120)"
+        required: false
+        default: "120"
+        type: string
+      crf:
+        description: "H.264 CRF quality (16-18, default 17)"
+        required: false
+        default: "17"
+        type: string
+      frames:
+        description: "Optional explicit frame range override (e.g. 0-599)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: the-united-indo-cloud-render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    name: Render 9:16 Video + 4:5 Poster
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+
+    steps:
+      - name: Validate workflow inputs
+        env:
+          EPISODE_ID: ${{ inputs.episode_id }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          FPS_INPUT: ${{ inputs.fps }}
+          CRF_INPUT: ${{ inputs.crf }}
+          FRAMES_INPUT: ${{ inputs.frames }}
+        run: |
+          if [[ ! "$EPISODE_ID" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
+            echo "::error::Invalid episode_id: $EPISODE_ID"
+            exit 1
+          fi
+          if [[ ! "$RELEASE_TAG" =~ ^[a-zA-Z0-9._-]+$ ]]; then
+            echo "::error::Invalid release_tag: $RELEASE_TAG"
+            exit 1
+          fi
+          if [[ ! "$FPS_INPUT" =~ ^[0-9]+$ ]] || (( FPS_INPUT <= 0 )); then
+            echo "::error::Invalid fps: $FPS_INPUT"
+            exit 1
+          fi
+          if [[ ! "$CRF_INPUT" =~ ^[0-9]+$ ]] || (( CRF_INPUT < 0 || CRF_INPUT > 51 )); then
+            echo "::error::Invalid crf: $CRF_INPUT"
+            exit 1
+          fi
+          if [[ -n "$FRAMES_INPUT" && ! "$FRAMES_INPUT" =~ ^[0-9]+-[0-9]+$ ]]; then
+            echo "::error::Invalid frames range: $FRAMES_INPUT (expected start-end)"
+            exit 1
+          fi
+
+      - name: Check out exact source commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_sha != '' && inputs.source_sha || github.ref }}
+          fetch-depth: 1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies (npm ci)
+        run: npm ci
+
+      - name: Ensure Remotion headless browser
+        run: npx remotion browser ensure
+
+      - name: Download episode asset package from temporary private Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          mkdir -p .cloud/download
+          gh release download "$RELEASE_TAG" \
+            --repo "${{ github.repository }}" \
+            --pattern "episode-bundle.zip" \
+            --dir ".cloud/download"
+          ls -lh .cloud/download/episode-bundle.zip
+
+      - name: Extract and verify episode asset package
+        env:
+          EPISODE_ID: ${{ inputs.episode_id }}
+        run: |
+          unzip -o .cloud/download/episode-bundle.zip -d .
+          node scripts/cloud-verify-bundle.mjs \
+            --id "$EPISODE_ID" \
+            --manifest ".cloud/bundle-manifest.json"
+
+      - name: Run TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Validate episode metadata and local assets
+        env:
+          EPISODE_ID: ${{ inputs.episode_id }}
+        run: npm run episode:validate -- --id "$EPISODE_ID"
+
+      - name: Render 9:16 Video and paired 4:5 Poster
+        id: render_step
+        env:
+          EPISODE_ID: ${{ inputs.episode_id }}
+          SMOKE_TEST: ${{ inputs.smoke_test }}
+          VIDEO_ONLY: ${{ inputs.video_only }}
+          FPS_INPUT: ${{ inputs.fps }}
+          CRF_INPUT: ${{ inputs.crf }}
+          FRAMES_INPUT: ${{ inputs.frames }}
+        run: |
+          START_EPOCH=$(date +%s)
+          START_ISO=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+          echo "start_epoch=$START_EPOCH" >> "$GITHUB_OUTPUT"
+          echo "start_iso=$START_ISO" >> "$GITHUB_OUTPUT"
+
+          ARGS=(
+            "--id" "$EPISODE_ID"
+            "--fps=$FPS_INPUT"
+            "--crf=$CRF_INPUT"
+            "--overwrite"
+          )
+
+          if [[ -n "$FRAMES_INPUT" ]]; then
+            ARGS+=("--frames=$FRAMES_INPUT")
+          elif [[ "$SMOKE_TEST" == "true" ]]; then
+            SMOKE_END=$((FPS_INPUT * 5 - 1))
+            ARGS+=("--frames=0-$SMOKE_END")
+            echo "Smoke test enabled: rendering 5 seconds (frames 0-$SMOKE_END at ${FPS_INPUT} FPS)"
+          fi
+
+          if [[ "$VIDEO_ONLY" == "true" ]]; then
+            ARGS+=("--video-only")
+          fi
+
+          npm run episode:render -- "${ARGS[@]}"
+
+          END_EPOCH=$(date +%s)
+          END_ISO=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+          ELAPSED_SEC=$((END_EPOCH - START_EPOCH))
+          echo "end_epoch=$END_EPOCH" >> "$GITHUB_OUTPUT"
+          echo "end_iso=$END_ISO" >> "$GITHUB_OUTPUT"
+          echo "elapsed_sec=$ELAPSED_SEC" >> "$GITHUB_OUTPUT"
+
+      - name: Verify outputs and write render usage report
+        env:
+          EPISODE_ID: ${{ inputs.episode_id }}
+          JOB_ID: ${{ inputs.job_id }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          SMOKE_TEST: ${{ inputs.smoke_test }}
+          VIDEO_ONLY: ${{ inputs.video_only }}
+          FPS_INPUT: ${{ inputs.fps }}
+          CRF_INPUT: ${{ inputs.crf }}
+          RENDER_START_ISO: ${{ steps.render_step.outputs.start_iso }}
+          RENDER_END_ISO: ${{ steps.render_step.outputs.end_iso }}
+          RENDER_ELAPSED_SEC: ${{ steps.render_step.outputs.elapsed_sec }}
+          RUNNER_OS_NAME: ${{ runner.os }}
+          RUNNER_ARCH_NAME: ${{ runner.arch }}
+          RUNNER_NAME_LABEL: ${{ runner.name }}
+          GITHUB_RUN_ID_VAL: ${{ github.run_id }}
+          GITHUB_SHA_VAL: ${{ github.sha }}
+        run: |
+          node scripts/cloud-report.mjs --id "$EPISODE_ID"
+
+      - name: Upload rendered outputs as GitHub Actions Artifact (1-day retention)
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-${{ inputs.episode_id }}-${{ github.run_id }}
+          path: out/${{ inputs.episode_id }}/
+          retention-days: 1
+          if-no-files-found: error
