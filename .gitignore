@@ -10,6 +10,9 @@
 /public/downloads/
 /public/generated/
 
+# Incremental render cache (local video segments, master WAV, manifest)
+/.render-cache/
+
 # Cloud rendering temporary bundles and state
 /.cloud/
 

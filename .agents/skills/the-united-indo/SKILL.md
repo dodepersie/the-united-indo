@@ -16,7 +16,7 @@ Choose the mode from the user's request:
 - **REFACTOR**: only when explicitly asked to migrate, refactor or initialize the multi-episode architecture. Never repeat migration on each production request.
 - **AUTO PRODUCTION**: create a new episode directly from the user's topic, editorial brief, uploaded narration, and/or uploaded images by automatically generating the verified episode configuration (`episodes/<id>/episode.json`, `sources.json`, `asset-manifest.json`) and retrieving any remaining authentic assets in the existing studio. Automatically generates both the 9:16 video (`video.mp4`, 1080×1920, native 120 FPS) and the paired 4:5 poster (`poster.png`, 1080×1350, PNG) by default unless the user explicitly requests video only.
 - **JSON PRODUCTION**: create a new episode from the user's supplied episode JSON and uploaded audio, using the existing studio. Automatically generates both the 9:16 video (`video.mp4`, 1080×1920, native 120 FPS) and the paired 4:5 poster (`poster.png`, 1080×1350, PNG) by default unless the user explicitly requests video only. If architecture is missing, report it and perform migration only when authorized; do not silently replace the project.
-- **REVISION**: edit the named episode only. Preserve its source and prior deliverables; output a versioned revision (including the paired poster unless video-only is requested) unless overwrite is explicitly authorized.
+- **REVISION**: edit the named episode only using **incremental rendering (`AUTO` / `PARTIAL`) by default** so only affected segments and crossing transitions are re-rendered while unchanged segments, master audio, and poster are reused from `.render-cache/<episode_id>/`. Support natural-language revision requests (e.g., "ganti foto di scene 3", "revisi headline intro", "perbaiki subtitle menit 0:45", "revisi poster saja") without requiring the user to specify frame numbers manually. Never repeat factual research, regenerate existing voice-over, or redo subtitle alignment unless the audio changed. Preserve prior deliverables via non-destructive versioning (`out/<id>/revisions/v002/`, `v003/`, ...).
 - **POSTER**: render a static 4:5 editorial image (`poster.png`), with no narration required.
 
 Rendering target modes (applies to AUTO PRODUCTION, JSON PRODUCTION, and REVISION):
@@ -114,6 +114,7 @@ Merge the following exclusions into `.gitignore`, retaining existing project-spe
 node_modules/
 out/
 dist/
+.render-cache/
 .cloud/
 .cache/
 .tmp/
@@ -231,22 +232,34 @@ Before finalizing: verify source facts, photo identities/dates/permissions, logo
 
 Video outputs (default, AUTO PRODUCTION & JSON PRODUCTION): `out/<episode_id>/video.mp4`, `out/<episode_id>/poster.png` (automatically generated unless the user explicitly requests video only), optional `thumbnail.png`, `captions.srt`, `credits.txt`; standalone static poster mode exports `out/<episode_id>/poster.png` + `credits.txt`. Retain editable episode props, source metadata, manifest and alignment for reproducibility. Report actual paths and test results, unresolved issues, any intentional deviations, and whether the media are local-only. Do not automatically commit or push. Do not change permanent studio design during ordinary episode production without explicit instruction.
 
-## 11. GitHub Actions Cloud Rendering (`GITHUB` Mode)
+## 11. Incremental Rendering & Partial Re-Rendering (Default for Revisions)
+
+Incremental rendering is the **default strategy for episode revisions** across both `LOCAL` and `GITHUB` backends (no `npm run dev` required, no manual frame numbers needed):
+
+- **Render Modes**: `AUTO` (default — automatic SHA-256 change detection & reuse), `FULL` (baseline segmented render of all segments), `PARTIAL` (strictly requires valid cache; zero silent fallback to full render), `PREVIEW` (30 FPS, 0.5× scale on revised/selected scene only; never pollutes 120 FPS cache), `POSTER_ONLY` (4:5 PNG only with change detection).
+- **Scene-Aware Segment Strategy**: Splits the full timeline into contiguous, non-overlapping frame ranges preferring scene boundaries (~10s target) rendered on the full `FootballShort` composition (`--frames=start-end`, `--muted`, PNG intermediates, H.264 `yuv420p`, native 120 FPS). Preserves global frame numbers, continuous red progress bar (`0% -> 100%`), word-level subtitle timestamps, and 0.25s GSAP transition continuity.
+- **SHA-256 Render Cache (`.render-cache/<episode_id>/`)**: Tracks `render-manifest.json` keyed on scene config, photos, logos, captions, shared component hashes, fonts, global timeline settings, resolution, FPS, encoder settings, and Remotion version (never invalidated solely by Git commit changes). Automatically invalidates crossing 0.25s transitions and neighboring segments. Validates segment integrity (SHA-256, codec, frame count, leading IDR keyframe) before reuse.
+- **Separated Continuous Audio & Lossless Assembly**: Renders one continuous 48 kHz master WAV (`--codec=wav`, reused when audio is unchanged) and assembles compatible video segments via FFmpeg concat demuxer with `-c:v copy` (zero re-encoding of unchanged segments) + AAC 48 kHz mux.
+- **Output Versioning & Existing Video Migration**: Never overwrites earlier successful videos (`out/<id>/video.mp4` -> `out/<id>/revisions/v002/video.mp4` -> `v003/`), logs history in `out/<id>/latest-revision.json`. Inspect/migrate existing completed renders with `npm run cache:migrate -- --id <id>` (never cuts on non-keyframe boundaries; reports if one baseline `FULL` render is needed).
+- **No Silent Full-Render Fallback**: If cache/manifest is missing or corrupted when revising an existing episode or running `PARTIAL`, stop and report that `cache:migrate` or explicit `--render-mode=FULL` is required.
+
+## 12. GitHub Actions Cloud Rendering (`GITHUB` Mode)
 
 Repository: `dodepersie/the-united-indo` | Workflow: `.github/workflows/render-video.yml`
 
-- **Transport & Storage**: Uses GitHub CLI (`gh`) authentication — no external cloud storage and no committed credentials. Episode metadata + local media are packaged into a temporary ZIP (`.cloud/runs/<job_id>/episode-bundle.zip` with SHA-256 manifest) and uploaded to a temporary private GitHub Release (`cloud-render-<job_id>`). Rendered outputs (`video.mp4`, `poster.png`, `captions.srt`, `credits.txt`, `render-report.json`) are uploaded as GitHub Actions Artifacts with **1-day retention**.
+- **Transport & Persistent Cache**: Uses GitHub CLI (`gh`) authentication — no external cloud storage and no committed credentials. Episode assets are uploaded via temporary private Release (`cloud-render-<job_id>`). Completed segment caches persist across separate workflow runs and PCs in a dedicated private Release (`render-cache-<episode_id>`) with SHA-256 verification (`npm run cloud:cache-pull -- --id <id>` / `npm run cloud:cache-push -- --id <id>`), separate from 1-day output artifacts and preserved by `cloud:cleanup`.
 - **Source Pinning**: Checks out the exact remotely available commit SHA (`source_sha`). Never auto-commit, auto-push, or force-push; if local tracked changes are unpushed, ask the user to push first or specify `--ref <remote-branch-or-sha>`.
 - **Cost Controls**: Manual `workflow_dispatch` only (never on push), standard `ubuntu-latest` hosted runner only (no paid runner fallback), max 1 simultaneous render job (`concurrency.group: the-united-indo-cloud-render`), 120-minute max job timeout.
 - **Smoke Test First**: Run a 5-second smoke test (`npm run cloud:submit -- --id <episode_id> --smoke`, frames `0-599` at 120 FPS + paired 4:5 `poster.png`) before rendering a full episode in the cloud.
 - **Cloud CLI Commands**:
-  - `npm run cloud:submit -- --id <episode_id> [--smoke] [--video-only] [--ref <branch|sha>] [--watch] [--dry-run]`
+  - `npm run cloud:submit -- --id <episode_id> [--render-mode AUTO|FULL|PARTIAL|PREVIEW|POSTER_ONLY] [--smoke] [--video-only] [--ref <branch|sha>] [--watch] [--dry-run]`
   - `npm run cloud:status -- --run <run_id> [--watch]`
   - `npm run cloud:download -- --run <run_id> [--revision <label>] [--overwrite]`
-  - `npm run cloud:cleanup -- --run <run_id>` (deletes temporary private Release + tag, deletes Actions artifact, removes local `.cloud/` temp files)
-- **Strict Non-Fallback & Reporting**: Never silently fall back to local rendering when cloud rendering fails. Always report actual render duration, runner usage, output dimensions/FPS, and cleanup status from `render-report.json` / `cloud:status`.
+  - `npm run cloud:cleanup -- --run <run_id>` (deletes temporary job Release + Actions artifact + local `.cloud/` temp files; preserves persistent `render-cache-<episode_id>`)
+  - `npm run cloud:cache-pull -- --id <episode_id>` / `npm run cloud:cache-push -- --id <episode_id>`
+- **Strict Non-Fallback & Reporting**: Never silently fall back to local rendering or full rendering when cloud/cache fails. Always report reused vs newly rendered segments, frame savings, actual render duration, runner usage, and cache storage usage.
 
-## 12. Implemented Studio Mapping
+## 13. Implemented Studio Mapping
 
 - **Canonical compositions (`src/Root.tsx`):** `FootballShort` (`src/MasterComposition.tsx`, 1080×1920, default native 120 FPS, `calculateMetadata` driven by `audioDurationSeconds` or `config.durationMs`), `InstagramPoster` (`src/compositions/PosterComposition.tsx`, 1080×1350 4:5 PNG Still), `Thumbnail` (`src/ThumbnailComposition.tsx`, 1080×1350 4:5 PNG Still). Legacy `TheUnitedIndoMaster`, `TheUnitedIndoThumbnail`, and `Presets/*` remain registered for backward compatibility.
 - **Reusable modules:** `src/components/`, `src/scenes/SceneRenderer.tsx`, `src/lib/{schema,theme,fonts,assets}.ts`.

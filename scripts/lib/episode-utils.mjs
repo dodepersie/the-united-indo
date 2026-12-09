@@ -163,7 +163,7 @@ export function probeMediaInfo(absPath) {
       "-v",
       "error",
       "-show_entries",
-      "format=duration,bit_rate:stream=codec_type,codec_name,width,height,r_frame_rate,pix_fmt,sample_rate,channels",
+      "format=duration,bit_rate,size:stream=codec_type,codec_name,profile,level,width,height,r_frame_rate,avg_frame_rate,time_base,pix_fmt,nb_frames,sample_rate,channels",
       "-of",
       "json",
       absPath,
@@ -512,10 +512,11 @@ export function resolveOutputTarget(
   }
 
   // Non-destructive auto-versioning when file already exists and --overwrite is not set
+  // Primary render is v001 (`out/<id>/video.mp4`), subsequent revisions start at `revisions/v002/`
   const revisionsRoot = resolveWithin(baseOutDir, "revisions");
   fs.mkdirSync(revisionsRoot, { recursive: true });
-  for (let n = 1; n <= 999; n++) {
-    const label = `rev-${String(n).padStart(3, "0")}`;
+  for (let n = 2; n <= 999; n++) {
+    const label = `v${String(n).padStart(3, "0")}`;
     const revDir = resolveWithin(revisionsRoot, label);
     const candidate = resolveWithin(revDir, filename);
     if (!fs.existsSync(candidate)) {
@@ -529,6 +530,37 @@ export function resolveOutputTarget(
     }
   }
   throw new Error(`Exceeded revision limit in ${revisionsRoot}`);
+}
+
+/**
+ * Records the latest successful revision metadata in `out/<id>/latest-revision.json`.
+ */
+export function recordLatestRevision(baseOutDir, record) {
+  fs.mkdirSync(baseOutDir, { recursive: true });
+  const latestPath = resolveWithin(baseOutDir, "latest-revision.json");
+  let history = [];
+  if (fs.existsSync(latestPath)) {
+    try {
+      const prev = JSON.parse(fs.readFileSync(latestPath, "utf8"));
+      if (Array.isArray(prev.history)) {
+        history = prev.history;
+      }
+    } catch {
+      // ignore corrupted history and rebuild
+    }
+  }
+  const entry = {
+    ...record,
+    recordedAt: new Date().toISOString(),
+  };
+  history.push(entry);
+  const payload = {
+    schemaVersion: "1.0.0",
+    latest: entry,
+    history,
+  };
+  fs.writeFileSync(latestPath, JSON.stringify(payload, null, 2) + "\n", "utf8");
+  return latestPath;
 }
 
 export function formatSrtTimestamp(ms) {

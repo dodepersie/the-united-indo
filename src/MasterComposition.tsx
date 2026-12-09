@@ -16,6 +16,7 @@ export type MasterCompositionProps = {
   readonly config: MasterVideoConfig;
   readonly showSafeGuides?: boolean;
   readonly audioDurationSeconds?: number;
+  readonly muteAudio?: boolean;
 };
 
 /**
@@ -29,6 +30,7 @@ export type MasterCompositionProps = {
 export const MasterComposition: React.FC<MasterCompositionProps> = ({
   config,
   showSafeGuides,
+  muteAudio = false,
 }) => {
   const { fps, durationInFrames } = useVideoConfig();
   const defaultBackdrop = config.defaultBackdrop ?? "images/old-trafford.jpg";
@@ -48,12 +50,14 @@ export const MasterComposition: React.FC<MasterCompositionProps> = ({
   return (
     <GSAPMotionProvider>
       <AbsoluteFill style={{ backgroundColor: COLORS.background }}>
-        {/* Multi-Track Synchronized Audio */}
-        <AudioMixer
-          audio={config.audio}
-          scenes={config.scenes}
-          silences={config.silences ?? []}
-        />
+        {/* Multi-Track Synchronized Audio (skipped when rendering muted visual segments) */}
+        {!muteAudio ? (
+          <AudioMixer
+            audio={config.audio}
+            scenes={config.scenes}
+            silences={config.silences ?? []}
+          />
+        ) : null}
 
         {/* 1. Cinematic Intro */}
         <Sequence

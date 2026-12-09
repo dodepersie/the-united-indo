@@ -5,6 +5,8 @@ import path from "path";
 import { fileURLToPath } from "url";
 import {
   parseCliArgs,
+  probeMediaInfo,
+  recordLatestRevision,
   resolveOutputTarget,
   resolveWithin,
   runRemotionCli,
@@ -12,26 +14,37 @@ import {
   writeCreditsFromEpisode,
   writeSrtFromCaptions,
 } from "./lib/episode-utils.mjs";
+import { formatBytes, sha256File } from "./lib/cloud-utils.mjs";
+import {
+  INCREMENTAL_SCHEMA_VERSION,
+  SUPPORTED_RENDER_MODES,
+  assembleSegmentsWithFfmpeg,
+  buildIncrementalPlan,
+  saveRenderManifest,
+  validateCachedSegment,
+} from "./lib/incremental-utils.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const rawArgs = process.argv.slice(2);
 const { flags } = parseCliArgs(rawArgs);
-const renderMode = String(
-  flags.mode ?? process.env.RENDER_MODE ?? "local",
+
+// 1. Execution backend: LOCAL (default) or GITHUB
+const executionBackend = String(
+  flags.backend ?? flags.mode ?? process.env.RENDER_MODE ?? "local",
 )
   .trim()
   .toLowerCase();
 
-if (renderMode !== "local" && renderMode !== "github") {
+if (executionBackend !== "local" && executionBackend !== "github") {
   console.error(
-    `[episode:render] Invalid --mode "${renderMode}". Supported modes: local (default), github.`,
+    `[episode:render] Invalid execution backend "${executionBackend}". Supported backends: local (default), github.`,
   );
   process.exit(1);
 }
 
-if (renderMode === "github") {
+if (executionBackend === "github") {
   const cloudSubmitScript = path.join(__dirname, "cloud-submit.mjs");
   const res = cp.spawnSync(process.execPath, [cloudSubmitScript, ...rawArgs], {
     stdio: "inherit",
@@ -39,11 +52,33 @@ if (renderMode === "github") {
   process.exit(res.status ?? 1);
 }
 
-let tempPropsPath = null;
+// 2. Render mode: AUTO (default) | FULL | PARTIAL | PREVIEW | POSTER_ONLY
+function resolveRenderMode(f) {
+  if (f["poster-only"]) return "POSTER_ONLY";
+  if (f.preview) return "PREVIEW";
+  if (f.partial) return "PARTIAL";
+  if (f.full) return "FULL";
+  const raw = String(f["render-mode"] ?? "AUTO").trim().toUpperCase();
+  if (!SUPPORTED_RENDER_MODES.includes(raw)) {
+    throw new Error(
+      `Invalid --render-mode "${raw}". Supported modes: ${SUPPORTED_RENDER_MODES.join(", ")}.`,
+    );
+  }
+  return raw;
+}
+
+const tempFiles = [];
+function writeTempProps(prefix, payload) {
+  const p = path.join(os.tmpdir(), `the-united-indo-${prefix}-${Date.now()}-${Math.random().toString(16).slice(2, 8)}.json`);
+  fs.writeFileSync(p, JSON.stringify(payload), "utf8");
+  tempFiles.push(p);
+  return p;
+}
 
 try {
+  const renderMode = resolveRenderMode(flags);
   const validation = validateEpisode(flags.id, {
-    mode: "video",
+    mode: renderMode === "POSTER_ONLY" ? "poster" : "video",
     requireNarration: Boolean(flags["require-narration"]),
   });
 
@@ -61,6 +96,7 @@ try {
     console.warn(`[WARN] ${warn}`);
   }
 
+  const episodeId = validation.paths.id;
   const compositionId =
     typeof flags.composition === "string" && flags.composition.trim()
       ? flags.composition.trim()
@@ -80,6 +116,10 @@ try {
 
   const crf =
     typeof flags.crf === "string" && flags.crf.trim() ? flags.crf.trim() : "17";
+  const concurrency =
+    typeof flags.concurrency === "string" && flags.concurrency.trim()
+      ? flags.concurrency.trim()
+      : null;
 
   const configToRender = { ...validation.episode };
   if (flags.fps !== undefined) {
@@ -90,70 +130,34 @@ try {
     configToRender.fps = parsedFps;
   }
 
-  const target = resolveOutputTarget(validation.paths.outDir, "video.mp4", {
-    revision: typeof flags.revision === "string" ? flags.revision : undefined,
-    overwrite: Boolean(flags.overwrite),
+  const fps = Number(configToRender.fps || 120);
+  const showSafeGuides = Boolean(flags["show-safe-guides"]);
+  const preferredDurationSec =
+    flags["segment-seconds"] !== undefined
+      ? Math.max(2, Number(flags["segment-seconds"]) || 10)
+      : 10;
+
+  // Build incremental dependency plan
+  const plan = buildIncrementalPlan({
+    episodeId,
+    config: configToRender,
+    audioDurationSeconds: validation.audioDurationSeconds,
+    fps,
+    crf,
+    compositionId,
+    showSafeGuides,
+    preferredDurationSec,
   });
 
-  const propsPayload = {
-    episodeId: validation.paths.id,
-    config: configToRender,
-    showSafeGuides: Boolean(flags["show-safe-guides"]),
-    ...(validation.audioDurationSeconds !== null
-      ? { audioDurationSeconds: validation.audioDurationSeconds }
-      : {}),
-  };
-
-  tempPropsPath = path.join(
-    os.tmpdir(),
-    `the-united-indo-render-${validation.paths.id}-${Date.now()}.json`,
-  );
-  fs.writeFileSync(tempPropsPath, JSON.stringify(propsPayload), "utf8");
-
-  const remotionArgs = [
-    "render",
-    compositionId,
-    target.outputPath,
-    `--props=${tempPropsPath}`,
-    "--codec=h264",
-    "--pixel-format=yuv420p",
-    "--audio-codec=aac",
-    "--image-format=png",
-    `--crf=${crf}`,
-  ];
-
-  if (typeof flags.frames === "string" && flags.frames.trim()) {
-    remotionArgs.push(`--frames=${flags.frames.trim()}`);
-  }
-  if (typeof flags.concurrency === "string" && flags.concurrency.trim()) {
-    remotionArgs.push(`--concurrency=${flags.concurrency.trim()}`);
-  }
-
-  console.log(`Rendering episode "${validation.paths.id}"`);
-  console.log(`  Composition : ${compositionId}`);
-  console.log(`  FPS         : ${configToRender.fps}`);
-  console.log(
-    `  Output      : ${target.outputPath}${target.isRevision ? ` (revision: ${target.revisionLabel})` : ""}`,
-  );
-  console.log(
-    `  Auto-Poster : ${videoOnly ? "disabled (--video-only)" : `${posterCompositionId} -> ${posterFilename}`}`,
-  );
-  if (flags.frames) {
-    console.log(`  Frame range : ${flags.frames}`);
-  }
-
-  runRemotionCli(remotionArgs);
-
-  let posterOutputPath = null;
-  if (!videoOnly) {
-    const candidatePosterPath = resolveWithin(target.outputDir, posterFilename);
+  // Helper: render or reuse 4:5 poster with change detection
+  const ensurePoster = (outputDir, isRevision, revisionLabel) => {
+    const candidatePosterPath = resolveWithin(outputDir, posterFilename);
     let posterTarget = {
-      outputDir: target.outputDir,
+      outputDir,
       outputPath: candidatePosterPath,
-      isRevision: target.isRevision,
-      revisionLabel: target.revisionLabel,
+      isRevision,
+      revisionLabel,
     };
-
     if (fs.existsSync(candidatePosterPath) && !flags.overwrite) {
       posterTarget = resolveOutputTarget(
         validation.paths.outDir,
@@ -162,24 +166,445 @@ try {
       );
     }
 
-    const posterArgs = [
-      "still",
-      posterCompositionId,
-      posterTarget.outputPath,
-      `--props=${tempPropsPath}`,
-      "--image-format=png",
-    ];
+    fs.mkdirSync(plan.cachePaths.posterDir, { recursive: true });
+    let posterSha = plan.poster.fileSha256;
 
-    console.log(`Rendering paired 4:5 poster for "${validation.paths.id}"`);
-    console.log(`  Composition : ${posterCompositionId}`);
-    console.log(
-      `  Output      : ${posterTarget.outputPath}${posterTarget.isRevision ? ` (revision: ${posterTarget.revisionLabel})` : ""}`,
+    if (plan.poster.cacheHit && renderMode !== "FULL") {
+      fs.copyFileSync(plan.poster.filePath, posterTarget.outputPath);
+      console.log(
+        `  Poster      : REUSED cached 4:5 PNG (${path.basename(plan.poster.filePath)}) -> ${posterTarget.outputPath}`,
+      );
+    } else {
+      const posterPropsPath = writeTempProps(`poster-${episodeId}`, {
+        episodeId,
+        config: configToRender,
+        showSafeGuides,
+      });
+      const posterArgs = [
+        "still",
+        posterCompositionId,
+        plan.poster.filePath,
+        `--props=${posterPropsPath}`,
+        "--image-format=png",
+      ];
+      console.log(`Rendering dedicated 4:5 poster for "${episodeId}"...`);
+      runRemotionCli(posterArgs);
+      posterSha = sha256File(plan.poster.filePath);
+      fs.copyFileSync(plan.poster.filePath, posterTarget.outputPath);
+      console.log(
+        `  Poster      : RENDERED 4:5 PNG -> ${posterTarget.outputPath}`,
+      );
+    }
+
+    return {
+      outputPath: posterTarget.outputPath,
+      cacheEntry: {
+        cacheKey: plan.poster.cacheKey,
+        file: plan.poster.fileRel,
+        fileSha256: posterSha,
+      },
+    };
+  };
+
+  // =========================================================================
+  // MODE: POSTER_ONLY
+  // =========================================================================
+  if (renderMode === "POSTER_ONLY") {
+    const posterTarget = resolveOutputTarget(
+      validation.paths.outDir,
+      posterFilename,
+      {
+        revision: typeof flags.revision === "string" ? flags.revision : undefined,
+        overwrite: Boolean(flags.overwrite),
+      },
     );
-
-    runRemotionCli(posterArgs);
-    posterOutputPath = posterTarget.outputPath;
+    const posterRes = ensurePoster(
+      posterTarget.outputDir,
+      posterTarget.isRevision,
+      posterTarget.revisionLabel,
+    );
+    const creditsPath = path.join(posterTarget.outputDir, "credits.txt");
+    writeCreditsFromEpisode(
+      episodeId,
+      validation.sources,
+      validation.manifest,
+      creditsPath,
+    );
+    console.log(`Poster-only render complete: ${posterRes.outputPath}`);
+    process.exit(0);
   }
 
+  // =========================================================================
+  // MODE: PREVIEW (30 FPS, 0.5x scale, revised/selected scenes only, never cached)
+  // =========================================================================
+  if (renderMode === "PREVIEW") {
+    const previewFps = 30;
+    const previewScale = 0.5;
+    const targetSceneId =
+      typeof flags.scene === "string" && flags.scene.trim()
+        ? flags.scene.trim()
+        : null;
+
+    let previewSegments = [];
+    if (targetSceneId) {
+      previewSegments = plan.segments.filter((s) =>
+        s.contributingSceneIds.includes(targetSceneId),
+      );
+      if (previewSegments.length === 0) {
+        throw new Error(`Scene "${targetSceneId}" not found in episode "${episodeId}".`);
+      }
+    } else if (plan.segmentsToRender.length > 0 && plan.reusedSegments.length > 0) {
+      previewSegments = plan.segmentsToRender;
+    } else {
+      previewSegments = [plan.segments[0]];
+    }
+
+    const startSec = previewSegments[0].startSec;
+    const endSec = previewSegments[previewSegments.length - 1].endSec;
+    const previewStartFrame = Math.max(0, Math.floor(startSec * previewFps));
+    const previewEndFrame = Math.max(
+      previewStartFrame,
+      Math.ceil(endSec * previewFps) - 1,
+    );
+
+    const previewConfig = { ...configToRender, fps: previewFps };
+    const previewPropsPath = writeTempProps(`preview-${episodeId}`, {
+      episodeId,
+      config: previewConfig,
+      showSafeGuides,
+      ...(validation.audioDurationSeconds !== null
+        ? { audioDurationSeconds: validation.audioDurationSeconds }
+        : {}),
+    });
+
+    const previewsDir = resolveWithin(validation.paths.outDir, "previews");
+    fs.mkdirSync(previewsDir, { recursive: true });
+    const stamp = new Date().toISOString().replace(/[-:T.Z]/g, "").slice(0, 14);
+    const label = targetSceneId || previewSegments[0].label || "revised";
+    const previewOut = resolveWithin(
+      previewsDir,
+      `preview-${label}-${stamp}.mp4`,
+    );
+
+    console.log(`Rendering PREVIEW for "${episodeId}" (not written to 120 FPS render cache)`);
+    console.log(`  Timing      : ${startSec}s -> ${endSec}s (frames ${previewStartFrame}-${previewEndFrame} @ ${previewFps} FPS, scale ${previewScale})`);
+    console.log(`  Output      : ${previewOut}`);
+
+    const previewArgs = [
+      "render",
+      compositionId,
+      previewOut,
+      `--props=${previewPropsPath}`,
+      `--frames=${previewStartFrame}-${previewEndFrame}`,
+      `--scale=${previewScale}`,
+      "--codec=h264",
+      "--pixel-format=yuv420p",
+      "--audio-codec=aac",
+      "--image-format=png",
+      "--crf=20",
+    ];
+    if (concurrency) previewArgs.push(`--concurrency=${concurrency}`);
+    runRemotionCli(previewArgs);
+    console.log(`Preview render complete: ${previewOut}`);
+    process.exit(0);
+  }
+
+  // =========================================================================
+  // EXPLICIT --frames OVERRIDE (e.g., 5-second smoke test --frames=0-599)
+  // =========================================================================
+  if (typeof flags.frames === "string" && flags.frames.trim()) {
+    const target = resolveOutputTarget(validation.paths.outDir, "video.mp4", {
+      revision: typeof flags.revision === "string" ? flags.revision : undefined,
+      overwrite: Boolean(flags.overwrite),
+    });
+
+    const propsPath = writeTempProps(`frames-${episodeId}`, {
+      episodeId,
+      config: configToRender,
+      showSafeGuides,
+      ...(validation.audioDurationSeconds !== null
+        ? { audioDurationSeconds: validation.audioDurationSeconds }
+        : {}),
+    });
+
+    const remotionArgs = [
+      "render",
+      compositionId,
+      target.outputPath,
+      `--props=${propsPath}`,
+      `--frames=${flags.frames.trim()}`,
+      "--codec=h264",
+      "--pixel-format=yuv420p",
+      "--audio-codec=aac",
+      "--image-format=png",
+      `--crf=${crf}`,
+    ];
+    if (concurrency) remotionArgs.push(`--concurrency=${concurrency}`);
+
+    console.log(`Rendering frame range for episode "${episodeId}"`);
+    console.log(`  Composition : ${compositionId}`);
+    console.log(`  FPS         : ${fps}`);
+    console.log(`  Frame range : ${flags.frames.trim()}`);
+    console.log(
+      `  Output      : ${target.outputPath}${target.isRevision ? ` (revision: ${target.revisionLabel})` : ""}`,
+    );
+
+    runRemotionCli(remotionArgs);
+
+    let posterPath = null;
+    if (!videoOnly) {
+      posterPath = ensurePoster(
+        target.outputDir,
+        target.isRevision,
+        target.revisionLabel,
+      ).outputPath;
+    }
+
+    const srtPath = path.join(target.outputDir, "captions.srt");
+    if (writeSrtFromCaptions(configToRender.captions, srtPath)) {
+      console.log(`  Exported    : ${srtPath}`);
+    }
+    const creditsPath = path.join(target.outputDir, "credits.txt");
+    writeCreditsFromEpisode(
+      episodeId,
+      validation.sources,
+      validation.manifest,
+      creditsPath,
+    );
+    console.log(`  Exported    : ${creditsPath}`);
+    console.log(`Render complete: ${target.outputPath}`);
+    if (posterPath) console.log(`Poster complete: ${posterPath}`);
+    process.exit(0);
+  }
+
+  // =========================================================================
+  // INCREMENTAL / SEGMENTED RENDERING: AUTO | FULL | PARTIAL
+  // =========================================================================
+  const effectiveSegmentsToRender =
+    renderMode === "FULL" ? plan.segments : plan.segmentsToRender;
+  const effectiveReusedSegments =
+    renderMode === "FULL" ? [] : plan.reusedSegments;
+  const effectiveSavedFrames =
+    renderMode === "FULL" ? 0 : plan.savedFrames;
+  const effectiveSavedPercent =
+    renderMode === "FULL"
+      ? 0
+      : Number(
+          ((effectiveSavedFrames / Math.max(1, plan.totalDurationInFrames)) * 100).toFixed(1),
+        );
+
+  console.log(`Incremental Render Plan for "${episodeId}" [${renderMode}]`);
+  console.log(`  Composition   : ${compositionId} (1080x1920 @ ${fps} FPS, PNG -> H.264 yuv420p CRF ${crf})`);
+  console.log(`  Total frames  : ${plan.totalDurationInFrames} across ${plan.segments.length} segment(s)`);
+  console.log(`  Reused segs   : ${effectiveReusedSegments.length}/${plan.segments.length}`);
+  console.log(`  To render     : ${effectiveSegmentsToRender.length}/${plan.segments.length}`);
+  console.log(`  Frame savings : ${effectiveSavedFrames}/${plan.totalDurationInFrames} frames (${effectiveSavedPercent}%)`);
+  console.log(`  Master audio  : ${!plan.audio.hasAudio ? "none" : plan.audio.cacheHit && renderMode !== "FULL" ? "REUSE cached WAV" : "RENDER continuous WAV"}`);
+  console.log(`  4:5 Poster    : ${videoOnly ? "skipped (--video-only)" : plan.poster.cacheHit && renderMode !== "FULL" ? "REUSE cached PNG" : "RENDER dedicated 4:5 PNG"}`);
+
+  for (const seg of plan.segments) {
+    const reuse = renderMode !== "FULL" && seg.cacheHit;
+    const status = reuse ? "REUSE" : "RENDER";
+    const reason = reuse ? "cache hit" : seg.invalidationReason || "full render requested";
+    console.log(
+      `    - ${seg.id} [${status}] frames ${seg.startFrame}-${seg.endFrame} (${seg.frameCount}f, ${seg.startSec}s-${seg.endSec}s) | ${seg.label} | ${reason}`,
+    );
+  }
+
+  if (flags["plan-only"]) {
+    console.log("Plan-only mode complete (no rendering performed).");
+    process.exit(0);
+  }
+
+  // Strict non-fallback guardrails: never silently fall back to a full render when cache is missing/unsafe
+  const primaryVideoExists = fs.existsSync(
+    path.join(validation.paths.outDir, "video.mp4"),
+  );
+
+  if (renderMode === "PARTIAL") {
+    if (!plan.previousManifestValid) {
+      throw new Error(
+        `PARTIAL mode requires a valid render cache/manifest (${plan.previousManifestError || "missing .render-cache/" + episodeId + "/render-manifest.json"}).\n` +
+          `No automatic fallback to full render performed. Run \`npm run cache:migrate -- --id ${episodeId}\` or \`npm run episode:render -- --id ${episodeId} --render-mode=FULL\`.`,
+      );
+    }
+    if (plan.reusedSegments.length === 0) {
+      throw new Error(
+        `PARTIAL mode found 0 reusable cached segments (all ${plan.segments.length} segments invalidated, e.g. global change or missing cache).\n` +
+          `No automatic fallback to full render performed. Explicitly run \`npm run episode:render -- --id ${episodeId} --render-mode=FULL\` to rebuild the baseline cache.`,
+      );
+    }
+  } else if (renderMode === "AUTO") {
+    if (plan.previousManifestExists && !plan.previousManifestValid) {
+      throw new Error(
+        `Existing render manifest is invalid (${plan.previousManifestError}). Dependency scope cannot be determined safely.\n` +
+          `No automatic fallback to full render performed. Run \`npm run episode:render -- --id ${episodeId} --render-mode=FULL\` explicitly.`,
+      );
+    }
+    if (!plan.previousManifestExists && primaryVideoExists) {
+      throw new Error(
+        `An existing completed video exists at out/${episodeId}/video.mp4, but no incremental render cache exists yet.\n` +
+          `No automatic fallback to full render performed. Run \`npm run cache:migrate -- --id ${episodeId}\` to inspect/import segments, or run \`npm run episode:render -- --id ${episodeId} --render-mode=FULL\` for one baseline segmented render.`,
+      );
+    }
+  }
+
+  fs.mkdirSync(plan.cachePaths.segmentsDir, { recursive: true });
+  fs.mkdirSync(plan.cachePaths.audioDir, { recursive: true });
+  fs.mkdirSync(plan.cachePaths.posterDir, { recursive: true });
+
+  // Resolve non-destructive versioned output target (`out/<id>/video.mp4` -> `revisions/v002/video.mp4` -> `v003/`)
+  const target = resolveOutputTarget(validation.paths.outDir, "video.mp4", {
+    revision: typeof flags.revision === "string" ? flags.revision : undefined,
+    overwrite: Boolean(flags.overwrite),
+  });
+
+  // 1. Render invalidated visual segments (muted, global frame numbering preserved)
+  const mutedPropsPath = writeTempProps(`seg-${episodeId}`, {
+    episodeId,
+    config: configToRender,
+    showSafeGuides,
+    muteAudio: true,
+    ...(validation.audioDurationSeconds !== null
+      ? { audioDurationSeconds: validation.audioDurationSeconds }
+      : {}),
+  });
+
+  const manifestSegments = [];
+  for (const seg of plan.segments) {
+    const reuse = renderMode !== "FULL" && seg.cacheHit;
+    if (!reuse) {
+      console.log(
+        `Rendering segment ${seg.id} (${seg.label}): frames ${seg.startFrame}-${seg.endFrame} (${seg.frameCount}f @ ${fps} FPS)...`,
+      );
+      const segArgs = [
+        "render",
+        compositionId,
+        seg.filePath,
+        `--props=${mutedPropsPath}`,
+        `--frames=${seg.startFrame}-${seg.endFrame}`,
+        "--codec=h264",
+        "--pixel-format=yuv420p",
+        "--image-format=png",
+        `--crf=${crf}`,
+        "--muted",
+      ];
+      if (concurrency) segArgs.push(`--concurrency=${concurrency}`);
+      runRemotionCli(segArgs);
+
+      const segSha = sha256File(seg.filePath);
+      const check = validateCachedSegment(seg.filePath, {
+        fileSha256: segSha,
+        frameCount: seg.frameCount,
+      });
+      if (!check.ok) {
+        throw new Error(
+          `Newly rendered segment ${seg.id} failed integrity check: ${check.reason}`,
+        );
+      }
+
+      manifestSegments.push({
+        id: seg.id,
+        label: seg.label,
+        startFrame: seg.startFrame,
+        endFrame: seg.endFrame,
+        frameCount: seg.frameCount,
+        cacheKey: seg.cacheKey,
+        file: seg.fileRel,
+        fileSha256: segSha,
+        sizeBytes: fs.statSync(seg.filePath).size,
+      });
+    } else {
+      manifestSegments.push({
+        id: seg.id,
+        label: seg.label,
+        startFrame: seg.startFrame,
+        endFrame: seg.endFrame,
+        frameCount: seg.frameCount,
+        cacheKey: seg.cacheKey,
+        file: seg.fileRel,
+        fileSha256: seg.fileSha256 || sha256File(seg.filePath),
+        sizeBytes: fs.statSync(seg.filePath).size,
+      });
+    }
+  }
+
+  // 2. Continuous Master Audio Track (WAV 48kHz, reused when unchanged)
+  let masterAudioPath = null;
+  let manifestAudio = null;
+  if (plan.audio.hasAudio) {
+    if (plan.audio.cacheHit && renderMode !== "FULL") {
+      masterAudioPath = plan.audio.filePath;
+      console.log(
+        `Reusing cached continuous master audio WAV: ${path.basename(masterAudioPath)}`,
+      );
+      manifestAudio = {
+        cacheKey: plan.audio.cacheKey,
+        file: plan.audio.fileRel,
+        fileSha256: plan.audio.fileSha256 || sha256File(masterAudioPath),
+        sizeBytes: fs.statSync(masterAudioPath).size,
+      };
+    } else {
+      const audioPropsPath = writeTempProps(`audio-${episodeId}`, {
+        episodeId,
+        config: configToRender,
+        showSafeGuides: false,
+        muteAudio: false,
+        ...(validation.audioDurationSeconds !== null
+          ? { audioDurationSeconds: validation.audioDurationSeconds }
+          : {}),
+      });
+      masterAudioPath = plan.audio.filePath;
+      console.log(`Rendering continuous master audio WAV (48 kHz)...`);
+      runRemotionCli([
+        "render",
+        compositionId,
+        masterAudioPath,
+        `--props=${audioPropsPath}`,
+        "--codec=wav",
+      ]);
+      manifestAudio = {
+        cacheKey: plan.audio.cacheKey,
+        file: plan.audio.fileRel,
+        fileSha256: sha256File(masterAudioPath),
+        sizeBytes: fs.statSync(masterAudioPath).size,
+      };
+    }
+  }
+
+  // 3. Final FFmpeg Assembly (Concat demuxer + video stream copy + AAC 48kHz mux)
+  console.log(
+    `Assembling ${plan.segments.length} segment(s) into ${target.outputPath}...`,
+  );
+  const orderedSegmentPaths = plan.segments.map((s) => s.filePath);
+  const assembly = assembleSegmentsWithFfmpeg({
+    segmentPaths: orderedSegmentPaths,
+    masterAudioPath,
+    outputPath: target.outputPath,
+    fps,
+    crf,
+  });
+
+  const finalV = assembly.finalInfo?.streams?.find((s) => s.codec_type === "video");
+  const finalA = assembly.finalInfo?.streams?.find((s) => s.codec_type === "audio");
+  console.log(`  Assembly    : ${assembly.method}`);
+  if (finalV) {
+    console.log(
+      `  Verified    : ${finalV.width}x${finalV.height} @ ${finalV.r_frame_rate} FPS (${finalV.codec_name}/${finalV.pix_fmt}), frames=${finalV.nb_frames ?? "?"}, audio=${finalA ? `${finalA.codec_name} ${finalA.sample_rate}Hz` : "none"}, size=${formatBytes(fs.statSync(target.outputPath).size)}`,
+    );
+  }
+
+  // 4. Automatic 4:5 Poster (reused if unchanged, skipped only when --video-only)
+  let posterResult = null;
+  if (!videoOnly) {
+    posterResult = ensurePoster(
+      target.outputDir,
+      target.isRevision,
+      target.revisionLabel,
+    );
+  }
+
+  // 5. Export SRT + Credits + Save updated Render Manifest + Record Latest Revision
   const srtPath = path.join(target.outputDir, "captions.srt");
   if (writeSrtFromCaptions(configToRender.captions, srtPath)) {
     console.log(`  Exported    : ${srtPath}`);
@@ -187,15 +612,47 @@ try {
 
   const creditsPath = path.join(target.outputDir, "credits.txt");
   writeCreditsFromEpisode(
-    validation.paths.id,
+    episodeId,
     validation.sources,
     validation.manifest,
     creditsPath,
   );
   console.log(`  Exported    : ${creditsPath}`);
+
+  const updatedManifest = {
+    schemaVersion: INCREMENTAL_SCHEMA_VERSION,
+    episodeId,
+    updatedAt: new Date().toISOString(),
+    compositionId,
+    fps,
+    crf: String(crf),
+    totalDurationInFrames: plan.totalDurationInFrames,
+    globalHash: plan.globalHash,
+    segments: manifestSegments,
+    audio: manifestAudio,
+    poster: posterResult ? posterResult.cacheEntry : null,
+  };
+  const manifestPath = saveRenderManifest(episodeId, updatedManifest);
+
+  const latestPath = recordLatestRevision(validation.paths.outDir, {
+    revision: target.revisionLabel ?? "v001",
+    renderMode,
+    videoPath: path.relative(validation.paths.outDir, target.outputPath),
+    posterPath: posterResult
+      ? path.relative(validation.paths.outDir, posterResult.outputPath)
+      : null,
+    assemblyMethod: assembly.method,
+    reusedSegments: effectiveReusedSegments.length,
+    renderedSegments: effectiveSegmentsToRender.length,
+    savedFrames: effectiveSavedFrames,
+    totalFrames: plan.totalDurationInFrames,
+  });
+
+  console.log(`  Cache       : ${manifestPath}`);
+  console.log(`  Revision Log: ${latestPath}`);
   console.log(`Render complete: ${target.outputPath}`);
-  if (posterOutputPath) {
-    console.log(`Poster complete: ${posterOutputPath}`);
+  if (posterResult) {
+    console.log(`Poster complete: ${posterResult.outputPath}`);
   }
 } catch (err) {
   console.error(
@@ -203,11 +660,13 @@ try {
   );
   process.exit(1);
 } finally {
-  if (tempPropsPath && fs.existsSync(tempPropsPath)) {
-    try {
-      fs.unlinkSync(tempPropsPath);
-    } catch {
-      // ignore temp cleanup failure
+  for (const tf of tempFiles) {
+    if (fs.existsSync(tf)) {
+      try {
+        fs.unlinkSync(tf);
+      } catch {
+        // ignore temp cleanup failure
+      }
     }
   }
 }

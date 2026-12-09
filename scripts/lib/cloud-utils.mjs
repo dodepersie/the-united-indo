@@ -169,6 +169,7 @@ export function checkGitSafety() {
     const stagedFiles = staged.stdout.split(/\r?\n/).filter(Boolean);
     const forbiddenPrefixes = [
       ".cloud/",
+      ".render-cache/",
       "out/",
       "public/episodes/",
       "public/downloads/",
@@ -260,7 +261,11 @@ function isTrackedInGit(relPosixPath) {
   return res.ok;
 }
 
-function createZipArchive(stagingDir, outputZipPath) {
+export function getPersistentCacheTag(episodeId) {
+  return `render-cache-${episodeId}`;
+}
+
+export function createZipArchive(stagingDir, outputZipPath) {
   fs.mkdirSync(path.dirname(outputZipPath), { recursive: true });
   if (fs.existsSync(outputZipPath)) {
     fs.unlinkSync(outputZipPath);

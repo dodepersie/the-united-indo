@@ -48,9 +48,19 @@ on:
         required: false
         default: ""
         type: string
+      render_mode:
+        description: "Incremental render mode: AUTO (default), FULL, PARTIAL, PREVIEW, POSTER_ONLY"
+        required: false
+        default: "AUTO"
+        type: string
+      cache_release_tag:
+        description: "Persistent private GitHub Release tag for incremental segment cache (e.g. render-cache-<episode_id>)"
+        required: false
+        default: ""
+        type: string
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: the-united-indo-cloud-render
@@ -139,6 +149,20 @@ jobs:
           EPISODE_ID: ${{ inputs.episode_id }}
         run: npm run episode:validate -- --id "$EPISODE_ID"
 
+      - name: Pull persistent incremental segment cache (when available)
+        if: ${{ !inputs.smoke_test && inputs.frames == '' && inputs.render_mode != 'FULL' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EPISODE_ID: ${{ inputs.episode_id }}
+          CACHE_TAG: ${{ inputs.cache_release_tag }}
+          RENDER_MODE: ${{ inputs.render_mode }}
+        run: |
+          if [[ "$RENDER_MODE" == "PARTIAL" ]]; then
+            node scripts/cloud-cache-sync.mjs pull --id "$EPISODE_ID" --tag "$CACHE_TAG" --required
+          else
+            node scripts/cloud-cache-sync.mjs pull --id "$EPISODE_ID" --tag "$CACHE_TAG"
+          fi
+
       - name: Render 9:16 Video and paired 4:5 Poster
         id: render_step
         env:
@@ -148,6 +172,7 @@ jobs:
           FPS_INPUT: ${{ inputs.fps }}
           CRF_INPUT: ${{ inputs.crf }}
           FRAMES_INPUT: ${{ inputs.frames }}
+          RENDER_MODE: ${{ inputs.render_mode }}
         run: |
           START_EPOCH=$(date +%s)
           START_ISO=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
@@ -158,6 +183,7 @@ jobs:
             "--id" "$EPISODE_ID"
             "--fps=$FPS_INPUT"
             "--crf=$CRF_INPUT"
+            "--render-mode=$RENDER_MODE"
             "--overwrite"
           )
 
@@ -181,6 +207,17 @@ jobs:
           echo "end_epoch=$END_EPOCH" >> "$GITHUB_OUTPUT"
           echo "end_iso=$END_ISO" >> "$GITHUB_OUTPUT"
           echo "elapsed_sec=$ELAPSED_SEC" >> "$GITHUB_OUTPUT"
+
+      - name: Push updated persistent incremental segment cache
+        if: ${{ !inputs.smoke_test && inputs.frames == '' && inputs.render_mode != 'PREVIEW' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EPISODE_ID: ${{ inputs.episode_id }}
+          CACHE_TAG: ${{ inputs.cache_release_tag }}
+        run: |
+          if [[ -f ".render-cache/$EPISODE_ID/render-manifest.json" ]]; then
+            node scripts/cloud-cache-sync.mjs push --id "$EPISODE_ID" --tag "$CACHE_TAG"
+          fi
 
       - name: Verify outputs and write render usage report
         env:

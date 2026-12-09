@@ -9,6 +9,7 @@ import {
   ensureGhAuthenticated,
   formatBytes,
   formatDuration,
+  getPersistentCacheTag,
   resolveRemoteSourceCommit,
   resolveRepo,
   runGh,
@@ -91,6 +92,17 @@ try {
   const dryRun = Boolean(flags["dry-run"]);
   const watch = Boolean(flags.watch);
 
+  const renderMode = flags["poster-only"]
+    ? "POSTER_ONLY"
+    : flags.preview
+      ? "PREVIEW"
+      : flags.partial
+        ? "PARTIAL"
+        : flags.full
+          ? "FULL"
+          : String(flags["render-mode"] ?? "AUTO").trim().toUpperCase();
+  const cacheReleaseTag = getPersistentCacheTag(episodeId);
+
   const fps =
     flags.fps !== undefined ? Number(flags.fps) : Number(validation.episode.fps || 120);
   if (!Number.isFinite(fps) || fps <= 0) {
@@ -131,7 +143,8 @@ try {
   });
 
   console.log(`  Repository  : ${repo}`);
-  console.log(`  Mode        : ${smokeTest ? `smoke-5s (0-${fps * 5 - 1} @ ${fps} FPS)` : `full (${fps} FPS)`}`);
+  console.log(`  Mode        : ${smokeTest ? `smoke-5s (0-${fps * 5 - 1} @ ${fps} FPS)` : `${renderMode} (${fps} FPS)`}`);
+  console.log(`  Cache Tag   : ${cacheReleaseTag} (persistent across runs)`);
   console.log(`  Auto-Poster : ${videoOnly ? "disabled (--video-only)" : "enabled (InstagramPoster -> poster.png)"}`);
   console.log(`  Source SHA  : ${sourceSha}`);
   console.log(`  Bundle      : ${bundle.zipPath}`);
@@ -188,6 +201,10 @@ try {
     `fps=${String(fps)}`,
     "-f",
     `crf=${crf}`,
+    "-f",
+    `render_mode=${renderMode}`,
+    "-f",
+    `cache_release_tag=${cacheReleaseTag}`,
   ];
   if (frames) {
     dispatchArgs.push("-f", `frames=${frames}`);

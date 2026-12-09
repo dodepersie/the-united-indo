@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "episodeId": "2026-12-09-mu-vs-leipzig",
   "topicType": "post-match-review",
-  "status": "ready",
+  "status": "rendered",
   "createdAt": "2026-12-09T01:51:40.480Z",
   "updatedAt": "2026-12-09T01:51:40.480Z",
   "projectTitle": "The United Indo — Manchester United vs RB Leipzig (Post Match Review)",
@@ -81,12 +81,12 @@
     },
     "supportStrip": [
       {
-        "photo": "episodes/2026-12-09-mu-vs-leipzig/images/mason-mount.png",
+        "photo": "episodes/2026-12-09-mu-vs-leipzig/images/mason-mount.jpg",
         "tag": "33' GOL MU",
         "name": "MASON MOUNT",
         "note": "ASSIST ZIRKZEE • POTM 8.5",
         "accentColor": "#43A047",
-        "objectPosition": "50% 14%"
+        "objectPosition": "50% 15%"
       },
       {
         "photo": "episodes/2026-12-09-mu-vs-leipzig/images/ridle-baku.png",
@@ -125,7 +125,7 @@
       "sfxVolume": 0.18,
       "badge": "UEFA CHAMPIONS LEAGUE • MATCHDAY 6",
       "statusLabel": "FULL TIME",
-      "dateLabel": "8 DESEMBER 2026",
+      "dateLabel": "9 DESEMBER 2026",
       "venueLabel": "OLD TRAFFORD • 73.357 PENONTON",
       "home": {
         "code": "MUN",
@@ -236,8 +236,8 @@
             "category": "solution",
             "statusLabel": "LEBIH DALAM",
             "detail": "STARTER PIVOT",
-            "photo": "episodes/2026-12-09-mu-vs-leipzig/images/mason-mount.png",
-            "objectPosition": "50% 14%"
+            "photo": "episodes/2026-12-09-mu-vs-leipzig/images/mason-mount.jpg",
+            "objectPosition": "50% 15%"
           }
         },
         {
@@ -362,8 +362,8 @@
             "category": "solution",
             "statusLabel": "6 SAVES",
             "detail": "PENYELAMATAN MENIT AWAL",
-            "photo": "episodes/2026-12-09-mu-vs-leipzig/images/senne-lammens.png",
-            "objectPosition": "50% 14%"
+            "photo": "episodes/2026-12-09-mu-vs-leipzig/images/senne-lammens.jpg",
+            "objectPosition": "50% 15%"
           }
         }
       ]
@@ -432,8 +432,8 @@
             "category": "highlight",
             "statusLabel": "ASSIST 33'",
             "detail": "UMPAN TEROBOSAN • RATING 7.3",
-            "photo": "episodes/2026-12-09-mu-vs-leipzig/images/joshua-zirkzee.png",
-            "objectPosition": "50% 14%"
+            "photo": "episodes/2026-12-09-mu-vs-leipzig/images/joshua-zirkzee.jpg",
+            "objectPosition": "50% 15%"
           }
         },
         {
@@ -446,8 +446,8 @@
             "category": "solution",
             "statusLabel": "GOL 33' • 1-0",
             "detail": "FINISHING KANAN • POTM 8.5",
-            "photo": "episodes/2026-12-09-mu-vs-leipzig/images/mason-mount.png",
-            "objectPosition": "50% 14%"
+            "photo": "episodes/2026-12-09-mu-vs-leipzig/images/mason-mount.jpg",
+            "objectPosition": "50% 15%"
           }
         }
       ]
@@ -474,11 +474,8 @@
         "subtitle": "63' RIDLE BAKU • ASSIST BRAJAN GRUDA",
         "subtitleLogo": "shared/logos/logo-ucl.png"
       },
-      "photo": "episodes/2026-12-09-mu-vs-leipzig/images/dorgu-vs-leipzig.jpg",
-      "photoObjectPosition": "50% 22%",
-      "secondaryPhoto": "episodes/2026-12-09-mu-vs-leipzig/images/ridle-baku.png",
-      "secondaryPhotoObjectPosition": "50% 16%",
-      "secondaryWipeAtSec": 5.9,
+      "photo": "episodes/2026-12-09-mu-vs-leipzig/images/mu-leipzig-match-report.jpg",
+      "photoObjectPosition": "50% 25%",
       "alertBanner": {
         "kicker": "MENIT KE-63 • SKOR IMBANG 1-1",
         "title": "RIDLE BAKU SAMAKAN KEDUDUKAN",

@@ -33,7 +33,7 @@ npm run setup:whisper
 ### Batas Sinkronisasi Git Antar PC
 
 - **Ikut Git (version-controlled)**: kode sumber (`src/`), script (`scripts/`), skill (`.agents/skills/the-united-indo/SKILL.md`), template (`templates/`), aset bersama (`public/shared/`), dan konfigurasi/metadata episode (`episodes/<episode_id>/*.json`).
-- **Diabaikan Git (`.gitignore`)**: media khusus per episode (`public/episodes/`), hasil render (`out/`), bundle & state cloud sementara (`.cloud/`), model Whisper (`whisper.cpp/*.bin`), file sementara (`.tmp/`, `.cache/`), dan kredensial lokal (`.env`). Jangan pernah `git add -f` file yang diabaikan atau commit file berukuran besar.
+- **Diabaikan Git (`.gitignore`)**: media khusus per episode (`public/episodes/`), hasil render (`out/`), cache segmen incremental (`.render-cache/`), bundle & state cloud sementara (`.cloud/`), model Whisper (`whisper.cpp/*.bin`), file sementara (`.tmp/`, `.cache/`), dan kredensial lokal (`.env`). Jangan pernah `git add -f` file yang diabaikan atau commit file berukuran besar.
 - Untuk merender ulang episode lama di PC lain, salin folder `public/episodes/<episode_id>/` dari PC asal atau ambil ulang aset resminya mengikuti catatan di `episodes/<episode_id>/asset-manifest.json`.
 
 ## Struktur Direktori dan Data Episode
@@ -236,6 +236,35 @@ npm run cloud:cleanup -- --run <run_id>
 - Media episode dikirim lewat temporary private GitHub Release (`episode-bundle.zip` + verifikasi SHA-256), lalu dihapus via `cloud:cleanup`.
 - Jika cloud render gagal, script **tidak pernah diam-diam fallback ke render lokal**.
 
+### 9. Incremental Rendering & Revisi Parsial (Default untuk Revisi)
+
+Studio ini mendukung **Incremental Rendering berbasis segmen** agar revisi episode hanya merender ulang segmen dan transisi yang terdampak tanpa merender ulang seluruh video:
+
+- **Mode Render (`--render-mode`)**:
+  - `AUTO` (default): mendeteksi perubahan via SHA-256 terhadap `.render-cache/<episode_id>/render-manifest.json`, memakai ulang segmen, master WAV audio, dan poster yang tidak berubah.
+  - `FULL`: merender semua segmen dari awal (`120 FPS`, PNG intermediates, H.264 `yuv420p`) dan membangun baseline cache.
+  - `PARTIAL`: ketat hanya memakai cache (gagal dengan pesan jelas jika cache tidak ada; tidak pernah diam-diam fallback ke full render).
+  - `PREVIEW`: render cepat scene yang direvisi saja (`30 FPS`, skala `0.5×`) ke `out/<id>/previews/` tanpa mencemari cache 120 FPS.
+  - `POSTER_ONLY`: render/pakai ulang poster 4:5 (`1080×1350` PNG) saja.
+- **Perintah Cepat**:
+
+```powershell
+# Cek rencana segmen, estimasi penghematan frame, dan ukuran cache
+npm run cache:plan -- --id 2026-12-10-preview-mu-vs-arsenal
+
+# Inspeksi atau migrasi video lama yang sudah jadi ke .render-cache/ (lossless jika keyframe cocok)
+npm run cache:migrate -- --id 2026-12-10-preview-mu-vs-arsenal
+
+# Revisi parsial (hanya render segmen yang berubah, hasil otomatis ke out/<id>/revisions/v002/)
+npm run episode:render -- --id 2026-12-10-preview-mu-vs-arsenal --render-mode=PARTIAL
+
+# Preview cepat 30 FPS 0.5x hanya scene yang direvisi
+npm run episode:render -- --id 2026-12-10-preview-mu-vs-arsenal --render-mode=PREVIEW
+
+# Tarik cache segmen persisten dari GitHub Release privat ke PC lain
+npm run cloud:cache-pull -- --id 2026-12-10-preview-mu-vs-arsenal
+```
+
 ## Ringkasan Semua Script (`package.json`)
 
 | Perintah | Fungsi | Flag Utama |
@@ -243,7 +272,11 @@ npm run cloud:cleanup -- --run <run_id>
 | `npm run episode:create` | Membuat scaffold episode terisolasi baru | `--id`, `--topic`, `--preset`, `--title`, `--fps` |
 | `npm run episode:list` | Menampilkan daftar episode dan status output | `--json` |
 | `npm run episode:validate` | Memvalidasi metadata JSON, durasi audio, dan aset lokal | `--id`, `--mode <video\|thumbnail\|poster>`, `--require-narration` |
-| `npm run episode:render` | Merender video `1080x1920` H.264 MP4 + poster `1080x1350` PNG otomatis + `captions.srt` + `credits.txt` (`LOCAL` default / `GITHUB`) | `--id`, `--mode <local\|github>`, `--video-only`, `--frames`, `--revision`, `--crf`, `--fps`, `--overwrite`, `--show-safe-guides` |
+| `npm run episode:render` | Merender video `1080x1920` H.264 MP4 + poster `1080x1350` PNG otomatis + `captions.srt` + `credits.txt` (Incremental `AUTO` default) | `--id`, `--render-mode <AUTO\|FULL\|PARTIAL\|PREVIEW\|POSTER_ONLY>`, `--mode <local\|github>`, `--video-only`, `--frames`, `--revision`, `--crf`, `--fps`, `--overwrite` |
+| `npm run cache:plan` | Menampilkan rencana segmen, cache hit/miss, estimasi hemat frame, dan ukuran `.render-cache/` | `--id`, `--json` |
+| `npm run cache:migrate` | Memeriksa keyframe `video.mp4` lama dan mengimpor segmen lossless ke `.render-cache/` jika aman | `--id` |
+| `npm run cloud:cache-pull` | Mengunduh & memverifikasi cache segmen persisten dari private Release `render-cache-<id>` | `--id`, `--tag`, `--repo` |
+| `npm run cloud:cache-push` | Mengunggah cache segmen lokal ke private Release `render-cache-<id>` | `--id`, `--tag`, `--repo` |
 | `npm run episode:thumbnail` | Merender thumbnail `1080x1350` PNG | `--id`, `--revision`, `--overwrite`, `--filename`, `--show-safe-guides` |
 | `npm run episode:poster` | Merender poster statis `1080x1350` PNG + `credits.txt` | `--id`, `--revision`, `--overwrite`, `--filename`, `--show-safe-guides` |
 | `npm run cloud:submit` | Paketkan aset episode ke private Release sementara dan jalankan GitHub Actions | `--id`, `--smoke`, `--video-only`, `--fps`, `--crf`, `--frames`, `--ref`, `--watch`, `--dry-run` |

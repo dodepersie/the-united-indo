@@ -64,33 +64,43 @@
       "status": "present"
     },
     {
-      "path": "episodes/2026-12-09-mu-vs-leipzig/images/mason-mount.png",
+      "path": "episodes/2026-12-09-mu-vs-leipzig/images/mason-mount.jpg",
       "role": "player-portrait",
-      "sourcePageUrl": "https://www.fotmob.com/players/750032/mason-mount",
-      "creatorCredit": "FotMob Player Image (ID 750032)",
+      "sourcePageUrl": "https://www.manutd.com/en/players-and-staff/detail/mason-mount",
+      "creatorCredit": "Manchester United Official (manutd.com)",
       "date": "2026-12-09",
       "verified": true,
-      "licenseOrPermission": "Editorial player portrait",
+      "licenseOrPermission": "Official club player portrait",
       "status": "present"
     },
     {
-      "path": "episodes/2026-12-09-mu-vs-leipzig/images/joshua-zirkzee.png",
+      "path": "episodes/2026-12-09-mu-vs-leipzig/images/joshua-zirkzee.jpg",
       "role": "player-portrait",
-      "sourcePageUrl": "https://www.fotmob.com/players/950830/joshua-zirkzee",
-      "creatorCredit": "FotMob Player Image (ID 950830)",
+      "sourcePageUrl": "https://www.manutd.com/en/players-and-staff/detail/joshua-zirkzee",
+      "creatorCredit": "Manchester United Official (manutd.com)",
       "date": "2026-12-09",
       "verified": true,
-      "licenseOrPermission": "Editorial player portrait",
+      "licenseOrPermission": "Official club player portrait",
       "status": "present"
     },
     {
-      "path": "episodes/2026-12-09-mu-vs-leipzig/images/senne-lammens.png",
+      "path": "episodes/2026-12-09-mu-vs-leipzig/images/senne-lammens.jpg",
       "role": "player-portrait",
-      "sourcePageUrl": "https://www.fotmob.com/players/1178602/senne-lammens",
-      "creatorCredit": "FotMob Player Image (ID 1178602)",
+      "sourcePageUrl": "https://www.manutd.com/en/players-and-staff/detail/senne-lammens",
+      "creatorCredit": "Manchester United Official (manutd.com)",
       "date": "2026-12-09",
       "verified": true,
-      "licenseOrPermission": "Editorial player portrait",
+      "licenseOrPermission": "Official club player portrait",
+      "status": "present"
+    },
+    {
+      "path": "episodes/2026-12-09-mu-vs-leipzig/images/mu-leipzig-match-report.jpg",
+      "role": "match-action-photo",
+      "sourcePageUrl": "https://www.manutd.com",
+      "creatorCredit": "Manchester United Official Match Report (manutd.com)",
+      "date": "2026-12-09",
+      "verified": true,
+      "licenseOrPermission": "Official club match report photography (Luke Shaw vs Brajan Gruda)",
       "status": "present"
     },
     {
