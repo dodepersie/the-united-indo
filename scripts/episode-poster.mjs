@@ -44,6 +44,7 @@ try {
   });
 
   const propsPayload = {
+    episodeId: validation.paths.id,
     config: validation.episode,
     showSafeGuides: Boolean(flags["show-safe-guides"]),
   };

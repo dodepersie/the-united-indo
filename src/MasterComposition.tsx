@@ -12,6 +12,7 @@ import { COLORS } from "./lib/theme";
 import { SceneRenderer } from "./scenes/SceneRenderer";
 
 export type MasterCompositionProps = {
+  readonly episodeId?: string;
   readonly config: MasterVideoConfig;
   readonly showSafeGuides?: boolean;
   readonly audioDurationSeconds?: number;

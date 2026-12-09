@@ -7,6 +7,7 @@ import type { IntroConfig, MasterVideoConfig } from "../lib/schema";
 import { COLORS, SAFE_AREA } from "../lib/theme";
 
 export type PosterCompositionProps = {
+  readonly episodeId?: string;
   readonly config: MasterVideoConfig;
   readonly showSafeGuides?: boolean;
 };

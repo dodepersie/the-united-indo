@@ -1,29 +1,25 @@
-# Dependencies & build output
-node_modules/
-out/
-dist/
-build/
-.cache/
-.tmp/
+# Dependencies
+/node_modules/
 
-# Environment variables (keep secrets local; track .env.example only)
+# Rendered outputs
+/out/
+/dist/
+
+# Episode media assets
+/public/episodes/
+/public/downloads/
+/public/generated/
+
+# Temporary files
+/.cache/
+/.tmp/
+*.log
+
+# Environment
 .env
 .env.*
 !.env.example
 
-# Logs
-*.log
-
-# Episode-specific media & local generated assets (not synced via Git)
-public/episodes/
-public/downloads/
-public/generated/
-
-# Local Whisper binaries & models (install via `npm run setup:whisper` on each PC)
-whisper.cpp/
-narration_16k.wav
-scripts/whisper-out.json
-
-# OS / Editor
+# Operating system
 Thumbs.db
-.DS_Store
+.DS_Store/whisper.cpp/ggml-*.bin

@@ -56,6 +56,7 @@ try {
   });
 
   const propsPayload = {
+    episodeId: validation.paths.id,
     config: configToRender,
     showSafeGuides: Boolean(flags["show-safe-guides"]),
     ...(validation.audioDurationSeconds !== null

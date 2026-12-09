@@ -214,7 +214,7 @@ Video outputs: `out/<episode_id>/video.mp4`, optional `thumbnail.png`, `captions
 - **Episode metadata & templates:** `episodes/<episode_id>/{episode.json,production-prompt.json,sources.json,asset-manifest.json}` scaffolded from `templates/*.template.json`.
 - **Shared vs isolated media:** Reusable assets live in `public/shared/{logos,backdrops,sfx,music,fonts}`; per-episode media live in gitignored `public/episodes/<episode_id>/`; renders export to gitignored `out/<episode_id>/` with automatic non-destructive versioning into `out/<episode_id>/revisions/` when an output already exists.
 - **Verified cross-platform scripts (`scripts/`):** `npm run typecheck`, `npm run episode:create -- --id <id>`, `npm run episode:list`, `npm run episode:validate -- --id <id>`, `npm run episode:render -- --id <id>` (supports `--frames`, `--revision`, `--crf`, `--overwrite`), `npm run episode:thumbnail -- --id <id>`, `npm run episode:poster -- --id <id>`.
-- **Legacy migration note:** `episodes/2026-12-05-injury-update-rb-leipzig/` is a non-destructive migration of the legacy root `video-data.json` template; original `public/audio/`, `public/images/`, and `video-data.json` were preserved intact.
+- **Legacy migration & single source of truth:** Root `video-data.json` was retired after migrating its content to `episodes/2026-12-05-injury-update-rb-leipzig/episode.json`. `src/Root.tsx` loads neutral `templates/episode.template.json` by default and dynamically injects each episode's `episodes/<id>/episode.json` via Remotion `--props`. Original `public/audio/` and `public/images/` were preserved non-destructively.
 
 ## 11. Implemented studio map (post-REFACTOR)
 

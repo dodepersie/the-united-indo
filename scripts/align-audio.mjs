@@ -13,7 +13,14 @@ const { flags } = parseCliArgs(process.argv.slice(2));
 const skipWhisper = Boolean(flags["skip-whisper"]);
 const syncScenes = Boolean(flags["sync-scenes"]);
 const episodeId = typeof flags.id === "string" ? flags.id : null;
-const episodePaths = episodeId ? getEpisodePaths(episodeId) : null;
+if (!episodeId) {
+  console.error(
+    "[audio:align] Missing required --id <episode_id>.\n" +
+      "Usage: npm run audio:align -- --id YYYY-MM-DD-topic-slug [--sync-scenes] [--skip-whisper]",
+  );
+  process.exit(1);
+}
+const episodePaths = getEpisodePaths(episodeId);
 
 function findWhisperBinary() {
   const whisperDir = path.join(projectRoot, "whisper.cpp");
@@ -56,18 +63,10 @@ const whisperOutPrefix = episodePaths
   ? path.join(tmpDir, `${episodePaths.id}-whisper-out`)
   : path.join(projectRoot, "scripts", "whisper-out");
 const whisperJsonPath = `${whisperOutPrefix}.json`;
-const videoDataPath = episodePaths
-  ? episodePaths.episodeJson
-  : path.join(projectRoot, "video-data.json");
-const alignmentOutPath = episodePaths
-  ? path.join(episodePaths.publicEpisodeDir, "alignment.json")
-  : path.join(projectRoot, "public", "alignment.json");
-const captionsOutPath = episodePaths
-  ? path.join(episodePaths.publicEpisodeDir, "captions.json")
-  : path.join(projectRoot, "public", "captions.json");
-const srtOutDir = episodePaths
-  ? episodePaths.outDir
-  : path.join(projectRoot, "out");
+const videoDataPath = episodePaths.episodeJson;
+const alignmentOutPath = path.join(episodePaths.publicEpisodeDir, "alignment.json");
+const captionsOutPath = path.join(episodePaths.publicEpisodeDir, "captions.json");
+const srtOutDir = episodePaths.outDir;
 const pronMap = JSON.parse(
   fs.readFileSync(
     path.join(projectRoot, "scripts", "pronunciation-map.json"),
@@ -417,7 +416,7 @@ fs.writeFileSync(
   "utf8",
 );
 
-// 7. Update video-data.json with exact audio duration, captions, silences & optional cue-phrase sync
+// 7. Update episodes/<id>/episode.json with exact audio duration, captions, silences & optional cue-phrase sync
 if (fs.existsSync(videoDataPath)) {
   const videoData = JSON.parse(fs.readFileSync(videoDataPath, "utf8"));
   videoData.durationMs = durationMs;
@@ -472,8 +471,10 @@ if (fs.existsSync(videoDataPath)) {
     }
   }
 
-  fs.writeFileSync(videoDataPath, JSON.stringify(videoData, null, 2), "utf8");
-  console.log("Updated video-data.json with exact audio duration, captions, and silences!");
+  fs.writeFileSync(videoDataPath, JSON.stringify(videoData, null, 2) + "\n", "utf8");
+  console.log(
+    `Updated episodes/${episodePaths.id}/episode.json with exact audio duration, captions, and silences!`,
+  );
 }
 
 console.log(

@@ -41,10 +41,9 @@
     "audio:align": "node scripts/align-audio.mjs",
     "audio:bgm": "node scripts/generate-bgm.mjs",
     "preset": "node scripts/use-preset.mjs",
-    "render": "remotion render TheUnitedIndoMaster out/video.mp4 --codec=h264 --pixel-format=yuv420p --image-format=png --crf=17",
-    "render:60": "remotion render TheUnitedIndoMaster out/video.mp4 --codec=h264 --pixel-format=yuv420p --image-format=png --crf=18 --props=./video-data.json",
-    "render:thumb": "remotion still TheUnitedIndoThumbnail out/thumbnail-4x5.png --image-format=png",
-    "render:all": "npm run render && npm run render:thumb",
+    "render": "node scripts/episode-render.mjs",
+    "render:thumb": "node scripts/episode-thumbnail.mjs",
+    "render:poster": "node scripts/episode-poster.mjs",
     "upgrade": "remotion upgrade"
   }
 }

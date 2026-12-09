@@ -5,6 +5,7 @@ import { SafeAreaGuides } from "./components/SafeAreaGuides";
 import type { MasterVideoConfig } from "./lib/schema";
 
 export type ThumbnailCompositionProps = {
+  readonly episodeId?: string;
   readonly config: MasterVideoConfig;
   readonly showSafeGuides?: boolean;
 };

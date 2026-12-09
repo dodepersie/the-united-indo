@@ -1,60 +1,22 @@
-# The United Indo — Multi-Episode Production Studio
+# The United Indo: Multi-Episode Production Studio
 
-Reusable **Remotion + GSAP** multi-episode football editorial studio for **The United Indo** — producing native **120 FPS** 9:16 vertical videos (`1080×1920`), dedicated **4:5** thumbnails (`1080×1350`), and static **4:5** Instagram news posters (`1080×1350`) across Windows PCs without hardcoded machine paths.
+Studio produksi video vertikal **Remotion + GSAP** untuk **The United Indo**. Studio ini menghasilkan video 9:16 (`1080x1920`, native `120 FPS`), thumbnail 4:5 (`1080x1350` PNG), dan poster berita Instagram statis 4:5 (`1080x1350` PNG) secara terisolasi per episode, tanpa path hardcoded ke satu PC tertentu.
 
----
+## Standar Visual dan Teknis
 
-## Locked Visual & Technical Standards
+- **Video Utama (`FootballShort`)**: `1080x1920` (9:16), native `120 FPS`, H.264 MP4 (`yuv420p`), audio AAC, `CRF 17`, intermediate frame PNG (`Config.setVideoImageFormat("png")` dan `--image-format=png`).
+- **Thumbnail (`Thumbnail`) & Poster Statis (`InstagramPoster`)**: `1080x1350` (4:5) PNG still terpisah (bukan hasil crop dari 9:16), tanpa progress bar, tanpa subtitle, dan tanpa logo/watermark otomatis.
+- **Safe Area 15% Atas dan Bawah**:
+  - Video 9:16: `288px` atas dan `288px` bawah kosong untuk ruang branding pengguna (hanya backdrop full-bleed yang masuk ke zona ini).
+  - Thumbnail & Poster 4:5: `203px` atas dan `203px` bawah kosong untuk ruang branding pengguna.
+- **Progress Bar Global**: Garis merah `#DA291C`, berjalan linear dari `0%` (frame pertama) hingga `100%` (frame terakhir), tidak pernah reset antar scene.
+- **Subtitle CapCut "Selected Text"**: `Montserrat ExtraBold`, kata yang sedang diucapkan menyala kuning `#FFD43B`, posisi stabil tanpa reflow teks.
+- **Tipografi dan Warna**: `Anton` (headline), `Barlow Condensed` (statistik dan badge), `Montserrat` (subtitle), `Inter` (teks pendukung); palet utama `#DA291C`, `#08090C`, `#FFD43B`.
+- **Animasi GSAP Deterministik**: Timeline `@remotion/gsap` di-seek berdasarkan frame Remotion, dengan overlap scene `0.25s` agar tidak muncul frame hitam.
 
-- **Primary Video (`FootballShort`):** `1080 × 1920` (9:16), native `120 FPS`, H.264 MP4 (`yuv420p`), AAC audio, `CRF 17`, PNG intermediate frames (`Config.setVideoImageFormat("png")` + `--image-format=png`).
-- **Thumbnail (`Thumbnail`) & Static Poster (`InstagramPoster`):** Dedicated `1080 × 1350` (4:5) PNG stills (not cropped from 9:16), no progress bar, no subtitles, no automatic channel logo/watermark.
-- **15% Top & Bottom Safe Areas:**
-  - Video 9:16: `288px` top & `288px` bottom reserved for user branding (only full-bleed atmospheric backdrop extends into reserved zones).
-  - Thumbnail / Poster 4:5: `203px` top & `203px` bottom reserved for user branding.
-- **Global Red Progress Bar:** `#DA291C`, linear `0%` (frame 0) → `100%` (final frame), never resets across scenes.
-- **CapCut "Selected Text" Subtitles:** `Montserrat ExtraBold`, active spoken word highlighted in `#FFD43B`, stable layout with zero reflow.
-- **Typography & Palette:** `Anton` (headline), `Barlow Condensed` (stats/badges), `Montserrat` (subtitles), `Inter` (supporting text) • `#DA291C`, `#08090C`, `#FFD43B`.
-- **Deterministic GSAP Motion:** Scoped `@remotion/gsap` timelines seeked to Remotion frame time, 0.25s scene overlap (zero black frames).
+## Setup di PC Windows Baru
 
----
-
-## Repository Structure
-
-```text
-the-united-indo/
-  .agents/skills/the-united-indo/SKILL.md   # Master Antigravity production skill
-  AGENTS.md                                  # Studio operating guide
-  BRAND_STYLE_GUIDE.md                       # Visual & editorial reference
-  remotion.config.ts                         # PNG intermediate frames & bundler config
-  src/
-    Root.tsx                                 # FootballShort, Thumbnail, InstagramPoster (+ legacy IDs & Presets)
-    MasterComposition.tsx                    # 9:16 video composition
-    ThumbnailComposition.tsx                 # 4:5 thumbnail still
-    compositions/PosterComposition.tsx       # 4:5 static Instagram news poster
-    components/                              # Reusable visual & GSAP components
-    scenes/SceneRenderer.tsx                 # 10 editorial scene types
-    lib/                                     # Typed schema, theme tokens, fonts, asset resolver
-  scripts/
-    lib/episode-utils.mjs                    # Episode validation, path safety, FFprobe, output versioning
-    episode-create.mjs
-    episode-list.mjs
-    episode-validate.mjs
-    episode-render.mjs
-    episode-thumbnail.mjs
-    episode-poster.mjs
-  templates/                                 # JSON templates for new episodes
-  episodes/<episode_id>/                     # Tracked episode metadata (episode.json, production-prompt.json, sources.json, asset-manifest.json)
-  public/
-    shared/                                  # Shared logos, backdrops, SFX, music, fonts
-    episodes/<episode_id>/                   # Local per-episode voiceover, images, logos, audio, captions, alignment (gitignored)
-  out/<episode_id>/                          # Local renders: video.mp4, thumbnail.png, poster.png, captions.srt, credits.txt (gitignored)
-```
-
----
-
-## Setup on a New Windows PC
-
-Requires **Node.js v20.19+ / v22.13+ / v24+**.
+Kebutuhan: **Node.js v20.19+, v22.13+, atau v24+**.
 
 ```powershell
 git clone https://github.com/dodepersie/the-united-indo.git
@@ -62,91 +24,219 @@ cd the-united-indo
 npm ci
 ```
 
-> **Note on Git Sync Across PCs:**
-> Git synchronizes tracked source code, scripts, skills, templates, shared assets, and episode metadata (`episodes/<id>/*.json`).
-> Git does **not** synchronize ignored episode media (`public/episodes/`) or rendered deliverables (`out/`). To reproduce a prior episode on another PC, copy its media folder or retrieve authorized replacements using its `episodes/<id>/asset-manifest.json`.
+Jika ingin menggunakan auto-transkrip dan sinkronisasi kata lokal dengan `whisper.cpp`, jalankan sekali per PC:
 
-*(Optional, once per PC if using local Whisper alignment):*
 ```powershell
 npm run setup:whisper
 ```
 
----
+### Batas Sinkronisasi Git Antar PC
 
-## Multi-Episode CLI Workflow
+- **Ikut Git (version-controlled)**: kode sumber (`src/`), script (`scripts/`), skill (`.agents/skills/the-united-indo/SKILL.md`), template (`templates/`), aset bersama (`public/shared/`), dan konfigurasi/metadata episode (`episodes/<episode_id>/*.json`).
+- **Diabaikan Git (`.gitignore`)**: media khusus per episode (`public/episodes/`), hasil render (`out/`), file sementara (`.tmp/`, `.cache/`), dan kredensial lokal (`.env`).
+- Untuk merender ulang episode lama di PC lain, salin folder `public/episodes/<episode_id>/` dari PC asal atau ambil ulang aset resminya mengikuti catatan di `episodes/<episode_id>/asset-manifest.json`.
 
-Episode IDs use `YYYY-MM-DD-topic-slug` (lowercase ASCII and hyphens).
+## Struktur Direktori dan Data Episode
 
-### 1. Create a New Isolated Episode
-```powershell
-npm run episode:create -- --id 2026-12-10-match-preview-example
-# Optional flags: --topic match-preview --preset injury-update --title "Custom Title" --fps 120
+```text
+the-united-indo/
+  .agents/skills/the-united-indo/SKILL.md   # Panduan produksi master
+  AGENTS.md                                  # Aturan operasional agent studio
+  BRAND_STYLE_GUIDE.md                       # Referensi visual dan tipografi
+  remotion.config.ts                         # Konfigurasi Rspack & PNG intermediates
+  src/
+    Root.tsx                                 # Registrasi komposisi (FootballShort, Thumbnail, InstagramPoster, Presets)
+    MasterComposition.tsx                    # Komposisi video 9:16
+    ThumbnailComposition.tsx                 # Komposisi thumbnail 4:5
+    compositions/PosterComposition.tsx       # Komposisi poster Instagram 4:5
+    components/                              # Komponen visual & GSAP bersama
+    scenes/SceneRenderer.tsx                 # 10 renderer tipe scene
+    lib/                                     # Schema TypeScript, theme, font, asset resolver
+  scripts/
+    lib/episode-utils.mjs                    # Validasi ID, path safety, FFprobe, auto-revisi
+    episode-create.mjs                       # Buat scaffold episode baru
+    episode-list.mjs                         # Daftar semua episode dan status output
+    episode-validate.mjs                     # Validasi metadata, schema, dan aset lokal
+    episode-render.mjs                       # Render video MP4 + captions.srt + credits.txt
+    episode-thumbnail.mjs                    # Render thumbnail 4:5 PNG
+    episode-poster.mjs                       # Render poster statis 4:5 PNG
+    align-audio.mjs                          # Transkrip Whisper + alignment kata + update episode.json
+    generate-bgm.mjs                         # Generate BGM dokumenter sesuai durasi episode
+    use-preset.mjs                           # Buat episode baru dari preset bawaan
+    setup-whisper.mjs                        # Instalasi lokal whisper.cpp
+  templates/                                 # Template JSON netral untuk episode baru
+  episodes/<episode_id>/                     # Metadata episode (ikut Git)
+    episode.json                             # Sumber data utama scene, intro, outro, audio, caption
+    production-prompt.json                   # Brief editorial dan catatan narasi
+    sources.json                             # Fakta terverifikasi dan tautan sumber
+    asset-manifest.json                      # Inventaris aset, kredit, dan izin pakai
+  public/
+    shared/                                  # Logo, backdrop, SFX, BGM, dan font bersama
+    episodes/<episode_id>/                   # Voiceover, foto, logo, audio, alignment (di-ignore Git)
+  out/<episode_id>/                          # Hasil render: video.mp4, thumbnail.png, poster.png, captions.srt, credits.txt (di-ignore Git)
 ```
 
-### 2. List Episodes
+File `video-data.json` di root sudah tidak dipakai agar episode baru tidak menimpa episode lama. Setiap komposisi di `src/Root.tsx` memakai `templates/episode.template.json` sebagai tampilan netral di Remotion Studio, lalu memuat `episodes/<episode_id>/episode.json` secara dinamis lewat `--props` saat dijalankan melalui script CLI.
+
+## Alur Penggunaan Script (End-to-End)
+
+Format ID episode wajib `YYYY-MM-DD-topic-slug` (huruf kecil ASCII, angka, dan tanda hubung).
+
+### 1. Buat Episode Baru Terisolasi
+
+Dari template netral (default `120 FPS`):
+
+```powershell
+npm run episode:create -- --id 2026-12-10-preview-mu-vs-arsenal --topic match-preview --title "Preview MU vs Arsenal"
+```
+
+Atau langsung dari preset bawaan (`injury-update`, `news-story`, `player-ratings`):
+
+```powershell
+npm run episode:create -- --id 2026-12-10-preview-mu-vs-arsenal --preset injury-update
+# Alternatif setara lewat script preset:
+npm run preset -- injury-update --id 2026-12-10-preview-mu-vs-arsenal
+```
+
+Perintah ini membuat folder `episodes/<id>/` (berisi 4 file JSON) dan folder media `public/episodes/<id>/{images,logos,audio}/`. Jika ID sudah ada, script menolak membuat ulang agar data lama tidak tertimpa.
+
+### 2. Siapkan Aset Media dan Narasi Episode
+
+- Simpan file narasi (misalnya dari ElevenLabs) di `public/episodes/<id>/voiceover.mp3` (format lain yang dikenali otomatis: `.wav`, `.m4a`, `.aac`).
+- Simpan foto pemain, foto pertandingan, atau logo khusus episode di `public/episodes/<id>/images/` dan `public/episodes/<id>/logos/`.
+- Aset bersama seperti SFX, BGM, logo kompetisi, dan backdrop Old Trafford cukup direferensikan dari `public/shared/` (misal `"shared/sfx/impact-deep.wav"`).
+- Catat sumber berita di `episodes/<id>/sources.json` dan asal/izin aset di `episodes/<id>/asset-manifest.json`.
+
+### 3. Sinkronkan Audio, Subtitle, dan BGM (Jika Pakai Narasi)
+
+Jalankan alignment kata dari voiceover episode:
+
+```powershell
+npm run audio:align -- --id 2026-12-10-preview-mu-vs-arsenal
+```
+
+Tambahkan `--sync-scenes` untuk menggeser `startMs`/`endMs` tiap scene mengikuti `cuePhrase`, atau `--skip-whisper` jika file hasil Whisper sudah ada:
+
+```powershell
+npm run audio:align -- --id 2026-12-10-preview-mu-vs-arsenal --sync-scenes
+```
+
+Script ini menghasilkan `public/episodes/<id>/alignment.json`, `public/episodes/<id>/captions.json`, `out/<id>/captions.srt`, dan memperbarui `durationMs`, `audio.narrationSrc`, `captions`, serta `silences` di `episodes/<id>/episode.json`.
+
+Untuk membuat BGM dokumenter khusus sesuai durasi episode tersebut:
+
+```powershell
+npm run audio:bgm -- --id 2026-12-10-preview-mu-vs-arsenal
+```
+
+### 4. Validasi Episode Sebelum Render
+
+Pastikan seluruh schema JSON, durasi audio, dan path aset lokal valid:
+
+```powershell
+npm run episode:validate -- --id 2026-12-10-preview-mu-vs-arsenal
+```
+
+Jika hanya membuat poster statis (tanpa narasi dan tanpa scene video):
+
+```powershell
+npm run episode:validate -- --id 2026-12-10-preview-mu-vs-arsenal --mode poster
+```
+
+Untuk memastikan tidak ada error TypeScript setelah mengubah kode:
+
+```powershell
+npm run typecheck
+```
+
+### 5. Preview Interaktif di Remotion Studio (Opsional)
+
+Rendering via CLI tidak membutuhkan dev server. Jalankan Studio hanya jika ingin inspeksi visual secara interaktif:
+
+```powershell
+npm run dev
+```
+
+### 6. Render Video, Thumbnail, atau Poster Statis
+
+```powershell
+# Render video utama 1080x1920 120 FPS + captions.srt + credits.txt
+npm run episode:render -- --id 2026-12-10-preview-mu-vs-arsenal
+
+# Render potongan pendek untuk cek cepat (contoh: 24 frame pertama)
+npm run episode:render -- --id 2026-12-10-preview-mu-vs-arsenal --frames=0-23
+
+# Render thumbnail 4:5 (1080x1350 PNG)
+npm run episode:thumbnail -- --id 2026-12-10-preview-mu-vs-arsenal
+
+# Render poster berita Instagram statis 4:5 (1080x1350 PNG, tanpa narasi)
+npm run episode:poster -- --id 2026-12-10-preview-mu-vs-arsenal
+```
+
+Opsi tambahan yang didukung pada `episode:render`:
+- `--frames=<start-end>`: render rentang frame tertentu.
+- `--crf=<16|17|18>`: kualitas H.264 (default `17`).
+- `--fps=<angka>`: override FPS saat render jika diperlukan.
+- `--revision <label>`: simpan hasil ke `out/<id>/revisions/<label>/`.
+- `--overwrite`: timpa file utama di `out/<id>/` secara eksplisit.
+- `--show-safe-guides`: tampilkan garis bantu safe area 15% untuk QA.
+- `--require-narration`: gagalkan render jika `audio.narrationSrc` belum terpasang.
+
+### 7. Cek Daftar Episode dan Render Ulang Episode Lama
+
+Melihat semua episode beserta status FPS, durasi, narasi, dan file output yang sudah ada:
+
 ```powershell
 npm run episode:list
 npm run episode:list -- --json
 ```
 
-### 3. Validate Episode Metadata & Assets
-```powershell
-npm run episode:validate -- --id 2026-12-10-match-preview-example
-# For static posters without narration:
-npm run episode:validate -- --id 2026-12-10-match-preview-example --mode poster
-```
+Untuk merender ulang episode lama, cukup jalankan kembali `episode:render`, `episode:thumbnail`, atau `episode:poster` dengan `--id` episode tersebut. File lama di `out/<id>/` **tidak pernah ditimpa secara default**: hasil render baru otomatis masuk ke `out/<id>/revisions/rev-001/`, `rev-002/`, dan seterusnya, kecuali jika kamu menambahkan `--revision <nama>` atau `--overwrite`.
 
-### 4. Render Video, Thumbnail, or Static Poster
-No dev server (`npm run dev`) is required for rendering. Existing outputs are **never overwritten by default** — re-running a render automatically saves into `out/<episode_id>/revisions/rev-001/` unless `--revision <label>` or `--overwrite` is passed.
+## Ringkasan Semua Script (`package.json`)
 
-```powershell
-# Render 1080x1920 120 FPS MP4 + captions.srt + credits.txt
-npm run episode:render -- --id 2026-12-10-match-preview-example
+| Perintah | Fungsi | Flag Utama |
+| --- | --- | --- |
+| `npm run episode:create` | Membuat scaffold episode terisolasi baru | `--id`, `--topic`, `--preset`, `--title`, `--fps` |
+| `npm run episode:list` | Menampilkan daftar episode dan status output | `--json` |
+| `npm run episode:validate` | Memvalidasi metadata JSON, durasi audio, dan aset lokal | `--id`, `--mode <video\|thumbnail\|poster>`, `--require-narration` |
+| `npm run episode:render` | Merender video `1080x1920` H.264 MP4 + `captions.srt` + `credits.txt` | `--id`, `--frames`, `--revision`, `--crf`, `--fps`, `--overwrite`, `--show-safe-guides` |
+| `npm run episode:thumbnail` | Merender thumbnail `1080x1350` PNG | `--id`, `--revision`, `--overwrite`, `--filename`, `--show-safe-guides` |
+| `npm run episode:poster` | Merender poster statis `1080x1350` PNG + `credits.txt` | `--id`, `--revision`, `--overwrite`, `--filename`, `--show-safe-guides` |
+| `npm run preset` | Membuat episode baru dari preset (`injury-update`, `news-story`, `player-ratings`) | `<preset>`, `--id`, `--title`, `--fps` |
+| `npm run audio:align` | Transkrip Whisper + alignment kata + update `episode.json` | `--id`, `--audio`, `--sync-scenes`, `--skip-whisper` |
+| `npm run audio:bgm` | Generate BGM dokumenter WAV sesuai durasi | `--id`, `--duration` |
+| `npm run setup:whisper` | Mengunduh dan menyiapkan `whisper.cpp` lokal (sekali per PC) | (tanpa flag) |
+| `npm run render` | Alias ke `episode:render` | sama dengan `episode:render` |
+| `npm run render:thumb` | Alias ke `episode:thumbnail` | sama dengan `episode:thumbnail` |
+| `npm run render:poster` | Alias ke `episode:poster` | sama dengan `episode:poster` |
+| `npm run dev` | Membuka Remotion Studio untuk preview interaktif | (tanpa flag) |
+| `npm run build` | Membuat bundle produksi Remotion | (tanpa flag) |
+| `npm run typecheck` | Menjalankan pengecekan TypeScript (`tsc --noEmit`) | (tanpa flag) |
+| `npm run upgrade` | Memperbarui paket Remotion | (tanpa flag) |
 
-# Short validation render (e.g. first 24 frames)
-npm run episode:render -- --id 2026-12-10-match-preview-example --frames=0-23
+## Komposisi Terdaftar (`src/Root.tsx`)
 
-# Render named revision
-npm run episode:render -- --id 2026-12-10-match-preview-example --revision v2
-
-# Render dedicated 4:5 thumbnail (1080x1350 PNG)
-npm run episode:thumbnail -- --id 2026-12-10-match-preview-example
-
-# Render dedicated 4:5 static Instagram news poster (1080x1350 PNG, no narration required)
-npm run episode:poster -- --id 2026-12-10-match-preview-example
-```
-
-### 5. Interactive Studio Preview (Optional)
-```powershell
-npm run dev
-```
-
----
-
-## Compositions
-
-| Composition ID | Dimensions | Format | Purpose |
+| Composition ID | Dimensi | Format | Kegunaan |
 | --- | --- | --- | --- |
-| `FootballShort` | `1080×1920` | 120 FPS MP4 | Canonical multi-episode 9:16 vertical video |
-| `Thumbnail` | `1080×1350` | PNG Still | Dedicated 4:5 video thumbnail |
-| `InstagramPoster` | `1080×1350` | PNG Still | Static 4:5 editorial news poster (no audio required) |
-| `TheUnitedIndoMaster` | `1080×1920` | MP4 | Legacy root `video-data.json` compatibility |
-| `TheUnitedIndoThumbnail` | `1080×1350` | PNG Still | Legacy root `video-data.json` thumbnail |
-| `Presets/*` | `1080×1920` | Preview | Built-in style presets (`InjuryUpdate`, `NewsStory`, `PlayerRatings`) |
+| `FootballShort` | `1080x1920` | 120 FPS MP4 | Komposisi utama video 9:16 multi-episode |
+| `Thumbnail` | `1080x1350` | PNG Still | Thumbnail 4:5 khusus |
+| `InstagramPoster` | `1080x1350` | PNG Still | Poster berita Instagram 4:5 (tanpa audio) |
+| `TheUnitedIndoMaster` | `1080x1920` | 120 FPS MP4 | ID kompatibilitas lama (menerima props episode dinamis) |
+| `TheUnitedIndoThumbnail` | `1080x1350` | PNG Still | ID thumbnail kompatibilitas lama |
+| `Presets/*` | `1080x1920` | Preview | Preset contoh di Studio (`InjuryUpdate`, `NewsStory`, `PlayerRatings`) |
 
----
+## 10 Tipe Scene di `episode.json`
 
-## Supported Scene Types (`episode.json`)
-
-| `type` | Visual Purpose |
+| `type` | Fungsi Visual |
 | --- | --- |
-| `hero-story` | Hero photo + optional top crest scoreboard + secondary wipe + alert banner |
-| `big-stat` | Large dramatic stat callout + supporting photo |
-| `player-spotlight` | Single 3D player portrait card + status badge |
-| `player-grid` | Multi-player 3D grid (`two-col`, `three-col`, `two-by-two`) with staggered `revealAtSec` |
-| `player-rating` | FotMob-style player rating card with count-up, tier color, POTM glow, mini-stats |
-| `news-quote` | Editorial media card (publisher pill, date, kicker, headline, summary) |
-| `player-stats` | Sequential stat rows revealed at `revealAtSec` without layout shift |
-| `tactical-pitch` | 3D tilted tactical pitch with 11 position markers (`available` / `concern` / `out`) |
-| `match-fixture` | Fixture card with competition logo, transparent crests, 3D VS emblem, WIB kickoff & venue |
-| `scoreboard-story` | Animated scoreboard with pulse + kinetic headline |
+| `hero-story` | Foto utama + opsional scoreboard crest + efek wipe ke foto kedua + banner alert |
+| `big-stat` | Angka statistik besar + foto pendukung |
+| `player-spotlight` | Kartu potret 3D satu pemain + badge status |
+| `player-grid` | Grid 3D multi-pemain (`two-col`, `three-col`, `two-by-two`) dengan kemunculan bertahap (`revealAtSec`) |
+| `player-rating` | Kartu rating pemain gaya FotMob (count-up, warna tier, POTM glow, mini-stats) |
+| `news-quote` | Kartu kutipan berita media (sumber, tanggal, kicker, headline, ringkasan) |
+| `player-stats` | Baris statistik pemain berurutan di detik `revealAtSec` tanpa menggeser layout |
+| `tactical-pitch` | Lapangan taktis 3D dengan 11 marker posisi (`available`, `concern`, `out`) |
+| `match-fixture` | Kartu jadwal pertandingan (logo kompetisi, crest Home vs Away, emblem VS, jadwal WIB, stadion) |
+| `scoreboard-story` | Papan skor animasi dengan efek pulse dan headline kinetik |

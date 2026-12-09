@@ -5,7 +5,7 @@ import {
   Still,
   type CalculateMetadataFunction,
 } from "remotion";
-import videoData from "../video-data.json";
+import defaultEpisodeTemplate from "../templates/episode.template.json";
 import injuryPreset from "../presets/injury-update.json";
 import newsPreset from "../presets/news-story.json";
 import ratingsPreset from "../presets/player-ratings.json";
@@ -22,7 +22,8 @@ import {
   PosterComposition,
 } from "./compositions/PosterComposition";
 
-const activeConfig = videoData as unknown as MasterVideoConfig;
+const defaultStudioConfig =
+  defaultEpisodeTemplate as unknown as MasterVideoConfig;
 const injuryConfig = injuryPreset as unknown as MasterVideoConfig;
 const newsConfig = newsPreset as unknown as MasterVideoConfig;
 const ratingsConfig = ratingsPreset as unknown as MasterVideoConfig;
@@ -46,20 +47,15 @@ const calcVideoMetadata: CalculateMetadataFunction<MasterCompositionProps> = ({
 };
 
 export const RemotionRoot: React.FC = () => {
-  const activeFps = activeConfig.fps || 120;
-  const activeFrames = Math.max(
-    activeFps,
-    Math.ceil((activeConfig.durationMs / 1000) * activeFps),
-  );
-  const flagshipFps = 120;
+  const flagshipFps = defaultStudioConfig.fps || 120;
   const flagshipFrames = Math.max(
     flagshipFps,
-    Math.ceil((activeConfig.durationMs / 1000) * flagshipFps),
+    Math.ceil((defaultStudioConfig.durationMs / 1000) * flagshipFps),
   );
 
   return (
     <>
-      {/* Multi-Episode Studio Canonical Compositions */}
+      {/* Multi-Episode Studio Canonical Compositions (dynamically loaded via --props from episodes/<id>/episode.json) */}
       <Composition
         id="FootballShort"
         component={MasterComposition}
@@ -69,7 +65,7 @@ export const RemotionRoot: React.FC = () => {
         height={SAFE_AREA.height}
         calculateMetadata={calcVideoMetadata}
         defaultProps={{
-          config: { ...activeConfig, fps: flagshipFps },
+          config: defaultStudioConfig,
           showSafeGuides: false,
         }}
       />
@@ -80,7 +76,7 @@ export const RemotionRoot: React.FC = () => {
         width={SAFE_AREA.thumbWidth}
         height={SAFE_AREA.thumbHeight}
         defaultProps={{
-          config: activeConfig,
+          config: defaultStudioConfig,
           showSafeGuides: false,
         }}
       />
@@ -91,22 +87,22 @@ export const RemotionRoot: React.FC = () => {
         width={SAFE_AREA.thumbWidth}
         height={SAFE_AREA.thumbHeight}
         defaultProps={{
-          config: activeConfig,
+          config: defaultStudioConfig,
           showSafeGuides: false,
         }}
       />
 
-      {/* Legacy-Compatible Active Production Compositions (driven by video-data.json) */}
+      {/* Legacy-Compatible Composition IDs (accept episode props dynamically) */}
       <Composition
         id="TheUnitedIndoMaster"
         component={MasterComposition}
-        durationInFrames={activeFrames}
-        fps={activeFps}
+        durationInFrames={flagshipFrames}
+        fps={flagshipFps}
         width={SAFE_AREA.width}
         height={SAFE_AREA.height}
         calculateMetadata={calcVideoMetadata}
         defaultProps={{
-          config: activeConfig,
+          config: defaultStudioConfig,
           showSafeGuides: false,
         }}
       />
@@ -117,7 +113,7 @@ export const RemotionRoot: React.FC = () => {
         width={SAFE_AREA.thumbWidth}
         height={SAFE_AREA.thumbHeight}
         defaultProps={{
-          config: activeConfig,
+          config: defaultStudioConfig,
           showSafeGuides: false,
         }}
       />

@@ -13,18 +13,19 @@ const episodePaths =
 
 const alignmentPath = episodePaths
   ? path.join(episodePaths.publicEpisodeDir, "alignment.json")
-  : path.join(projectRoot, "public", "alignment.json");
-const videoDataPath = episodePaths
-  ? episodePaths.episodeJson
-  : path.join(projectRoot, "video-data.json");
+  : null;
+const episodeJsonPath = episodePaths ? episodePaths.episodeJson : null;
 
-let durationSec = 30;
-if (fs.existsSync(alignmentPath)) {
+let durationSec =
+  flags.duration !== undefined && Number.isFinite(Number(flags.duration))
+    ? Number(flags.duration)
+    : 30;
+if (alignmentPath && fs.existsSync(alignmentPath)) {
   const al = JSON.parse(fs.readFileSync(alignmentPath, "utf8"));
   if (al.durationSeconds) durationSec = al.durationSeconds;
-} else if (fs.existsSync(videoDataPath)) {
-  const vd = JSON.parse(fs.readFileSync(videoDataPath, "utf8"));
-  if (vd.durationMs) durationSec = vd.durationMs / 1000;
+} else if (episodeJsonPath && fs.existsSync(episodeJsonPath)) {
+  const ep = JSON.parse(fs.readFileSync(episodeJsonPath, "utf8"));
+  if (ep.durationMs) durationSec = ep.durationMs / 1000;
 }
 
 const bgmDir = episodePaths
