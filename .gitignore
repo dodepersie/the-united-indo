@@ -1,16 +1,13 @@
-# Dependencies & build output
 node_modules/
-build/
-out/*.mp4
-out/*.png
-out/*.srt
-
-# Local Whisper binaries & models (install via `npm run setup:whisper` on each PC)
-whisper.cpp/
-narration_16k.wav
-scripts/whisper-out.json
-
-# OS / Editor
-.DS_Store
-Thumbs.db
+out/
+dist/
+.cache/
+.tmp/
+.env
+.env.local
 *.log
+public/episodes/
+public/downloads/
+public/generated/
+Thumbs.db
+.DS_Store
