@@ -18,6 +18,9 @@ import {
 import {
   ThumbnailComposition,
 } from "./ThumbnailComposition";
+import {
+  PosterComposition,
+} from "./compositions/PosterComposition";
 
 const activeConfig = videoData as unknown as MasterVideoConfig;
 const injuryConfig = injuryPreset as unknown as MasterVideoConfig;
@@ -27,11 +30,13 @@ const ratingsConfig = ratingsPreset as unknown as MasterVideoConfig;
 const calcVideoMetadata: CalculateMetadataFunction<MasterCompositionProps> = ({
   props,
 }) => {
-  const fps = props.config.fps || 60;
-  const durationInFrames = Math.max(
-    fps,
-    Math.ceil((props.config.durationMs / 1000) * fps),
-  );
+  const fps = props.config.fps || 120;
+  const durationSeconds =
+    typeof props.audioDurationSeconds === "number" &&
+    props.audioDurationSeconds > 0
+      ? props.audioDurationSeconds
+      : props.config.durationMs / 1000;
+  const durationInFrames = Math.max(fps, Math.ceil(durationSeconds * fps));
   return {
     fps,
     durationInFrames,
@@ -41,15 +46,57 @@ const calcVideoMetadata: CalculateMetadataFunction<MasterCompositionProps> = ({
 };
 
 export const RemotionRoot: React.FC = () => {
-  const activeFps = activeConfig.fps || 60;
+  const activeFps = activeConfig.fps || 120;
   const activeFrames = Math.max(
     activeFps,
     Math.ceil((activeConfig.durationMs / 1000) * activeFps),
   );
+  const flagshipFps = 120;
+  const flagshipFrames = Math.max(
+    flagshipFps,
+    Math.ceil((activeConfig.durationMs / 1000) * flagshipFps),
+  );
 
   return (
     <>
-      {/* Main Active Production Compositions (driven by video-data.json) */}
+      {/* Multi-Episode Studio Canonical Compositions */}
+      <Composition
+        id="FootballShort"
+        component={MasterComposition}
+        durationInFrames={flagshipFrames}
+        fps={flagshipFps}
+        width={SAFE_AREA.width}
+        height={SAFE_AREA.height}
+        calculateMetadata={calcVideoMetadata}
+        defaultProps={{
+          config: { ...activeConfig, fps: flagshipFps },
+          showSafeGuides: false,
+        }}
+      />
+
+      <Still
+        id="Thumbnail"
+        component={ThumbnailComposition}
+        width={SAFE_AREA.thumbWidth}
+        height={SAFE_AREA.thumbHeight}
+        defaultProps={{
+          config: activeConfig,
+          showSafeGuides: false,
+        }}
+      />
+
+      <Still
+        id="InstagramPoster"
+        component={PosterComposition}
+        width={SAFE_AREA.thumbWidth}
+        height={SAFE_AREA.thumbHeight}
+        defaultProps={{
+          config: activeConfig,
+          showSafeGuides: false,
+        }}
+      />
+
+      {/* Legacy-Compatible Active Production Compositions (driven by video-data.json) */}
       <Composition
         id="TheUnitedIndoMaster"
         component={MasterComposition}

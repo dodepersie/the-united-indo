@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "__EPISODE_ID__",
+  "topicType": "__TOPIC_TYPE__",
+  "status": "draft",
+  "createdAt": "__TIMESTAMP__",
+  "updatedAt": "__TIMESTAMP__",
+  "projectTitle": "__PROJECT_TITLE__",
+  "fps": 120,
+  "durationMs": 15000,
+  "showProgressBar": true,
+  "showCaptions": true,
+  "showSafeGuides": false,
+  "defaultBackdrop": "shared/backdrops/old-trafford.jpg",
+  "audio": {
+    "bgmSrc": "shared/music/documentary-score.wav",
+    "bgmSpeakingVolume": 0.075,
+    "bgmPauseVolume": 0.12,
+    "bgmSoloVolume": 0.22,
+    "sfx": [
+      {
+        "id": "intro_impact",
+        "src": "shared/sfx/impact-deep.wav",
+        "atMs": 0,
+        "volume": 0.22
+      },
+      {
+        "id": "outro_comment",
+        "src": "shared/sfx/comment-notification.wav",
+        "atMs": 11500,
+        "volume": 0.22
+      }
+    ]
+  },
+  "intro": {
+    "durationMs": 1500,
+    "backdropImage": "shared/backdrops/old-trafford.jpg",
+    "heroPhoto": "shared/backdrops/old-trafford-stand.jpg",
+    "heroObjectPosition": "50% 25%",
+    "competitionBadge": {
+      "logo": "shared/logos/logo-premier-league.png",
+      "label": "PREMIER LEAGUE"
+    },
+    "kicker": "THE UNITED INDO • EDITORIAL UPDATE",
+    "headlineLine1": "HEADLINE LINE 1",
+    "headlineLine2": "HEADLINE LINE 2",
+    "subheadline": "SUBHEADLINE RINGKAS"
+  },
+  "scenes": [
+    {
+      "id": "scene_01",
+      "name": "Opening Editorial Context",
+      "type": "news-quote",
+      "startMs": 1500,
+      "endMs": 10500,
+      "backdrop": "shared/backdrops/old-trafford.jpg",
+      "backdropMotion": "dolly-in",
+      "backdropGrade": "cinema",
+      "cameraMovement": "perspective-arc",
+      "cameraEntry": "depth-wipe-left",
+      "sfx": "shared/sfx/whoosh-news.wav",
+      "sfxVolume": 0.18,
+      "badge": "BREAKING UPDATE",
+      "sourceLabel": "VERIFIED SOURCE",
+      "dateLabel": "__DATE_LABEL__",
+      "kicker": "MANCHESTER UNITED",
+      "headline": "JUDUL FAKTA UTAMA EPISODE",
+      "summary": "Ringkasan faktual singkat sesuai narasi dan sumber terverifikasi."
+    }
+  ],
+  "outroStartMs": 10500,
+  "outro": {
+    "backdropImage": "shared/backdrops/old-trafford.jpg",
+    "subjects": [
+      {
+        "name": "OLD TRAFFORD",
+        "tag": "THE UNITED INDO",
+        "photo": "shared/backdrops/old-trafford-stand.jpg",
+        "accentColor": "#DA291C",
+        "isCenter": true
+      }
+    ],
+    "questionKicker": "PENDAPAT KAMU?",
+    "questionTitle": "BAGAIMANA MENURUTMU?",
+    "ctaText": "TULIS DI KOLOM KOMENTAR!",
+    "ctaDelaySec": 0.45,
+    "followText": "FOLLOW THE UNITED INDO",
+    "followDelaySec": 1.15
+  },
+  "captions": [],
+  "silences": []
+}

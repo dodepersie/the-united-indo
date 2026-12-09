@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "__EPISODE_ID__",
+  "createdAt": "__TIMESTAMP__",
+  "topicType": "__TOPIC_TYPE__",
+  "editorialBrief": {
+    "title": "__PROJECT_TITLE__",
+    "summary": "",
+    "language": "id-ID",
+    "deliverables": {
+      "video": true,
+      "thumbnail": false,
+      "poster": false
+    }
+  },
+  "narration": {
+    "provider": "elevenlabs",
+    "audioFile": "",
+    "scriptText": ""
+  },
+  "notes": []
+}

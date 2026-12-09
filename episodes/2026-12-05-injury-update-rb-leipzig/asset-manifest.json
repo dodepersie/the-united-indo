@@ -1,0 +1,195 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "2026-12-05-injury-update-rb-leipzig",
+  "updatedAt": "2026-12-09T01:27:28.169Z",
+  "assets": [
+    {
+      "path": "shared/backdrops/old-trafford.jpg",
+      "role": "backdrop",
+      "status": "present",
+      "origin": "copied-from-legacy-public/images",
+      "licenseOrPermission": "Legacy tracked repo asset — verify reuse rights before external redistribution"
+    },
+    {
+      "path": "shared/backdrops/old-trafford-stand.jpg",
+      "role": "backdrop",
+      "status": "present",
+      "origin": "copied-from-legacy-public/images",
+      "licenseOrPermission": "Legacy tracked repo asset — verify reuse rights before external redistribution"
+    },
+    {
+      "path": "shared/logos/crest-man-utd.png",
+      "role": "logo",
+      "status": "present",
+      "origin": "copied-from-legacy-public/images",
+      "licenseOrPermission": "Club/competition emblem — verify editorial usage rights"
+    },
+    {
+      "path": "shared/logos/crest-coventry.png",
+      "role": "logo",
+      "status": "present",
+      "origin": "copied-from-legacy-public/images",
+      "licenseOrPermission": "Club/competition emblem — verify editorial usage rights"
+    },
+    {
+      "path": "shared/logos/crest-rb-leipzig.png",
+      "role": "logo",
+      "status": "present",
+      "origin": "copied-from-legacy-public/images",
+      "licenseOrPermission": "Club/competition emblem — verify editorial usage rights"
+    },
+    {
+      "path": "shared/logos/logo-premier-league.png",
+      "role": "logo",
+      "status": "present",
+      "origin": "copied-from-legacy-public/images",
+      "licenseOrPermission": "Club/competition emblem — verify editorial usage rights"
+    },
+    {
+      "path": "shared/logos/logo-ucl.png",
+      "role": "logo",
+      "status": "present",
+      "origin": "copied-from-legacy-public/images",
+      "licenseOrPermission": "Club/competition emblem — verify editorial usage rights"
+    },
+    {
+      "path": "shared/music/documentary-score.wav",
+      "role": "bgm",
+      "status": "present",
+      "origin": "generated-by-scripts/generate-bgm.mjs",
+      "licenseOrPermission": "Synthesized locally by project script"
+    },
+    {
+      "path": "episodes/2026-12-05-injury-update-rb-leipzig/images/andrey-santos.jpg",
+      "role": "episode-photo",
+      "status": "present",
+      "origin": "copied-from-legacy-public/images",
+      "licenseOrPermission": "Legacy tracked repo asset — source URL not recorded in original commit"
+    },
+    {
+      "path": "episodes/2026-12-05-injury-update-rb-leipzig/images/benjamin-sesko.jpg",
+      "role": "episode-photo",
+      "status": "present",
+      "origin": "copied-from-legacy-public/images",
+      "licenseOrPermission": "Legacy tracked repo asset — source URL not recorded in original commit"
+    },
+    {
+      "path": "episodes/2026-12-05-injury-update-rb-leipzig/images/bruno-fernandes-kit.jpg",
+      "role": "episode-photo",
+      "status": "present",
+      "origin": "copied-from-legacy-public/images",
+      "licenseOrPermission": "Legacy tracked repo asset — source URL not recorded in original commit"
+    },
+    {
+      "path": "episodes/2026-12-05-injury-update-rb-leipzig/images/bruno-match-celebration.jpg",
+      "role": "episode-photo",
+      "status": "present",
+      "origin": "copied-from-legacy-public/images",
+      "licenseOrPermission": "Legacy tracked repo asset — source URL not recorded in original commit"
+    },
+    {
+      "path": "episodes/2026-12-05-injury-update-rb-leipzig/images/carlos-baleba.jpg",
+      "role": "episode-photo",
+      "status": "present",
+      "origin": "copied-from-legacy-public/images",
+      "licenseOrPermission": "Legacy tracked repo asset — source URL not recorded in original commit"
+    },
+    {
+      "path": "episodes/2026-12-05-injury-update-rb-leipzig/images/coventry-celebration.jpg",
+      "role": "episode-photo",
+      "status": "present",
+      "origin": "copied-from-legacy-public/images",
+      "licenseOrPermission": "Legacy tracked repo asset — source URL not recorded in original commit"
+    },
+    {
+      "path": "episodes/2026-12-05-injury-update-rb-leipzig/images/cunha-match-celebration.jpg",
+      "role": "episode-photo",
+      "status": "present",
+      "origin": "copied-from-legacy-public/images",
+      "licenseOrPermission": "Legacy tracked repo asset — source URL not recorded in original commit"
+    },
+    {
+      "path": "episodes/2026-12-05-injury-update-rb-leipzig/images/harry-maguire.jpg",
+      "role": "episode-photo",
+      "status": "present",
+      "origin": "copied-from-legacy-public/images",
+      "licenseOrPermission": "Legacy tracked repo asset — source URL not recorded in original commit"
+    },
+    {
+      "path": "episodes/2026-12-05-injury-update-rb-leipzig/images/kobbie-mainoo.jpg",
+      "role": "episode-photo",
+      "status": "present",
+      "origin": "copied-from-legacy-public/images",
+      "licenseOrPermission": "Legacy tracked repo asset — source URL not recorded in original commit"
+    },
+    {
+      "path": "episodes/2026-12-05-injury-update-rb-leipzig/images/leny-yoro-injured.jpg",
+      "role": "episode-photo",
+      "status": "present",
+      "origin": "copied-from-legacy-public/images",
+      "licenseOrPermission": "Legacy tracked repo asset — source URL not recorded in original commit"
+    },
+    {
+      "path": "episodes/2026-12-05-injury-update-rb-leipzig/images/lisandro-martinez.jpg",
+      "role": "episode-photo",
+      "status": "present",
+      "origin": "copied-from-legacy-public/images",
+      "licenseOrPermission": "Legacy tracked repo asset — source URL not recorded in original commit"
+    },
+    {
+      "path": "episodes/2026-12-05-injury-update-rb-leipzig/images/luke-shaw.jpg",
+      "role": "episode-photo",
+      "status": "present",
+      "origin": "copied-from-legacy-public/images",
+      "licenseOrPermission": "Legacy tracked repo asset — source URL not recorded in original commit"
+    },
+    {
+      "path": "episodes/2026-12-05-injury-update-rb-leipzig/images/manuel-ugarte.jpg",
+      "role": "episode-photo",
+      "status": "present",
+      "origin": "copied-from-legacy-public/images",
+      "licenseOrPermission": "Legacy tracked repo asset — source URL not recorded in original commit"
+    },
+    {
+      "path": "episodes/2026-12-05-injury-update-rb-leipzig/images/marcus-rashford.jpg",
+      "role": "episode-photo",
+      "status": "present",
+      "origin": "copied-from-legacy-public/images",
+      "licenseOrPermission": "Legacy tracked repo asset — source URL not recorded in original commit"
+    },
+    {
+      "path": "episodes/2026-12-05-injury-update-rb-leipzig/images/matthijs-de-ligt.jpg",
+      "role": "episode-photo",
+      "status": "present",
+      "origin": "copied-from-legacy-public/images",
+      "licenseOrPermission": "Legacy tracked repo asset — source URL not recorded in original commit"
+    },
+    {
+      "path": "episodes/2026-12-05-injury-update-rb-leipzig/images/pochettino.jpg",
+      "role": "episode-photo",
+      "status": "present",
+      "origin": "copied-from-legacy-public/images",
+      "licenseOrPermission": "Legacy tracked repo asset — source URL not recorded in original commit"
+    },
+    {
+      "path": "episodes/2026-12-05-injury-update-rb-leipzig/images/youri-tielemans.jpg",
+      "role": "episode-photo",
+      "status": "present",
+      "origin": "copied-from-legacy-public/images",
+      "licenseOrPermission": "Legacy tracked repo asset — source URL not recorded in original commit"
+    },
+    {
+      "path": "episodes/2026-12-05-injury-update-rb-leipzig/voiceover.mp3",
+      "role": "narration",
+      "status": "missing",
+      "origin": "not-present-in-git-clone",
+      "licenseOrPermission": "ElevenLabs user narration — copy manually from originating PC if reproducing with VO"
+    }
+  ],
+  "missingAssets": [
+    "public/episodes/2026-12-05-injury-update-rb-leipzig/voiceover.mp3",
+    "public/episodes/2026-12-05-injury-update-rb-leipzig/alignment.json",
+    "public/episodes/2026-12-05-injury-update-rb-leipzig/captions.json",
+    "out/2026-12-05-injury-update-rb-leipzig/video.mp4"
+  ]
+}

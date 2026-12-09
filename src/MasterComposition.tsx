@@ -14,6 +14,7 @@ import { SceneRenderer } from "./scenes/SceneRenderer";
 export type MasterCompositionProps = {
   readonly config: MasterVideoConfig;
   readonly showSafeGuides?: boolean;
+  readonly audioDurationSeconds?: number;
 };
 
 /**

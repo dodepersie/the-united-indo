@@ -1,27 +1,19 @@
 import cp from "child_process";
 import fs from "fs";
 import path from "path";
+import {
+  PROJECT_ROOT,
+  findFfmpegBinary,
+  getEpisodePaths,
+  parseCliArgs,
+} from "./lib/episode-utils.mjs";
 
-const projectRoot = process.cwd();
-const args = new Set(process.argv.slice(2));
-const skipWhisper = args.has("--skip-whisper");
-const syncScenes = args.has("--sync-scenes");
-
-function findFfmpegBinary() {
-  const remotionDir = path.join(projectRoot, "node_modules", "@remotion");
-  if (fs.existsSync(remotionDir)) {
-    const dirs = fs
-      .readdirSync(remotionDir)
-      .filter((d) => d.startsWith("compositor-"));
-    for (const d of dirs) {
-      const candidateWin = path.join(remotionDir, d, "ffmpeg.exe");
-      const candidateUnix = path.join(remotionDir, d, "ffmpeg");
-      if (fs.existsSync(candidateWin)) return candidateWin;
-      if (fs.existsSync(candidateUnix)) return candidateUnix;
-    }
-  }
-  return "ffmpeg";
-}
+const projectRoot = PROJECT_ROOT;
+const { flags } = parseCliArgs(process.argv.slice(2));
+const skipWhisper = Boolean(flags["skip-whisper"]);
+const syncScenes = Boolean(flags["sync-scenes"]);
+const episodeId = typeof flags.id === "string" ? flags.id : null;
+const episodePaths = episodeId ? getEpisodePaths(episodeId) : null;
 
 function findWhisperBinary() {
   const whisperDir = path.join(projectRoot, "whisper.cpp");
@@ -37,12 +29,45 @@ function findWhisperBinary() {
   return null;
 }
 
-const narrationRel = "audio/narration.mp3";
+const defaultNarrationCandidates = episodePaths
+  ? [
+      `episodes/${episodePaths.id}/voiceover.mp3`,
+      `episodes/${episodePaths.id}/voiceover.wav`,
+      `episodes/${episodePaths.id}/voiceover.m4a`,
+      `episodes/${episodePaths.id}/voiceover.aac`,
+      `episodes/${episodePaths.id}/audio/narration.mp3`,
+    ]
+  : ["audio/narration.mp3"];
+
+const narrationRel =
+  typeof flags.audio === "string" && flags.audio.trim()
+    ? flags.audio.trim().replace(/^\/+/, "")
+    : (defaultNarrationCandidates.find((rel) =>
+        fs.existsSync(path.join(projectRoot, "public", rel)),
+      ) ?? defaultNarrationCandidates[0]);
+
 const narrationPath = path.join(projectRoot, "public", narrationRel);
-const wavPath = path.join(projectRoot, "narration_16k.wav");
-const whisperOutPrefix = path.join(projectRoot, "scripts", "whisper-out");
+const tmpDir = path.join(projectRoot, ".tmp");
+fs.mkdirSync(tmpDir, { recursive: true });
+const wavPath = episodePaths
+  ? path.join(tmpDir, `${episodePaths.id}-narration_16k.wav`)
+  : path.join(projectRoot, "narration_16k.wav");
+const whisperOutPrefix = episodePaths
+  ? path.join(tmpDir, `${episodePaths.id}-whisper-out`)
+  : path.join(projectRoot, "scripts", "whisper-out");
 const whisperJsonPath = `${whisperOutPrefix}.json`;
-const videoDataPath = path.join(projectRoot, "video-data.json");
+const videoDataPath = episodePaths
+  ? episodePaths.episodeJson
+  : path.join(projectRoot, "video-data.json");
+const alignmentOutPath = episodePaths
+  ? path.join(episodePaths.publicEpisodeDir, "alignment.json")
+  : path.join(projectRoot, "public", "alignment.json");
+const captionsOutPath = episodePaths
+  ? path.join(episodePaths.publicEpisodeDir, "captions.json")
+  : path.join(projectRoot, "public", "captions.json");
+const srtOutDir = episodePaths
+  ? episodePaths.outDir
+  : path.join(projectRoot, "out");
 const pronMap = JSON.parse(
   fs.readFileSync(
     path.join(projectRoot, "scripts", "pronunciation-map.json"),
@@ -53,7 +78,9 @@ const pronMap = JSON.parse(
 if (!fs.existsSync(narrationPath)) {
   console.error(
     `Narration file not found: ${narrationPath}\n` +
-      `Taruh file voiceover MP3 di public/audio/narration.mp3 lalu jalankan ulang: npm run audio:align`,
+      (episodePaths
+        ? `Taruh file voiceover di public/episodes/${episodePaths.id}/voiceover.mp3 lalu jalankan ulang: npm run audio:align -- --id ${episodePaths.id}`
+        : `Taruh file voiceover MP3 di public/audio/narration.mp3 lalu jalankan ulang: npm run audio:align`),
   );
   process.exit(1);
 }
@@ -349,9 +376,10 @@ const captionGroups = balanced.map((words, idx) => ({
 }));
 
 // 6. Export alignment.json, captions.json, captions.srt
-fs.mkdirSync(path.join(projectRoot, "out"), { recursive: true });
+fs.mkdirSync(path.dirname(alignmentOutPath), { recursive: true });
+fs.mkdirSync(srtOutDir, { recursive: true });
 fs.writeFileSync(
-  path.join(projectRoot, "public", "alignment.json"),
+  alignmentOutPath,
   JSON.stringify(
     {
       audioFile: narrationRel,
@@ -367,7 +395,7 @@ fs.writeFileSync(
   "utf8",
 );
 fs.writeFileSync(
-  path.join(projectRoot, "public", "captions.json"),
+  captionsOutPath,
   JSON.stringify({ language: "id-ID", durationMs, groups: captionGroups }, null, 2),
   "utf8",
 );
@@ -380,7 +408,7 @@ const formatSrt = (ms) => {
   return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")},${String(milli).padStart(3, "0")}`;
 };
 fs.writeFileSync(
-  path.join(projectRoot, "out", "captions.srt"),
+  path.join(srtOutDir, "captions.srt"),
   captionGroups
     .map(
       (g) => `${g.id}\n${formatSrt(g.startMs)} --> ${formatSrt(g.endMs)}\n${g.text}\n`,

@@ -1,0 +1,225 @@
+---
+name: the-united-indo
+description: Refactor and operate The United Indo Remotion and GSAP studio. Use for multi-episode migration, football videos, authentic asset research, Indonesian voice-over editing, 120 FPS renders, 4:5 thumbnails, and static news posters. Preserve approved designs and isolate every episode.
+---
+
+# The United Indo — Master Production Skill
+
+## 1. Scope and activation
+
+This workspace is the reusable The United Indo football editorial studio. The repository is `https://github.com/dodepersie/the-united-indo.git`. It must work on Windows and across PCs without absolute paths or dependence on one machine's Antigravity scratch folder.
+
+ChatGPT handles research for editorial scripts and Indonesian ElevenLabs narration. Antigravity handles technical editing, asset research, synchronization and rendering. Do not rewrite or synthesize narration unless explicitly requested. Treat the current production prompt as episode-specific direction; preserve the permanent rules below and flag material conflicts instead of silently changing them.
+
+Choose the mode from the user's request:
+
+- **REFACTOR**: only when explicitly asked to migrate, refactor or initialize the multi-episode architecture. Never repeat migration on each production request.
+- **PRODUCTION**: create a new episode from the user's JSON and uploaded audio, using the existing studio. If architecture is missing, report it and perform migration only when authorized; do not silently replace the project.
+- **REVISION**: edit the named episode only. Preserve its source and prior deliverables; output a versioned revision unless overwrite is explicitly authorized.
+- **POSTER**: render a static 4:5 editorial image, with no narration required.
+
+Always inspect relevant existing source, AGENTS.md, skills, package scripts and brand settings first. Reuse the approved studio. If another existing skill is present, preserve its non-conflicting project-specific requirements. Do not create a second Remotion project inside the existing one.
+
+## 2. REFACTOR — one-time multi-episode migration
+
+### Inspection and protection
+
+1. Check Git status, branch, remote, package.json, package-lock.json, Remotion configuration, component tree, assets and existing render commands. Preserve uncommitted changes. Never reset, stash, clean, force-push or rewrite Git history without explicit permission.
+2. Identify actual reusable components, legacy episodes and tracked versus local files. Do not assume that media ignored on another PC is available here.
+3. Record an inventory and migration plan. Use non-destructive copies for initial migration; validate references and working renders before any cleanup. Do not delete original assets or renders as part of migration.
+4. Preserve the approved visual identity, GSAP integration, typography, layouts, SFX, subtitle system, cinematic camera and all working compositions. Do not redesign or downgrade them.
+
+### Target architecture
+
+Adapt names to the existing project where necessary; avoid duplicating working modules.
+
+```text
+the-united-indo/
+  .agents/skills/the-united-indo/SKILL.md
+  AGENTS.md
+  README.md
+  package.json
+  package-lock.json
+  remotion.config.ts
+  tsconfig.json
+  .gitignore
+  .env.example
+  src/
+    components/
+    compositions/
+    animations/
+    config/
+    utils/
+  scripts/
+  templates/
+  episodes/<episode_id>/
+    episode.json
+    production-prompt.json
+    sources.json
+    asset-manifest.json
+  public/
+    shared/
+      logos/
+      fonts/
+      sfx/
+      music/
+    episodes/<episode_id>/
+      voiceover.mp3
+      images/
+      logos/
+      audio/
+      captions.json
+      alignment.json
+  out/<episode_id>/
+    video.mp4
+    thumbnail.png
+    captions.srt
+    credits.txt
+```
+
+Episode IDs use `YYYY-MM-DD-topic-slug` (local publication date), lowercase ASCII and hyphens. Validate IDs and resolve paths under their intended root; reject traversal and collisions. If an ID exists, create a distinct ID for new content or explicitly select revision mode. Never overwrite existing episode assets or output by default. Use a revision suffix or revision subfolder for revised renders.
+
+Keep metadata and source references separate from large media. Use relative project paths and Remotion `staticFile()` for public media. Reuse appropriately licensed shared assets. Avoid hardcoded per-episode data in shared source. Pass validated, typed episode props to reusable compositions; derive actual duration from narration metadata using `calculateMetadata` or an equivalent verified mechanism. New episodes should require configuration and assets, not edits to shared components, except for justified new reusable capabilities. Preserve existing composition IDs where practical; default IDs: `FootballShort`, `Thumbnail`, `InstagramPoster`.
+
+Migrate only actual legacy content available in this clone. Copy legacy media, move references to the appropriate episode data, preserve output files and document missing media. Do not fabricate legacy episodes or claim a full migration if office PC lacks ignored media from home. Keep old configurations compatible where practical.
+
+### Working cross-platform commands
+
+Implement and test actual package scripts (not only README examples), adapting existing scripts where possible:
+
+```sh
+npm run episode:create -- --id <episode_id>
+npm run episode:list
+npm run episode:validate -- --id <episode_id>
+npm run episode:render -- --id <episode_id>
+npm run episode:thumbnail -- --id <episode_id>
+npm run episode:poster -- --id <episode_id>
+```
+
+Use Node-based scripts, Windows-safe path handling and installed Remotion CLI/API. Support spaces in project paths, propagate failures, validate required assets, and avoid reliance on a dev server. `npm ci` is needed on a new clone or after dependency changes, not before every episode. Check dependency compatibility and retain the lockfile. Install missing dependencies only when needed. Do not require `npm run dev` for rendering.
+
+### Git and documentation
+
+Track reusable code, scripts, skills, safe configuration, lockfile and authorized shared assets. Track episode metadata only if it contains no secrets, sensitive information or restricted media. Use `.env.example` with placeholder names only. Keep credentials in local environment variables; never print or commit API keys.
+
+Merge the following exclusions into `.gitignore`, retaining existing project-specific rules:
+
+```gitignore
+node_modules/
+out/
+dist/
+.cache/
+.tmp/
+.env
+.env.*
+!.env.example
+*.log
+public/episodes/
+public/downloads/
+public/generated/
+Thumbs.db
+.DS_Store
+```
+
+Ignore unauthorized or bulky shared media individually; retain source manifests or retrieval instructions. A private repository is not a license to redistribute copyrighted media. `.gitignore` does not untrack files already committed: inspect the index, report problematic tracked media or secrets and propose selective remediation. Do not rewrite history or silently remove tracked files. If a secret was committed, alert the user to rotate it. Do not commit or push automatically. Update README, AGENTS.md and this skill with the actual architecture and tested commands. Ensure Git tracks the workspace skill even if broader ignore rules exist.
+
+Explain that Git synchronizes tracked source/metadata, not ignored audio, photos or renders. Those must be copied or retrieved separately, with permission. A previous episode is reproducible only if its assets are available; report missing files and use its manifest to retrieve legitimate replacements when appropriate.
+
+### Migration verification
+
+Run TypeScript checks and existing tests, load compositions, verify two isolated test episodes, validate create/list/render commands, perform a short test render, verify old outputs unchanged, inspect Git diff. Clean only temporary fixtures created by this task. Report created/modified files, migrated episodes, missing assets, verified commands, test results and remaining issues. Do not generate a news video during migration unless separately requested. Leave commit/push to the user.
+
+## 3. PRODUCTION — every new video
+
+1. Read the episode JSON, detect the uploaded ElevenLabs audio (MP3/WAV/M4A/AAC) and check current project configuration. If multiple audio files are ambiguous, do not guess. If no narration is present, do not synthesize one; report the missing input.
+2. Create an isolated episode with unique ID. Save the actual prompt, sources, manifests and typed episode props. Keep previous content untouched.
+3. Verify material match facts, names, dates, transfers and source attribution. Use authoritative, current sources; clearly distinguish confirmed facts, rumors, opinions, predictions and archives. Do not silently invent data or URLs. Flag conflicts with recorded narration; do not silently change the audio.
+4. Independently retrieve authorized photographs, crests, competition logos, music and SFX. No routine manual image uploads required. Use user-provided assets if explicitly requested.
+5. Measure narration using FFprobe or equivalent; build actual word-level alignment and scene timing from the audio. No guessed timing. Build the visual sequence from spoken cues.
+6. Implement the episode using the approved reusable design. Preview and fix layout, timing, animation and asset issues. Render the actual video and verify the result. Render the requested thumbnail/poster as a dedicated still. Do not stop after generating code or a website.
+7. Return output paths, resolution/FPS/duration, credits, verified QA and any blockers. Do not claim a render or retrieval succeeded without checking the actual files.
+
+Supported topics: match preview, post-match review, player ratings, tactical analysis, transfer rumors and confirmations, injury updates, manager interviews, breaking news, historical football facts, and static Instagram news posters. Do not hardcode one match as the default content of the studio.
+
+## 4. Asset research and provenance
+
+- Use authentic photos from the exact match/event first. Verify identity, original caption, date, club, jersey and context. For injuries use the actual incident when safely and legitimately available; otherwise use recent authentic club imagery. For transfer targets, use their actual club kit rather than a fabricated United jersey. Label archive images when context might be misleading.
+- Every named player/coach must be shown at the spoken name cue. Use actual match action when relevant, then an authentic recent photo as fallback. Do not generate fake faces, fabricated match action, fake goal celebrations, fake shot maps or synthetic commentary.
+- Retrieve official full-color current club crests as transparent PNG (including opponent teams). Prefer official competition logo suitable for dark backgrounds instead of generic text badges. Preserve authentic logo details; convert authorized SVGs to transparent PNG when appropriate. Verify real alpha, not checkerboard/white rectangles.
+- Retrieve authorized fonts, SFX and music; never strip watermarks or bypass access restrictions. Official publication does not itself grant reuse rights. If no suitably authorized image is obtainable, report the limitation, use a truthful licensed alternative or a neutral graphic rather than a misleading photo. Ask for a specific authorized asset only when necessary.
+- Save assets locally, do not rely on hotlinks. Record original source page URL, asset path, source/creator credit, date, verification and usage permission in `asset-manifest.json`. No invented attribution. Put source credit in graphics/credits where appropriate; never add spoken source names to the original audio.
+
+## 5. Brand and editorial design
+
+Preserve the approved The United Indo master layout and components. Prefer existing approved tokens over unnecessary redesign. Default palette: primary red `#DA291C`, background `#08090C`, white `#FFFFFF`, highlight yellow `#FFD43B`, muted `#A1A1AA`. Default fonts: Anton (headline), Barlow Condensed ExtraBold (statistics), Montserrat ExtraBold (subtitles), Inter (supporting text). Use locally available licensed fonts and stable fallbacks; verify actual loading.
+
+Use cinematic sports editorial visuals, dark photographic atmosphere, white/yellow condensed headlines, restrained red rounded borders, clean contrast, purposeful typography and readable mobile layouts. No AI-slop aesthetics, generic slideshows, unnecessary badges, excessive glow, irrelevant photo grids, or random layout changes. Do not automatically place the channel logo or watermark; reserve branding space for the user.
+
+- Intro: 1–2 seconds, narration starts immediately, strong topic-specific headline, balanced authentic portraits, competition logo and relevant scoreboard where appropriate. No two large portraits plus tiny unrelated corner photos.
+- Statistics: center header, large number and supporting label symmetrically; clear spacing and accurate units. Do not invent data or graphics.
+- Tactical pitch: actual names including GK; complete relevant lineup, verified or explicitly predicted formation, no generic player placeholders. Keep headline on one line where feasible; avoid redundant analysis badges and orphan words.
+- Fixtures: premium cinematic VS emblem, transparent official crests and relevant verified match information. Scoreboard preserves home/away order; no irrelevant three-photo grid beneath.
+- Outro: invite comments and follow The United Indo as in supplied narration. If a trio is used, coach in center, balanced players on sides. No Glory Glory chant or added spoken outro.
+
+## 6. Rendering and motion
+
+Primary video: 1080×1920, 9:16, native 120 FPS, H.264 MP4, yuv420p, AAC 48 kHz, high quality (CRF 16–18 where supported). Calculate duration as `Math.ceil(audioDurationSeconds * fps)`, using actual audio metadata. Use no frame interpolation or artificial frame duplication. Do not truncate narration. Platforms may transcode to lower FPS; retain the 120 FPS master.
+
+Apply installed GSAP and Remotion skills where available:
+- https://github.com/greensock/gsap-skills
+- https://github.com/remotion-dev/remotion/tree/main/.agents/skills
+
+Preserve existing integration. Use paused scoped GSAP timelines explicitly seeked to Remotion time (`frame / fps`, or local frame time for intentional scene animations). Global progress and audio timing must use the global composition frame. Ensure deterministic results for out-of-order frame rendering; no real-time clocks or autonomous animation timers. Use cinematic 3D photography, perspective, separated depth layers, smooth camera arcs, dollies, tracking, parallax, masked reveals and kinetic typography. Keep photo geometry natural, avoid repetitive zoom and excessive shake. Use motion blur selectively. Clean up timelines and await resource readiness before capturing frames.
+
+### Mandatory anti-glitch rules
+
+- Set PNG intermediate frames: `Config.setVideoImageFormat("png")` in Remotion configuration, and explicit PNG render setting when the actual rendering API/CLI requires it. Never use JPEG intermediate frames.
+- Solid 2–3px borders (3px preferred) on flat cards, `backfaceVisibility: "hidden"`. Never combine thick `borderLeft` and `borderRadius` on the same element: use a separate inner accent div.
+- After UI entrance, no continuous rotationX/rotationY or micro-scale on flat boxes/cards. Allow smooth x/y translation; keep text, crests and borders stable. 3D depth and entrance effects remain allowed on photographic layers.
+- Inspect consecutive frames for flicker, border shimmer, aliasing or color artifacts. Do not downgrade FPS as an undisclosed workaround.
+
+## 7. Safe area and global progress bar
+
+Reserve 15% top AND bottom, with only full-bleed background extending into reserved areas. Video: y=288 through 1632; thumbnail/poster: y=203 through 1147 (rounded conservatively). Default horizontal margin 48px. Important faces, text, crests, subtitles, borders and cards stay inside; no black letterbox bars. Validate final transformed bounds, not just initial layout.
+
+Video progress bar: red `#DA291C`, x=48, y=304, width=984, height=5px by default. First headline/card starts at least 50px below bottom of bar (y>=359 for these defaults). Global frame only; never reset per scene. Linear:
+
+```ts
+const progress = Math.min(1, Math.max(0, globalFrame / Math.max(1, durationInFrames - 1)));
+```
+
+For an ordinary multi-frame video progress starts 0% and reaches exactly 100% on final frame. Use no progress bar in thumbnail/poster. Keep both branding zones empty.
+
+## 8. Original audio and captions
+
+Use original uploaded narration as the master timeline. Detect actual duration, begin on frame zero and preserve speech rate, pitch, pauses and emotion. Do not recreate VO or add spoken source attribution. Do not invent timestamps. Prefer actual ElevenLabs forced alignment if available and authorized; otherwise use compatible word-level alignment (e.g. WhisperX with a suitable Indonesian model). If accurate alignment cannot be obtained, report the blocker; do not present estimated timings as exact.
+
+CapCut Selected Text: white words, only currently spoken word yellow `#FFD43B`, stable positions with no text reflow, no active highlight during silence, no emotion tags. Group words naturally (about 3–5 words, up to two lines), respect safe areas and avoid photo/scoreboard overlap. Default Montserrat ExtraBold, black stroke and mobile-readable size. Trigger portraits at first spoken word of player/coach name. Save caption/alignment data in episode asset folder and export SRT in deliverables.
+
+Select authorized cinematic BGM and scene-specific SFX (impact, whoosh, scoreboard click, crowd ambience, count-up, tension and CTA). Duck under narration; avoid excessive volume, clipping, and repeated generic whooshes. Aim for roughly -14 LUFS integrated and no more than -1 dBTP as suitable for the final mix; prioritize clear narration. Do not pass stock crowd sound off as authentic event audio.
+
+## 9. Thumbnails and static posters
+
+Dedicated Remotion still 1080×1350, 4:5, PNG, no crop of the 9:16 frame. Respect 203px top/bottom branding areas and 48px side margins. Match approved intro/visual style; no automatic channel logo, subtitles, progress bar or watermark. Dark full-bleed background, stable rounded red editorial card if consistent with reference, authentic focal photos and concise white/yellow headline. Official transparent competition and club logos where relevant. Render a separate thumbnail still only when requested or specified by the episode workflow; otherwise preserve the intro as the intended thumbnail reference. Static posters require no audio and export separately as `poster.png` (or the requested filename) without pretending to render a video.
+
+## 10. QA and output contract
+
+Before finalizing: verify source facts, photo identities/dates/permissions, logos/alpha, typography, 15% safe areas, 50px progress spacing, stable borders, correct score/lineup/stat values, actual audio and caption sync, deterministic GSAP, 120 FPS video, dedicated 4:5 still when requested, no clipping/black frames or missing assets. Use preview and consecutive-frame inspection; run typecheck and FFprobe or equivalent on actual outputs. Never overwrite prior renders by default. If required assets, alignment, environment, renderer or authorization is missing, state the exact blocker and what succeeded; no false completion claims.
+
+Video outputs: `out/<episode_id>/video.mp4`, optional `thumbnail.png`, `captions.srt`, `credits.txt`; static `poster.png` as requested. Retain editable episode props, source metadata, manifest and alignment for reproducibility. Report actual paths and test results, unresolved issues, any intentional deviations, and whether the media are local-only. Do not automatically commit or push. Do not change permanent studio design during ordinary episode production without explicit instruction.
+
+## 11. Implemented Studio Mapping
+
+- **Canonical compositions (`src/Root.tsx`):** `FootballShort` (1080×1920, default native 120 FPS, `calculateMetadata` driven by `audioDurationSeconds` or `config.durationMs`), `Thumbnail` (1080×1350 4:5 PNG still), `InstagramPoster` (1080×1350 4:5 PNG still via `src/compositions/PosterComposition.tsx`). Legacy `TheUnitedIndoMaster`, `TheUnitedIndoThumbnail`, and `Presets/*` remain registered for backward compatibility.
+- **Episode metadata & templates:** `episodes/<episode_id>/{episode.json,production-prompt.json,sources.json,asset-manifest.json}` scaffolded from `templates/*.template.json`.
+- **Shared vs isolated media:** Reusable assets live in `public/shared/{logos,backdrops,sfx,music,fonts}`; per-episode media live in gitignored `public/episodes/<episode_id>/`; renders export to gitignored `out/<episode_id>/` with automatic non-destructive versioning into `out/<episode_id>/revisions/` when an output already exists.
+- **Verified cross-platform scripts (`scripts/`):** `npm run typecheck`, `npm run episode:create -- --id <id>`, `npm run episode:list`, `npm run episode:validate -- --id <id>`, `npm run episode:render -- --id <id>` (supports `--frames`, `--revision`, `--crf`, `--overwrite`), `npm run episode:thumbnail -- --id <id>`, `npm run episode:poster -- --id <id>`.
+- **Legacy migration note:** `episodes/2026-12-05-injury-update-rb-leipzig/` is a non-destructive migration of the legacy root `video-data.json` template; original `public/audio/`, `public/images/`, and `video-data.json` were preserved intact.
+
+## 11. Implemented studio map (post-REFACTOR)
+
+- **Canonical compositions (`src/Root.tsx`)**: `FootballShort` (`src/MasterComposition.tsx`, 1080×1920, default 120 FPS, `calculateMetadata`), `Thumbnail` (`src/ThumbnailComposition.tsx`, 1080×1350 PNG), `InstagramPoster` (`src/compositions/PosterComposition.tsx`, 1080×1350 PNG). Legacy IDs `TheUnitedIndoMaster`, `TheUnitedIndoThumbnail`, and `Presets/*` remain available for backward compatibility.
+- **Reusable modules**: `src/components/`, `src/scenes/SceneRenderer.tsx`, `src/lib/{schema,theme,fonts,assets}.ts`.
+- **Shared assets**: `public/shared/{sfx,music,logos,backdrops,fonts}/`. Legacy `public/audio/` and `public/images/` were preserved non-destructively.
+- **Episode templates & CLI**: `templates/*.template.json` and `scripts/{episode-create,episode-list,episode-validate,episode-render,episode-thumbnail,episode-poster}.mjs` powered by `scripts/lib/episode-utils.mjs`.
+- **Tested npm commands**: `npm run typecheck`, `npm run episode:create -- --id <id>`, `npm run episode:list`, `npm run episode:validate -- --id <id>`, `npm run episode:render -- --id <id> [--frames 0-29] [--revision <label>]`, `npm run episode:thumbnail -- --id <id>`, `npm run episode:poster -- --id <id>`.

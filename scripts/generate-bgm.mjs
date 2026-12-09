@@ -1,9 +1,22 @@
 import fs from "fs";
 import path from "path";
+import {
+  PROJECT_ROOT,
+  getEpisodePaths,
+  parseCliArgs,
+} from "./lib/episode-utils.mjs";
 
-const projectRoot = process.cwd();
-const alignmentPath = path.join(projectRoot, "public", "alignment.json");
-const videoDataPath = path.join(projectRoot, "video-data.json");
+const projectRoot = PROJECT_ROOT;
+const { flags } = parseCliArgs(process.argv.slice(2));
+const episodePaths =
+  typeof flags.id === "string" ? getEpisodePaths(flags.id) : null;
+
+const alignmentPath = episodePaths
+  ? path.join(episodePaths.publicEpisodeDir, "alignment.json")
+  : path.join(projectRoot, "public", "alignment.json");
+const videoDataPath = episodePaths
+  ? episodePaths.episodeJson
+  : path.join(projectRoot, "video-data.json");
 
 let durationSec = 30;
 if (fs.existsSync(alignmentPath)) {
@@ -14,7 +27,9 @@ if (fs.existsSync(alignmentPath)) {
   if (vd.durationMs) durationSec = vd.durationMs / 1000;
 }
 
-const bgmDir = path.join(projectRoot, "public", "audio", "bgm");
+const bgmDir = episodePaths
+  ? episodePaths.publicAudioDir
+  : path.join(projectRoot, "public", "shared", "music");
 fs.mkdirSync(bgmDir, { recursive: true });
 
 const SR = 48000;

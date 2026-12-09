@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "2026-12-05-injury-update-rb-leipzig",
+  "createdAt": "2026-12-05T00:00:00.000Z",
+  "topicType": "injury-update",
+  "editorialBrief": {
+    "title": "The United Indo — Injury Update & Match Preview (Man United vs RB Leipzig)",
+    "summary": "Legacy master template migrated from root video-data.json (Man United injury update ahead of RB Leipzig UCL MD6).",
+    "language": "id-ID",
+    "deliverables": {
+      "video": true,
+      "thumbnail": true,
+      "poster": false
+    }
+  },
+  "narration": {
+    "provider": "elevenlabs",
+    "audioFile": "",
+    "status": "missing-in-clone",
+    "notes": "Original voiceover MP3 was not committed to Git and is not present on this PC."
+  },
+  "notes": [
+    "Migrated non-destructively during REFACTOR mode.",
+    "Original root video-data.json and public/images + public/audio remain intact."
+  ]
+}

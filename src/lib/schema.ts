@@ -375,9 +375,40 @@ export type AudioConfig = {
   readonly sfx?: readonly SfxCue[];
 };
 
+export type EpisodeTopicType =
+  | "match-preview"
+  | "post-match-review"
+  | "player-ratings"
+  | "tactical-analysis"
+  | "transfer-news"
+  | "injury-update"
+  | "manager-interview"
+  | "breaking-news"
+  | "historical-fact"
+  | "news-story"
+  | "poster";
+
+export type EpisodeStatus =
+  | "draft"
+  | "ready"
+  | "rendered"
+  | "archived"
+  | "migrated-legacy";
+
+export type PosterConfig = Partial<IntroConfig> & {
+  readonly sourceCredit?: string;
+};
+
 export type MasterVideoConfig = {
+  readonly schemaVersion?: string;
+  readonly episodeId?: string;
+  readonly topicType?: EpisodeTopicType;
+  readonly status?: EpisodeStatus;
+  readonly createdAt?: string;
+  readonly updatedAt?: string;
+  readonly notes?: string;
   readonly projectTitle: string;
-  readonly fps: number; // 60 (fast office PC render) or 120 (ultra-smooth flagship)
+  readonly fps: number; // 120 (native studio flagship) or 60 (fast preview)
   readonly durationMs: number;
   readonly showProgressBar?: boolean;
   readonly showCaptions?: boolean;
@@ -385,9 +416,17 @@ export type MasterVideoConfig = {
   readonly defaultBackdrop?: string;
   readonly audio: AudioConfig;
   readonly intro: IntroConfig;
+  readonly poster?: PosterConfig;
   readonly scenes: readonly MasterSceneConfig[];
   readonly outroStartMs: number;
   readonly outro: OutroConfig;
   readonly captions?: readonly CaptionGroup[];
   readonly silences?: readonly SilenceSpan[];
+};
+
+export type EpisodeConfig = MasterVideoConfig & {
+  readonly schemaVersion: string;
+  readonly episodeId: string;
+  readonly topicType: EpisodeTopicType;
+  readonly status: EpisodeStatus;
 };
