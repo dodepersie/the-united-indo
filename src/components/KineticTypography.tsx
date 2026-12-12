@@ -1,5 +1,7 @@
 import React from "react";
 import { useGsapTimeline } from "@remotion/gsap";
+import { Img } from "remotion";
+import { resolveAsset } from "../lib/assets";
 import { FONTS } from "../lib/fonts";
 import { COLORS } from "../lib/theme";
 import { ensureGsapRegistered, GSAP_EASES } from "./GSAPMotionProvider";
@@ -101,12 +103,14 @@ export const KineticTypography: React.FC<KineticHeadlineProps> = ({
 
 type EditorialBadgeProps = {
   readonly label: string;
+  readonly logo?: string;
   readonly accent?: string;
   readonly delaySec?: number;
 };
 
 export const EditorialBadge: React.FC<EditorialBadgeProps> = ({
   label,
+  logo,
   accent = COLORS.primary,
   delaySec = 0,
 }) => {
@@ -147,15 +151,26 @@ export const EditorialBadge: React.FC<EditorialBadgeProps> = ({
           willChange: "transform, opacity",
         }}
       >
-        <div
-          style={{
-            width: 10,
-            height: 10,
-            borderRadius: "50%",
-            backgroundColor: accent,
-            boxShadow: `0 0 12px ${accent}`,
-          }}
-        />
+        {logo ? (
+          <Img
+            src={resolveAsset(logo)}
+            style={{
+              height: 28,
+              width: "auto",
+              objectFit: "contain",
+            }}
+          />
+        ) : (
+          <div
+            style={{
+              width: 10,
+              height: 10,
+              borderRadius: "50%",
+              backgroundColor: accent,
+              boxShadow: `0 0 12px ${accent}`,
+            }}
+          />
+        )}
         <span
           style={{
             fontFamily: FONTS.statistics,

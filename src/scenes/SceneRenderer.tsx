@@ -11,6 +11,7 @@ import {
   EditorialBadge,
   KineticTypography,
 } from "../components/KineticTypography";
+import { LeagueTableCard } from "../components/LeagueTableCard";
 import { MatchFixtureCard } from "../components/MatchFixtureCard";
 import { NewsHeadline } from "../components/NewsHeadline";
 import { Parallax3DPhoto } from "../components/Parallax3DPhoto";
@@ -640,7 +641,9 @@ const ScoreboardStoryView: React.FC<{
         gap: 28,
       }}
     >
-      {scene.badge ? <EditorialBadge label={scene.badge} /> : null}
+      {scene.badge ? (
+        <EditorialBadge label={scene.badge} logo={scene.badgeLogo} />
+      ) : null}
 
       <AnimatedScoreboard
         home={scene.home}
@@ -726,6 +729,29 @@ export const SceneRenderer: React.FC<SceneRendererProps> = ({
         return <MatchFixtureView scene={scene} />;
       case "scoreboard-story":
         return <ScoreboardStoryView scene={scene} />;
+      case "league-table":
+        return (
+          <div
+            style={{
+              position: "absolute",
+              top: SAFE_AREA.cardStartY + 18,
+              left: SAFE_AREA.columnLeftPx,
+              width: SAFE_AREA.columnWidthPx,
+              display: "flex",
+              justifyContent: "center",
+            }}
+          >
+            <LeagueTableCard
+              competitionLogo={scene.competitionLogo}
+              headerTitle={scene.headerTitle}
+              headerSubtitle={scene.headerSubtitle}
+              badgeLabel={scene.badgeLabel}
+              relegationCutoffPos={scene.relegationCutoffPos}
+              rows={scene.rows}
+              footerNote={scene.footerNote}
+            />
+          </div>
+        );
     }
   };
 

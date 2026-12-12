@@ -326,6 +326,7 @@ export type MatchFixtureScene = BaseSceneConfig & {
 export type ScoreboardStoryScene = BaseSceneConfig & {
   readonly type: "scoreboard-story";
   readonly badge?: string;
+  readonly badgeLogo?: string;
   readonly statusLabel: string;
   readonly dateLabel?: string;
   readonly venueLabel?: string;
@@ -354,6 +355,30 @@ export type ScoreboardStoryScene = BaseSceneConfig & {
   }>;
 };
 
+export type LeagueTableRow = {
+  readonly position: number;
+  readonly team: string;
+  readonly crest: string;
+  readonly played: number;
+  readonly gd: string;
+  readonly points: number;
+  readonly highlight?: boolean;
+  readonly highlightColor?: string;
+  readonly highlightAtSec?: number;
+  readonly statusTag?: string;
+};
+
+export type LeagueTableScene = BaseSceneConfig & {
+  readonly type: "league-table";
+  readonly competitionLogo?: string;
+  readonly headerTitle: string;
+  readonly headerSubtitle?: string;
+  readonly badgeLabel?: string;
+  readonly relegationCutoffPos?: number;
+  readonly rows: readonly LeagueTableRow[];
+  readonly footerNote?: string;
+};
+
 export type MasterSceneConfig =
   | HeroStoryScene
   | BigStatScene
@@ -364,7 +389,8 @@ export type MasterSceneConfig =
   | PlayerStatsScene
   | TacticalPitchScene
   | MatchFixtureScene
-  | ScoreboardStoryScene;
+  | ScoreboardStoryScene
+  | LeagueTableScene;
 
 export type AudioConfig = {
   readonly narrationSrc?: string; // e.g. "audio/narration.mp3" (optional for silent visual preview)
