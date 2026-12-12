@@ -31,8 +31,14 @@ const rawArgs = process.argv.slice(2);
 const { flags } = parseCliArgs(rawArgs);
 
 // 1. Execution backend: LOCAL (default) or GITHUB
+const envBackend = String(process.env.EXECUTION_BACKEND ?? "").trim().toLowerCase();
+const legacyEnvBackend =
+  process.env.RENDER_MODE &&
+  ["local", "github"].includes(String(process.env.RENDER_MODE).trim().toLowerCase())
+    ? String(process.env.RENDER_MODE).trim().toLowerCase()
+    : "";
 const executionBackend = String(
-  flags.backend ?? flags.mode ?? process.env.RENDER_MODE ?? "local",
+  flags.backend ?? flags.mode ?? (envBackend || legacyEnvBackend || "local"),
 )
   .trim()
   .toLowerCase();
