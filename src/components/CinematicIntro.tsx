@@ -115,16 +115,23 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
   const hasSupportStrip = Boolean(
     config.supportStrip && config.supportStrip.length > 0,
   );
+  const hasSourceCredit = Boolean(config.sourceCredit?.trim());
   const cardTop = isThumb ? 204 : SAFE_AREA.cardStartY;
   const cardLeft = isThumb ? 60 : SAFE_AREA.columnLeftPx;
   const cardWidth = isThumb ? 960 : SAFE_AREA.columnWidthPx;
-  const cardHeight = isThumb ? 942 : 970;
+  const cardHeight = isThumb
+    ? hasSourceCredit
+      ? 908
+      : 942
+    : 970;
   const heroPhotoHeight = hasSupportStrip
     ? isThumb
-      ? 410
+      ? 400
       : 426
     : isThumb
-      ? 510
+      ? hasSourceCredit
+        ? 486
+        : 510
       : 530;
   const supportStripHeight = isThumb ? 112 : 116;
 
@@ -306,20 +313,22 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
             </div>
           ) : null}
 
-          {/* Optional Bottom-Left Photo Caption Pill */}
+          {/* Optional Top-Left Photo Caption Pill (stadium & match date) */}
           {config.heroCaption ? (
             <div
               style={{
                 position: "absolute",
-                bottom: 12,
-                left: 20,
+                top: config.alertCounter ? undefined : 18,
+                bottom: config.alertCounter ? 12 : undefined,
+                left: 18,
                 display: "inline-flex",
                 alignItems: "center",
                 gap: 8,
-                padding: "4px 12px",
-                borderRadius: 999,
-                backgroundColor: "rgba(8, 9, 12, 0.76)",
-                border: `1px solid ${config.heroCaptionColor ?? COLORS.doubtful}88`,
+                padding: "8px 14px",
+                borderRadius: 14,
+                backgroundColor: "rgba(10, 12, 22, 0.84)",
+                border: "1px solid rgba(255, 255, 255, 0.24)",
+                boxShadow: "0 12px 28px rgba(0, 0, 0, 0.72)",
               }}
             >
               <span
@@ -531,32 +540,34 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
             </div>
           ) : null}
 
-          {/* Crimson Editorial Strip */}
-          <div
-            data-intro-headline
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              padding: "5px 20px",
-              backgroundColor: COLORS.primary,
-              borderRadius: 6,
-              marginBottom: 8,
-              boxShadow: "0 8px 24px rgba(218, 41, 28, 0.58)",
-            }}
-          >
-            <span
+          {/* Crimson Editorial Strip (hidden when kicker is empty) */}
+          {config.kicker.trim() ? (
+            <div
+              data-intro-headline
               style={{
-                fontFamily: FONTS.statistics,
-                fontSize: 23,
-                fontWeight: 800,
-                letterSpacing: "0.18em",
-                color: "#FFFFFF",
-                textTransform: "uppercase",
+                display: "inline-flex",
+                alignItems: "center",
+                padding: "5px 20px",
+                backgroundColor: COLORS.primary,
+                borderRadius: 6,
+                marginBottom: 8,
+                boxShadow: "0 8px 24px rgba(218, 41, 28, 0.58)",
               }}
             >
-              {config.kicker}
-            </span>
-          </div>
+              <span
+                style={{
+                  fontFamily: FONTS.statistics,
+                  fontSize: 23,
+                  fontWeight: 800,
+                  letterSpacing: "0.18em",
+                  color: "#FFFFFF",
+                  textTransform: "uppercase",
+                }}
+              >
+                {config.kicker}
+              </span>
+            </div>
+          ) : null}
 
           {/* Bold Anton 2-Line Headline */}
           <div
@@ -571,7 +582,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
                   : isThumb
                     ? 96
                     : 94,
-              lineHeight: 0.94,
+              lineHeight: 1.02,
               letterSpacing: "0.025em",
               color: "#FFFFFF",
               textTransform: "uppercase",
@@ -583,6 +594,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
           <div
             data-intro-headline
             style={{
+              marginTop: 10,
               fontFamily: FONTS.headline,
               fontSize:
                 config.headlineLine2.length > 20
@@ -592,7 +604,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
                   : isThumb
                     ? 76
                     : 74,
-              lineHeight: 0.98,
+              lineHeight: 1.04,
               letterSpacing: "0.025em",
               color: COLORS.highlight,
               textTransform: "uppercase",
@@ -638,6 +650,29 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
           }}
         />
       </div>
+
+      {/* Optional Source Attribution strictly outside & below Card Box */}
+      {hasSourceCredit ? (
+        <div
+          style={{
+            position: "absolute",
+            top: cardTop + cardHeight + 12,
+            left: cardLeft,
+            width: cardWidth,
+            textAlign: "center",
+            fontFamily: FONTS.secondary,
+            fontSize: 18,
+            fontWeight: 600,
+            letterSpacing: "0.04em",
+            color: "rgba(255, 255, 255, 0.68)",
+            textShadow: "0 2px 8px rgba(0, 0, 0, 0.85)",
+          }}
+        >
+          {config.sourceCredit!.trim().toLowerCase().startsWith("source:")
+            ? config.sourceCredit!.trim()
+            : `Source: ${config.sourceCredit!.trim()}`}
+        </div>
+      ) : null}
 
       {/* Smooth atmospheric gradient into top & bottom 15% reserved branding areas */}
       <AbsoluteFill

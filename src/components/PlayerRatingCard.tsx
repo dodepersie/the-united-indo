@@ -19,7 +19,6 @@ import type { PlayerRatingData } from "../lib/schema";
 import {
   COLORS,
   getRatingColor,
-  getRatingTierLabel,
   SAFE_AREA,
 } from "../lib/theme";
 import {
@@ -99,7 +98,6 @@ export const PlayerRatingCard: React.FC<PlayerRatingCardProps> = ({
       : 0;
 
   const ratingColor = getRatingColor(player.rating, player.potm);
-  const tierLabel = getRatingTierLabel(player.rating, player.potm);
 
   const countT = getCountUpProgress(frame, fps, 0.08, 0.55);
   const animatedRating =
@@ -305,11 +303,7 @@ export const PlayerRatingCard: React.FC<PlayerRatingCardProps> = ({
             ? "#0C0E14"
             : "radial-gradient(circle at 50% 38%, #1A1B20 0%, #0E0F12 58%, #090A0D 100%)",
           border: borderGlow,
-          boxShadow: player.potm
-            ? "0 28px 80px rgba(0, 0, 0, 0.85), 0 0 46px rgba(14, 165, 233, 0.36)"
-            : isHighlighted
-              ? "0 26px 74px rgba(0, 0, 0, 0.85), 0 0 38px rgba(218, 41, 28, 0.35)"
-              : "0 26px 70px rgba(0, 0, 0, 0.82)",
+          boxShadow: "0 12px 28px rgba(0, 0, 0, 0.52)",
         }}
       >
         <Img
@@ -388,35 +382,6 @@ export const PlayerRatingCard: React.FC<PlayerRatingCardProps> = ({
             alignItems: "flex-start",
           }}
         >
-          <div
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 10,
-              padding: "8px 18px",
-              borderRadius: 14,
-              backgroundColor: "rgba(8, 9, 12, 0.84)",
-              border: "1px solid rgba(255, 255, 255, 0.22)",
-              boxShadow: "0 10px 26px rgba(0, 0, 0, 0.65)",
-            }}
-          >
-            <Img
-              src={resolveAsset(clubCrest)}
-              style={{ width: 32, height: 32, objectFit: "contain" }}
-            />
-            <span
-              style={{
-                fontFamily: FONTS.statistics,
-                fontSize: 38,
-                fontWeight: 800,
-                color: "#FFFFFF",
-                lineHeight: 1,
-              }}
-            >
-              #{player.shirtNumber}
-            </span>
-          </div>
-
           {resolvedGoals > 0 || resolvedAssists > 0 ? (
             <FotMobContributionBadges
               goals={resolvedGoals}
@@ -523,76 +488,52 @@ export const PlayerRatingCard: React.FC<PlayerRatingCardProps> = ({
           ) : null}
         </div>
 
+        {/* Authentic FotMob Pill Rating Badge (e.g. "8.9 ★") */}
         <div
           style={{
             position: "absolute",
             top: 22,
             right: 22,
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "flex-end",
-            gap: 8,
-            transform: `scale(${interpolate(ratingSpring, [0, 1], [0.72, 1])})`,
+            transform: `scale(${interpolate(ratingSpring, [0, 1], [0.8, 1])})`,
             transformOrigin: "top right",
           }}
         >
           <div
             style={{
-              minWidth: 168,
-              padding: "14px 26px",
-              borderRadius: 20,
-              backgroundColor: ratingColor,
-              border: player.potm
-                ? `3px solid ${COLORS.highlight}`
-                : "2px solid rgba(255, 255, 255, 0.34)",
-              boxShadow: `0 16px 40px ${ratingColor}88, 0 10px 24px rgba(0, 0, 0, 0.65)`,
-              display: "flex",
-              flexDirection: "column",
+              display: "inline-flex",
               alignItems: "center",
+              justifyContent: "center",
+              gap: 8,
+              padding: "8px 20px",
+              borderRadius: 999,
+              backgroundColor: player.potm ? "#00A3FF" : ratingColor,
+              boxShadow: "0 2px 8px rgba(0, 0, 0, 0.22)",
             }}
           >
             <span
               style={{
                 fontFamily: FONTS.secondary,
-                fontSize: 16,
-                fontWeight: 700,
-                letterSpacing: "0.18em",
-                color: "rgba(255, 255, 255, 0.92)",
-                textTransform: "uppercase",
-              }}
-            >
-              {player.potm ? "★ FOTMOB POTM" : "FOTMOB"}
-            </span>
-            <span
-              style={{
-                fontFamily: FONTS.statistics,
-                fontSize: player.rating === null ? 72 : 88,
+                fontSize: player.rating === null ? 32 : 38,
                 fontWeight: 800,
-                lineHeight: 0.94,
+                lineHeight: 1,
                 fontVariantNumeric: "tabular-nums",
-                color: "#FFFFFF",
-                textShadow: "0 4px 16px rgba(0, 0, 0, 0.35)",
-                marginTop: 2,
+                letterSpacing: "-0.02em",
+                color: player.potm ? "#08090C" : "#FFFFFF",
               }}
             >
               {animatedRating}
             </span>
-          </div>
-
-          <div
-            style={{
-              padding: "5px 14px",
-              borderRadius: 8,
-              backgroundColor: "rgba(8, 9, 12, 0.86)",
-              border: `1px solid ${player.potm ? COLORS.highlight : ratingColor}`,
-              fontFamily: FONTS.statistics,
-              fontSize: 20,
-              fontWeight: 800,
-              letterSpacing: "0.14em",
-              color: player.potm ? COLORS.highlight : "#FFFFFF",
-            }}
-          >
-            {tierLabel}
+            {player.potm ? (
+              <svg
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="#08090C"
+                style={{ display: "block", flexShrink: 0 }}
+              >
+                <path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z" />
+              </svg>
+            ) : null}
           </div>
         </div>
 
@@ -607,44 +548,36 @@ export const PlayerRatingCard: React.FC<PlayerRatingCardProps> = ({
             gap: 6,
           }}
         >
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
-            <div
-              style={{
-                width: 8,
-                height: 24,
-                borderRadius: 3,
-                backgroundColor: player.potm
-                  ? COLORS.highlight
-                  : COLORS.primary,
-              }}
-            />
-            <span
-              style={{
-                fontFamily: FONTS.statistics,
-                fontSize: 26,
-                fontWeight: 800,
-                letterSpacing: "0.16em",
-                color: player.potm
-                  ? COLORS.highlight
-                  : "rgba(255, 255, 255, 0.88)",
-                textTransform: "uppercase",
-              }}
-            >
-              {player.roleLabel}
-            </span>
-          </div>
           <div
             style={{
-              fontFamily: FONTS.headline,
-              fontSize: player.name.length > 14 ? 76 : 88,
-              lineHeight: 0.96,
-              letterSpacing: "0.02em",
-              color: "#FFFFFF",
-              textTransform: "uppercase",
-              textShadow: "0 10px 30px rgba(0, 0, 0, 0.96)",
+              display: "flex",
+              alignItems: "center",
+              gap: 16,
             }}
           >
-            {player.name}
+            <Img
+              src={resolveAsset(clubCrest)}
+              style={{
+                width: 64,
+                height: 64,
+                objectFit: "contain",
+                flexShrink: 0,
+                filter: "drop-shadow(0 4px 10px rgba(0, 0, 0, 0.65))",
+              }}
+            />
+            <div
+              style={{
+                fontFamily: FONTS.headline,
+                fontSize: player.name.length > 14 ? 72 : 84,
+                lineHeight: 0.96,
+                letterSpacing: "0.02em",
+                color: "#FFFFFF",
+                textTransform: "uppercase",
+                textShadow: "0 8px 22px rgba(0, 0, 0, 0.9)",
+              }}
+            >
+              {player.name}
+            </div>
           </div>
         </div>
       </div>

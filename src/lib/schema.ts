@@ -110,6 +110,7 @@ export type IntroConfig = {
   readonly headlineLine1: string;
   readonly headlineLine2: string;
   readonly subheadline?: string;
+  readonly sourceCredit?: string;
 };
 
 export type OutroSubject = {
@@ -275,6 +276,7 @@ export type PlayerRatingScene = BaseSceneConfig & {
   readonly totalInSection: number;
   readonly heroMode?: boolean;
   readonly transitionDirection?: "left" | "right" | "up";
+  readonly clubCrest?: string;
   readonly scoreBadge?: {
     readonly homeCrest: string;
     readonly awayCrest: string;
@@ -297,17 +299,41 @@ export type NewsQuoteScene = BaseSceneConfig & {
   readonly subjectObjectPosition?: string;
 };
 
+export type StatContributorConfig = {
+  readonly fullName: string;
+  readonly photo: string;
+  readonly objectPosition?: string;
+  readonly goals?: number;
+  readonly assists?: number;
+  readonly teamSide?: "home" | "away";
+  readonly revealAtSec?: number;
+};
+
+export type ContributorTeamsConfig = {
+  readonly homeName: string;
+  readonly homeCrest: string;
+  readonly awayName: string;
+  readonly awayCrest: string;
+};
+
 export type PlayerStatsScene = BaseSceneConfig & {
   readonly type: "player-stats";
-  readonly matchLabel: string;
+  readonly matchLabel?: string;
   readonly playerTitle: string;
-  readonly roleBadge: string;
+  readonly roleBadge?: string;
+  readonly sourceCredit?: string;
+  readonly contributorTeams?: ContributorTeamsConfig;
+  readonly contributors?: readonly StatContributorConfig[];
   readonly stats: ReadonlyArray<{
     readonly value: number;
     readonly decimals?: number;
     readonly suffix?: string;
     readonly label: string;
-    readonly sublabel: string;
+    readonly sublabel?: string;
+    readonly playerName?: string;
+    readonly playerPhoto?: string;
+    readonly playerObjectPosition?: string;
+    readonly playerPhotoScale?: number;
     readonly revealAtSec: number;
     readonly accent: string;
     readonly highlight?: boolean;

@@ -520,6 +520,9 @@ const PlayerStatsView: React.FC<{ readonly scene: PlayerStatsScene }> = ({
         matchLabel={scene.matchLabel}
         playerTitle={scene.playerTitle}
         roleBadge={scene.roleBadge}
+        sourceCredit={scene.sourceCredit}
+        contributorTeams={scene.contributorTeams}
+        contributors={scene.contributors}
         stats={scene.stats}
       />
     </div>
@@ -727,6 +730,7 @@ export const SceneRenderer: React.FC<SceneRendererProps> = ({
             totalInSection={scene.totalInSection}
             heroMode={scene.heroMode}
             transitionDirection={scene.transitionDirection}
+            clubCrest={scene.clubCrest}
             scoreBadge={scene.scoreBadge}
           />
         );
