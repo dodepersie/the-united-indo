@@ -1,7 +1,8 @@
 import React from "react";
 import { useGsapTimeline } from "@remotion/gsap";
-import { AbsoluteFill, Img, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, useCurrentFrame, useVideoConfig } from "remotion";
 import { resolveAsset } from "../lib/assets";
+import { formatCountUpText, getCountUpProgress } from "../lib/countUp";
 import { FONTS } from "../lib/fonts";
 import type { IntroConfig } from "../lib/schema";
 import { COLORS, DEPTH_LAYERS, SAFE_AREA } from "../lib/theme";
@@ -26,8 +27,10 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
   mode = "video",
 }) => {
   const isThumb = mode === "thumbnail";
+  const frame = useCurrentFrame();
   const { durationInFrames, fps } = useVideoConfig();
   const durSec = Math.max(1.2, durationInFrames / fps);
+  const alertCountT = isThumb ? 1 : getCountUpProgress(frame, fps, 0.08, 0.65);
 
   const scope = useGsapTimeline<HTMLDivElement>(
     ({ timeline, selector }) => {
@@ -229,10 +232,11 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
                   fontSize: isThumb ? 54 : 56,
                   fontWeight: 800,
                   lineHeight: 0.9,
+                  fontVariantNumeric: "tabular-nums",
                   color: COLORS.highlight,
                 }}
               >
-                {config.alertCounter.value}
+                {formatCountUpText(config.alertCounter.value, alertCountT)}
               </span>
               <div style={{ display: "flex", flexDirection: "column" }}>
                 <span

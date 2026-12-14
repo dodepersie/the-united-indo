@@ -2,6 +2,10 @@ import React from "react";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { FONTS } from "../lib/fonts";
 import { COLORS } from "../lib/theme";
+import {
+  detectContributionKind,
+  FotMobIconStack,
+} from "./FotMobContributionBadges";
 
 export type StatRowConfig = {
   readonly value: number;
@@ -275,6 +279,20 @@ export const PlayerStatsCard: React.FC<PlayerStatsCardProps> = ({
                   </div>
                 </div>
               </div>
+
+              {(() => {
+                const kind = detectContributionKind(stat.label);
+                const intVal = Math.floor(stat.value);
+                if (!kind || intVal < 1) return null;
+                return (
+                  <FotMobIconStack
+                    kind={kind}
+                    count={intVal}
+                    size={42}
+                    revealAtSec={stat.revealAtSec}
+                  />
+                );
+              })()}
             </div>
           );
         })}

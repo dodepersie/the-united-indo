@@ -145,6 +145,8 @@ export type PlayerCardData = {
   readonly subTag?: string;
   readonly photo: string;
   readonly objectPosition?: string;
+  readonly goals?: number;
+  readonly assists?: number;
 };
 
 export type PlayerRatingData = {
@@ -162,6 +164,10 @@ export type PlayerRatingData = {
   readonly note?: string;
   readonly yellowCard?: boolean;
   readonly yellowCardAtSec?: number;
+  readonly goals?: number;
+  readonly goalsAtSec?: number;
+  readonly assists?: number;
+  readonly assistsAtSec?: number;
   readonly highlightTag: string;
   readonly summaryNote: string;
   readonly miniStats?: ReadonlyArray<{

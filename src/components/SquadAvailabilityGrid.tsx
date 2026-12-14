@@ -1,19 +1,22 @@
 import React from "react";
-import { useGsapTimeline } from "@remotion/gsap";
-import { AbsoluteFill, Img } from "remotion";
+import {
+  AbsoluteFill,
+  Easing,
+  Img,
+  interpolate,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
 import { resolveAsset } from "../lib/assets";
 import { FONTS } from "../lib/fonts";
 import type { PlayerCardData } from "../lib/schema";
 import {
   COLORS,
-  DEPTH_LAYERS,
   getStatusBg,
   getStatusColor,
   SAFE_AREA,
 } from "../lib/theme";
-import { ensureGsapRegistered, GSAP_EASES } from "./GSAPMotionProvider";
-
-ensureGsapRegistered();
+import { FotMobContributionBadges } from "./FotMobContributionBadges";
 
 type GridItem = {
   readonly player: PlayerCardData;
@@ -39,58 +42,30 @@ export const SquadAvailabilityGrid: React.FC<SquadAvailabilityGridProps> = ({
   layout,
   footerNote,
 }) => {
-  const scope = useGsapTimeline<HTMLDivElement>(
-    ({ timeline, selector }) => {
-      timeline.fromTo(
-        selector("[data-grid-head]"),
-        { opacity: 0, y: -26 },
-        { opacity: 1, y: 0, duration: 0.38, ease: GSAP_EASES.editorialSnap },
-        0,
-      );
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
 
-      items.forEach((item, idx) => {
-        const card = selector(`[data-grid-card="${item.player.id}"]`);
-        const dir = idx % 2 === 0 ? -1 : 1;
-        timeline.fromTo(
-          card,
-          {
-            autoAlpha: 0,
-            y: 52,
-            x: dir * 24,
-            rotationY: dir * 12,
-            scale: 0.88,
-            filter: "blur(4px)",
-          },
-          {
-            autoAlpha: 1,
-            y: 0,
-            x: 0,
-            rotationY: 0,
-            scale: 1,
-            filter: "blur(0px)",
-            duration: 0.36,
-            ease: GSAP_EASES.slamImpact,
-          },
-          Math.max(0, item.revealAtSec),
-        );
-      });
-
-      const foot = selector("[data-grid-foot]");
-      if (foot.length > 0) {
-        const lastSec = Math.max(...items.map((x) => x.revealAtSec), 0.15);
-        timeline.fromTo(
-          foot,
-          { opacity: 0, y: 20 },
-          { opacity: 1, y: 0, duration: 0.36, ease: GSAP_EASES.editorialSnap },
-          lastSec + 0.18,
-        );
-      }
-    },
+  const headT = interpolate(
+    frame,
+    [0, Math.max(1, Math.round(0.36 * fps))],
+    [0, 1],
     {
-      dependencies: [
-        layout,
-        items.map((i) => `${i.player.id}:${i.revealAtSec}`).join(","),
-      ],
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+      easing: Easing.out(Easing.cubic),
+    },
+  );
+
+  const lastSec = Math.max(...items.map((x) => x.revealAtSec), 0.15);
+  const footStart = Math.round((lastSec + 0.18) * fps);
+  const footT = interpolate(
+    frame,
+    [footStart, footStart + Math.max(1, Math.round(0.36 * fps))],
+    [0, 1],
+    {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+      easing: Easing.out(Easing.cubic),
     },
   );
 
@@ -99,9 +74,7 @@ export const SquadAvailabilityGrid: React.FC<SquadAvailabilityGridProps> = ({
 
   return (
     <AbsoluteFill
-      ref={scope}
       style={{
-        perspective: `${DEPTH_LAYERS.perspectivePx}px`,
         pointerEvents: "none",
       }}
     >
@@ -114,7 +87,6 @@ export const SquadAvailabilityGrid: React.FC<SquadAvailabilityGridProps> = ({
           display: "flex",
           flexDirection: "column",
           gap: 16,
-          transformStyle: "preserve-3d",
         }}
       >
         <div
@@ -124,6 +96,9 @@ export const SquadAvailabilityGrid: React.FC<SquadAvailabilityGridProps> = ({
             flexDirection: "column",
             alignItems: "center",
             gap: 6,
+            opacity: headT,
+            transform: `translate3d(0, ${interpolate(headT, [0, 1], [-22, 0])}px, 0)`,
+            backfaceVisibility: "hidden",
             willChange: "transform, opacity",
           }}
         >
@@ -176,12 +151,37 @@ export const SquadAvailabilityGrid: React.FC<SquadAvailabilityGridProps> = ({
               layout === "three-col" ? "repeat(3, 1fr)" : "repeat(2, 1fr)",
             gap: layout === "three-col" ? 16 : 20,
             width: 900,
-            transformStyle: "preserve-3d",
           }}
         >
-          {items.map(({ player }) => {
+          {items.map(({ player, revealAtSec }, idx) => {
             const pColor = getStatusColor(player.category);
             const pBg = getStatusBg(player.category);
+            const dir = idx % 2 === 0 ? -1 : 1;
+            const startFrame = Math.max(0, Math.round(revealAtSec * fps));
+            const moveT = interpolate(
+              frame,
+              [startFrame, startFrame + Math.max(1, Math.round(0.4 * fps))],
+              [0, 1],
+              {
+                extrapolateLeft: "clamp",
+                extrapolateRight: "clamp",
+                easing: Easing.out(Easing.cubic),
+              },
+            );
+            const cardOpacity = interpolate(
+              frame,
+              [startFrame, startFrame + Math.max(1, Math.round(0.28 * fps))],
+              [0, 1],
+              {
+                extrapolateLeft: "clamp",
+                extrapolateRight: "clamp",
+                easing: Easing.out(Easing.quad),
+              },
+            );
+            const tx = interpolate(moveT, [0, 1], [dir * 18, 0]);
+            const ty = interpolate(moveT, [0, 1], [32, 0]);
+            const sc = interpolate(moveT, [0, 1], [0.95, 1]);
+
             return (
               <div
                 key={player.id}
@@ -191,9 +191,12 @@ export const SquadAvailabilityGrid: React.FC<SquadAvailabilityGridProps> = ({
                   borderRadius: 24,
                   overflow: "hidden",
                   position: "relative",
+                  isolation: "isolate",
                   backgroundColor: "#0B0D14",
                   border: `3px solid ${pColor}`,
                   boxShadow: `0 22px 54px rgba(0, 0, 0, 0.84), 0 0 22px ${pColor}2A`,
+                  opacity: cardOpacity,
+                  transform: `translate3d(${tx}px, ${ty}px, 0) scale(${sc})`,
                   backfaceVisibility: "hidden",
                   willChange: "transform, opacity",
                 }}
@@ -270,9 +273,18 @@ export const SquadAvailabilityGrid: React.FC<SquadAvailabilityGridProps> = ({
                     right: 16,
                     display: "flex",
                     flexDirection: "column",
-                    gap: 4,
+                    gap: 6,
                   }}
                 >
+                  {(player.goals ?? 0) > 0 || (player.assists ?? 0) > 0 ? (
+                    <FotMobContributionBadges
+                      goals={player.goals}
+                      assists={player.assists}
+                      goalsAtSec={revealAtSec + 0.12}
+                      assistsAtSec={revealAtSec + 0.18}
+                      size={layout === "three-col" ? 30 : 36}
+                    />
+                  ) : null}
                   <div
                     style={{
                       fontFamily: FONTS.headline,
@@ -323,6 +335,9 @@ export const SquadAvailabilityGrid: React.FC<SquadAvailabilityGridProps> = ({
               alignItems: "center",
               justifyContent: "center",
               gap: 12,
+              opacity: footT,
+              transform: `translate3d(0, ${interpolate(footT, [0, 1], [18, 0])}px, 0)`,
+              backfaceVisibility: "hidden",
               willChange: "transform, opacity",
             }}
           >

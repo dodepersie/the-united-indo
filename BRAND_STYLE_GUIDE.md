@@ -28,6 +28,7 @@ Dokumen ini mengunci seluruh aturan desain dan teknis **The United Indo** agar s
 - Setiap `<Sequence>` scene memiliki overlap `0.25s` agar transisi GSAP **tidak pernah menampilkan frame hitam** (zero black frames).
 - Jangan gunakan `Math.random()` atau animasi CSS `transition`/`@keyframes` yang tidak deterministik.
 - Semua potret wajah pemain gunakan `objectPosition: "50% 14%"` hingga `"50% 22%"` agar kepala tidak terpotong.
+- **Animasi Count-Up Wajib untuk Angka & Statistik:** Setiap angka atau statistik di dalam video (`big-stat`, `player-stats`, `match-stats-comparison`, `player-rating` rating & `miniStats`, `league-table` M/GD/PTS, `scoreboard-story`, dan `alertCounter` intro pada mode video) **wajib** menggunakan animasi count-up deterministik berbasis frame (`src/lib/countUp.ts`, cubic ease-out, `fontVariantNumeric: "tabular-nums"`). Pada mode Thumbnail/Poster 4:5, tampilkan langsung nilai akhirnya secara statis.
 - Logo klub harus transparan PNG (`objectFit: "contain"`), jangan pernah menaruh kotak putih di belakang crest.
 
 ## 4. Aturan Audio & Subtitle
@@ -35,7 +36,12 @@ Dokumen ini mengunci seluruh aturan desain dan teknis **The United Indo** agar s
 - BGM (`public/audio/bgm/documentary-score.wav`) di-duck di kisaran `0.075` (~-22 dB) saat bicara dan `0.12` saat jeda diam (`silences`).
 - Subtitle mengikuti gaya **CapCut Selected Text**: maksimal 2 baris, nama pemain/klub tidak terpotong antar grup (diatur lewat `scripts/pronunciation-map.json`), hanya kata yang sedang diucapkan yang menyala kuning emas `#FFD43B`.
 
-## 5. Aturan Editorial & Outro
+## 5. Aturan Editorial, Aset Foto & Outro
+- **Foto Match Asli (WAJIB):** Setiap membahas pertandingan tertentu, wajib gunakan foto asli/nyata dari pertandingan tersebut (verifikasi lawan, tanggal, jersey, dan konteksnya). Dilarang mengambil foto acak, stok generik, atau foto tidak jelas.
+- **Subjek Foto Terlihat Jelas (WAJIB):** Setiap foto (baik foto match maupun potret pemain) wajib menampilkan subjek utama dengan jelas — tajam, resolusi tinggi, tidak buram/terlalu jauh, tidak terhalang objek/pemain lain, dan framing (`objectPosition`) tepat sehingga wajah/kepala subjek tidak terpotong.
+- **Foto Pemain Kit Resmi (WAJIB):** Untuk kartu/potret pemain (spotlight, rating, grid skuad, cedera, intro/outro), wajib gunakan **foto pemain dengan kit resmi dari website resmi klub** (mis. `manutd.com` atau website resmi klub pemain saat ini), **JANGAN gunakan foto aksi di saat pertandingan**.
 - Intro berdurasi ~`1.5s` (bisa langsung dipakai ulang sebagai Thumbnail 4:5).
-- Saat menyebut statistik pemain (`player-stats` atau `miniStats`), tampilkan angka **tepat saat diucapkan** (`revealAtSec`), bukan semuanya sejak awal.
+- Saat menyebut statistik pemain (`player-stats` atau `miniStats`), tampilkan angka **tepat saat diucapkan** (`revealAtSec`) dengan animasi count-up, bukan statis sejak awal.
+- **Logo Gol & Assist ala FotMob (WAJIB):** Jika pemain mencetak gol atau assist, tampilkan badge logo **Gol (bola)** dan/atau **Assist (sepatu bola)** ala FotMob (`src/components/FotMobContributionBadges.tsx`). Jika satu pemain mencetak lebih dari 1 gol atau lebih dari 1 assist, **tumpuk (overlap) logo gol/assist-nya** secara horizontal.
+- **Copywriting Bersih (`antislop-copywriting` saja):** Terapkan **hanya** `.agents/skills/antislop-copywriting/SKILL.md` (dari `miqdadbadjuber/anti-slop`) untuk seluruh teks di layar (headline, kicker, badge, label statistik, ringkasan, CTA). Tulis singkat, konkret, berbasis fakta, bebas klise/buzzword AI dan filler agar layar video tidak pernah menumpuk dengan teks yang tidak jelas.
 - Outro selalu menampilkan pertanyaan interaksi + pill kuning **"TULIS DI KOLOM KOMENTAR!"** + pill merah **"FOLLOW THE UNITED INDO"**.

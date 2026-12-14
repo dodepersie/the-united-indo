@@ -42,17 +42,13 @@ export const CinematicCamera: React.FC<CinematicCameraProps> = ({
             veil,
             {
               opacity: 0,
-              rotationY: -9,
-              scale: 1.07,
-              x: 42,
-              filter: "blur(5px)",
+              scale: 1.04,
+              x: 28,
             },
             {
               opacity: 1,
-              rotationY: 0,
               scale: 1,
               x: 0,
-              filter: "blur(0px)",
               duration: entryDurationSec,
               ease: GSAP_EASES.editorialSnap,
             },
@@ -64,13 +60,11 @@ export const CinematicCamera: React.FC<CinematicCameraProps> = ({
             veil,
             {
               clipPath: "inset(0% 0% 0% 100%)",
-              x: 56,
-              filter: "blur(4px)",
+              x: 42,
             },
             {
               clipPath: "inset(0% 0% 0% 0%)",
               x: 0,
-              filter: "blur(0px)",
               duration: entryDurationSec,
               ease: GSAP_EASES.expoOut,
             },
@@ -82,13 +76,11 @@ export const CinematicCamera: React.FC<CinematicCameraProps> = ({
             veil,
             {
               clipPath: "inset(0% 100% 0% 0%)",
-              x: -56,
-              filter: "blur(4px)",
+              x: -42,
             },
             {
               clipPath: "inset(0% 0% 0% 0%)",
               x: 0,
-              filter: "blur(0px)",
               duration: entryDurationSec,
               ease: GSAP_EASES.expoOut,
             },
@@ -101,7 +93,7 @@ export const CinematicCamera: React.FC<CinematicCameraProps> = ({
             {
               clipPath: "inset(14% 0% 0% 0%)",
               opacity: 0,
-              y: 34,
+              y: 30,
             },
             {
               clipPath: "inset(0% 0% 0% 0%)",
@@ -118,15 +110,11 @@ export const CinematicCamera: React.FC<CinematicCameraProps> = ({
             veil,
             {
               opacity: 0,
-              scale: 1.12,
-              z: -90,
-              filter: "blur(6px)",
+              scale: 1.07,
             },
             {
               opacity: 1,
               scale: 1,
-              z: 0,
-              filter: "blur(0px)",
               duration: entryDurationSec,
               ease: GSAP_EASES.expoOut,
             },
@@ -268,14 +256,14 @@ export const CinematicCamera: React.FC<CinematicCameraProps> = ({
       <AbsoluteFill
         data-cam-entry
         style={{
-          transformStyle: "preserve-3d",
+          backfaceVisibility: "hidden",
           willChange: "transform, opacity",
         }}
       >
         <AbsoluteFill
           data-cam-rig
           style={{
-            transformStyle: "preserve-3d",
+            backfaceVisibility: "hidden",
             willChange: "transform",
           }}
         >

@@ -1,6 +1,6 @@
 import React from "react";
 import { useGsapTimeline } from "@remotion/gsap";
-import { AbsoluteFill, Img, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, useCurrentFrame, useVideoConfig } from "remotion";
 import { AnimatedScoreboard } from "../components/AnimatedScoreboard";
 import { CinematicCamera } from "../components/CinematicCamera";
 import {
@@ -23,6 +23,7 @@ import { SquadAvailabilityGrid } from "../components/SquadAvailabilityGrid";
 import { TacticalPitch3D } from "../components/TacticalPitch3D";
 import { TeamCrestRow } from "../components/TeamCrestRow";
 import { resolveAsset } from "../lib/assets";
+import { formatCountUpText, getCountUpProgress } from "../lib/countUp";
 import { FONTS } from "../lib/fonts";
 import type {
   BigStatScene,
@@ -66,13 +67,12 @@ const HeroStoryView: React.FC<{ readonly scene: HeroStoryScene }> = ({
 
       timeline.fromTo(
         selector("[data-hs-card]"),
-        { opacity: 0, y: 36, rotationY: -7, scale: 0.95 },
+        { opacity: 0, y: 30, scale: 0.96 },
         {
           opacity: 1,
           y: 0,
-          rotationY: 0,
           scale: 1,
-          duration: 0.48,
+          duration: 0.46,
           ease: GSAP_EASES.editorialSnap,
         },
         0.08,
@@ -104,13 +104,13 @@ const HeroStoryView: React.FC<{ readonly scene: HeroStoryScene }> = ({
       if (alert.length > 0) {
         timeline.fromTo(
           alert,
-          { autoAlpha: 0, y: 24, scale: 0.92 },
+          { opacity: 0, y: 22, scale: 0.95 },
           {
-            autoAlpha: 1,
+            opacity: 1,
             y: 0,
             scale: 1,
             duration: 0.38,
-            ease: GSAP_EASES.slamImpact,
+            ease: GSAP_EASES.editorialSnap,
           },
           alertAt,
         );
@@ -179,8 +179,10 @@ const HeroStoryView: React.FC<{ readonly scene: HeroStoryScene }> = ({
             borderRadius: 26,
             overflow: "hidden",
             position: "relative",
+            isolation: "isolate",
             border: "3px solid rgba(255, 255, 255, 0.24)",
             boxShadow: "0 28px 76px rgba(0, 0, 0, 0.86)",
+            opacity: 0,
             backfaceVisibility: "hidden",
             willChange: "transform, opacity",
           }}
@@ -244,6 +246,8 @@ const HeroStoryView: React.FC<{ readonly scene: HeroStoryScene }> = ({
               borderLeft: `8px solid ${scene.alertBanner.accentColor ?? COLORS.primary}`,
               boxShadow: "0 18px 46px rgba(0, 0, 0, 0.80)",
               textAlign: "left",
+              opacity: 0,
+              backfaceVisibility: "hidden",
               willChange: "transform, opacity",
             }}
           >
@@ -279,6 +283,11 @@ const HeroStoryView: React.FC<{ readonly scene: HeroStoryScene }> = ({
 };
 
 const BigStatView: React.FC<{ readonly scene: BigStatScene }> = ({ scene }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const statCountT = getCountUpProgress(frame, fps, 0.12, 0.85);
+  const animatedStatValue = formatCountUpText(scene.statValue, statCountT);
+
   const scope = useGsapTimeline<HTMLDivElement>(({ timeline, selector }) => {
     timeline.fromTo(
       selector("[data-bs-num]"),
@@ -343,12 +352,13 @@ const BigStatView: React.FC<{ readonly scene: BigStatScene }> = ({ scene }) => {
               fontSize: 184,
               fontWeight: 800,
               lineHeight: 0.88,
+              fontVariantNumeric: "tabular-nums",
               color: COLORS.highlight,
               textShadow:
                 "0 12px 36px rgba(0,0,0,0.95), 0 0 34px rgba(255, 212, 59, 0.35)",
             }}
           >
-            {scene.statValue}
+            {animatedStatValue}
           </div>
           <div
             style={{

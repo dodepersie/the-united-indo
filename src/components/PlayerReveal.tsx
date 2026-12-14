@@ -1,14 +1,18 @@
 import React from "react";
-import { useGsapTimeline } from "@remotion/gsap";
-import { AbsoluteFill, Img, useVideoConfig } from "remotion";
+import {
+  AbsoluteFill,
+  Easing,
+  Img,
+  interpolate,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
 import { resolveAsset } from "../lib/assets";
 import { FONTS } from "../lib/fonts";
 import type { PlayerCardData } from "../lib/schema";
-import { COLORS, DEPTH_LAYERS, getStatusColor, SAFE_AREA } from "../lib/theme";
-import { ensureGsapRegistered, GSAP_EASES } from "./GSAPMotionProvider";
+import { COLORS, getStatusColor, SAFE_AREA } from "../lib/theme";
+import { FotMobContributionBadges } from "./FotMobContributionBadges";
 import { InjuryStatusCard } from "./InjuryStatusCard";
-
-ensureGsapRegistered();
 
 type PlayerRevealProps = {
   readonly player: PlayerCardData;
@@ -27,95 +31,72 @@ export const PlayerReveal: React.FC<PlayerRevealProps> = ({
   extraCrestLabel,
   clubCrest = "images/crest-man-utd.png",
 }) => {
+  const frame = useCurrentFrame();
   const { durationInFrames, fps } = useVideoConfig();
-  const durSec = durationInFrames / fps;
   const accent = getStatusColor(player.category);
 
-  const scope = useGsapTimeline<HTMLDivElement>(
-    ({ timeline, selector }) => {
-      const card = selector("[data-pr-card]");
-      const photo = selector("[data-pr-photo]");
-      const status = selector("[data-pr-status]");
-      const header = selector("[data-pr-header]");
-      const sweep = selector("[data-pr-sweep]");
+  const cardT = interpolate(frame, [0, Math.max(1, Math.round(0.42 * fps))], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.out(Easing.cubic),
+  });
+  const cardOpacity = interpolate(frame, [0, Math.max(1, Math.round(0.28 * fps))], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.out(Easing.quad),
+  });
+  const fromX = direction === "right" ? 48 : direction === "left" ? -48 : 0;
+  const fromY = direction === "up" ? 42 : 14;
+  const cardX = interpolate(cardT, [0, 1], [fromX, 0]);
+  const cardY = interpolate(cardT, [0, 1], [fromY, 0]);
+  const cardScale = interpolate(cardT, [0, 1], [0.96, 1]);
 
-      const fromX = direction === "right" ? 72 : direction === "left" ? -72 : 0;
-      const fromY = direction === "up" ? 64 : 18;
-      const fromRotY =
-        direction === "right" ? -10 : direction === "left" ? 10 : 0;
+  const photoT = interpolate(frame, [0, Math.max(1, durationInFrames - 1)], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.inOut(Easing.quad),
+  });
+  const photoScale = interpolate(photoT, [0, 1], [1.02, 1.08]);
+  const photoY = interpolate(photoT, [0, 1], [4, -6]);
 
-      timeline.fromTo(
-        card,
-        {
-          opacity: 0,
-          x: fromX,
-          y: fromY,
-          rotationY: fromRotY,
-          scale: 0.94,
-          filter: "blur(5px)",
-        },
-        {
-          opacity: 1,
-          x: 0,
-          y: 0,
-          rotationY: 0,
-          scale: 1,
-          filter: "blur(0px)",
-          duration: 0.42,
-          ease: GSAP_EASES.editorialSnap,
-        },
-        0,
-      );
-
-      timeline.fromTo(
-        photo,
-        { scale: 1.02, y: 4 },
-        {
-          scale: 1.09,
-          y: -6,
-          duration: durSec,
-          ease: GSAP_EASES.cinematicDolly,
-        },
-        0,
-      );
-
-      if (header.length > 0) {
-        timeline.fromTo(
-          header,
-          { opacity: 0, y: -18 },
-          { opacity: 1, y: 0, duration: 0.34, ease: GSAP_EASES.editorialSnap },
-          0.06,
-        );
-      }
-
-      timeline.fromTo(
-        status,
-        { opacity: 0, y: 44, scale: 0.96 },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.4,
-          ease: GSAP_EASES.editorialSnap,
-        },
-        0.14,
-      );
-
-      timeline.fromTo(
-        sweep,
-        { x: -340, opacity: 0.9 },
-        { x: 640, opacity: 0, duration: 0.85, ease: "power2.out" },
-        0.08,
-      );
+  const headerT = interpolate(
+    frame,
+    [Math.round(0.06 * fps), Math.round(0.38 * fps)],
+    [0, 1],
+    {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+      easing: Easing.out(Easing.cubic),
     },
-    { dependencies: [player.id, direction, durSec] },
   );
+
+  const statusT = interpolate(
+    frame,
+    [Math.round(0.12 * fps), Math.round(0.48 * fps)],
+    [0, 1],
+    {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+      easing: Easing.out(Easing.cubic),
+    },
+  );
+
+  const sweepT = interpolate(
+    frame,
+    [Math.round(0.08 * fps), Math.round(0.92 * fps)],
+    [0, 1],
+    {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+      easing: Easing.out(Easing.quad),
+    },
+  );
+  const sweepX = interpolate(sweepT, [0, 1], [-340, 640]);
+  const sweepOpacity = interpolate(sweepT, [0, 0.25, 1], [0, 0.72, 0]);
 
   return (
     <AbsoluteFill
-      ref={scope}
       style={{
-        perspective: `${DEPTH_LAYERS.perspectivePx}px`,
         pointerEvents: "none",
       }}
     >
@@ -128,7 +109,6 @@ export const PlayerReveal: React.FC<PlayerRevealProps> = ({
           display: "flex",
           flexDirection: "column",
           gap: 16,
-          transformStyle: "preserve-3d",
         }}
       >
         {badgeHeader ? (
@@ -138,6 +118,9 @@ export const PlayerReveal: React.FC<PlayerRevealProps> = ({
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
+              opacity: headerT,
+              transform: `translate3d(0, ${interpolate(headerT, [0, 1], [-16, 0])}px, 0)`,
+              backfaceVisibility: "hidden",
               willChange: "transform, opacity",
             }}
           >
@@ -210,9 +193,12 @@ export const PlayerReveal: React.FC<PlayerRevealProps> = ({
             borderRadius: 28,
             overflow: "hidden",
             position: "relative",
+            isolation: "isolate",
             backgroundColor: "#0A0C12",
             border: `3px solid ${accent}`,
             boxShadow: `0 32px 86px rgba(0, 0, 0, 0.88), 0 0 36px ${accent}2A`,
+            opacity: cardOpacity,
+            transform: `translate3d(${cardX}px, ${cardY}px, 0) scale(${cardScale})`,
             backfaceVisibility: "hidden",
             willChange: "transform, opacity",
           }}
@@ -222,6 +208,8 @@ export const PlayerReveal: React.FC<PlayerRevealProps> = ({
             style={{
               position: "absolute",
               inset: 0,
+              transform: `translate3d(0, ${photoY}px, 0) scale(${photoScale})`,
+              backfaceVisibility: "hidden",
               willChange: "transform",
             }}
           >
@@ -249,6 +237,8 @@ export const PlayerReveal: React.FC<PlayerRevealProps> = ({
             style={{
               position: "absolute",
               inset: 0,
+              opacity: sweepOpacity,
+              transform: `translate3d(${sweepX}px, 0, 0)`,
               background: `linear-gradient(115deg, transparent 36%, ${accent}38 50%, transparent 64%)`,
             }}
           />
@@ -274,9 +264,34 @@ export const PlayerReveal: React.FC<PlayerRevealProps> = ({
               style={{ width: 42, height: 42, objectFit: "contain" }}
             />
           </div>
+
+          {(player.goals ?? 0) > 0 || (player.assists ?? 0) > 0 ? (
+            <div
+              style={{
+                position: "absolute",
+                top: 22,
+                right: 22,
+              }}
+            >
+              <FotMobContributionBadges
+                goals={player.goals}
+                assists={player.assists}
+                size={44}
+                showLabel
+              />
+            </div>
+          ) : null}
         </div>
 
-        <div data-pr-status style={{ willChange: "transform, opacity" }}>
+        <div
+          data-pr-status
+          style={{
+            opacity: statusT,
+            transform: `translate3d(0, ${interpolate(statusT, [0, 1], [34, 0])}px, 0) scale(${interpolate(statusT, [0, 1], [0.97, 1])})`,
+            backfaceVisibility: "hidden",
+            willChange: "transform, opacity",
+          }}
+        >
           <InjuryStatusCard player={player} />
         </div>
       </div>

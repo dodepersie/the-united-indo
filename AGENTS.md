@@ -9,6 +9,7 @@ Always read `.agents/skills/the-united-indo/SKILL.md` and `BRAND_STYLE_GUIDE.md`
 ```text
 the-united-indo/
   .agents/skills/the-united-indo/SKILL.md   # Master production skill (tracked)
+  .agents/skills/antislop-copywriting/SKILL.md # Copywriting hygiene skill only (tracked)
   .github/workflows/render-video.yml        # GitHub Actions cloud rendering workflow (workflow_dispatch)
   AGENTS.md                                  # Studio operating instructions
   BRAND_STYLE_GUIDE.md                       # Locked visual & editorial design tokens
@@ -20,7 +21,7 @@ the-united-indo/
     compositions/PosterComposition.tsx       # 4:5 static Instagram news poster composition
     components/                              # Approved visual & GSAP components (preserve)
     scenes/SceneRenderer.tsx                 # 10 editorial scene renderers
-    lib/                                     # schema.ts, theme.ts, fonts.ts, assets.ts
+    lib/                                     # schema.ts, theme.ts, fonts.ts, assets.ts, countUp.ts
   scripts/
     lib/episode-utils.mjs                    # Episode ID validation, path safety, FFprobe, versioning (v002/v003)
     lib/incremental-utils.mjs                # Scene-aware segment planner, SHA-256 cache, audio/poster cache, FFmpeg concat
@@ -99,3 +100,10 @@ npm run episode:render -- --id 2026-12-10-topic-slug --revision v2
 5. **Re-rendering Existing Episodes**: Any previous episode can be re-rendered independently with `npm run episode:render -- --id <episode_id>` (or `episode:thumbnail` / `episode:poster`). Existing deliverables in `out/<episode_id>/` are never overwritten by default; re-renders auto-version into `out/<episode_id>/revisions/rev-XXX/` unless `--revision <label>` or `--overwrite` is explicitly passed.
 6. **Git Sync Boundary & Cloud Safety**: Git synchronizes code, workflows, scripts, skills, templates, shared assets, and episode configuration (`episodes/<id>/*.json`). Episode media (`public/episodes/`), rendered outputs (`out/`), incremental segment cache (`.render-cache/`), cloud temp bundles/state (`.cloud/`), and Whisper models (`whisper.cpp/*.bin`) are gitignored. Never force-add ignored files, never commit secrets or `.env`, check for oversized Git objects before committing, and never commit/push/force-push automatically.
 7. **Cloud Rendering Guardrails (`GITHUB` Mode)**: Standard `ubuntu-latest` hosted runner only, `workflow_dispatch` only (never auto-render on push), max 1 simultaneous render job, 120-minute max timeout, 1-day artifact retention, temporary private GitHub Release asset transport, and zero silent fallback to local rendering on failure. Always run a 5-second smoke test (`--smoke`) before rendering a full episode in the cloud and report actual render duration and runner usage.
+8. **Authentic Match Photos, Clear Subject Framing, Official Kit Portraits & Mandatory Count-Up Animation**:
+   - **Match photos**: Whenever covering a match, ALWAYS use authentic, verified real photos from THAT exact match (verify date, opponent, kits, caption). NEVER use unclear, random, or unrelated photos.
+   - **Clear subject visibility**: Every photo (match photos and portraits) MUST clearly display the main subject — sharp, high-resolution, unobstructed, not overly distant or blurry, and properly framed (`objectPosition`) so the subject's face/head is never cut off.
+   - **Player portraits**: For all player cards, ratings, squad grids, and portraits, ALWAYS use official player kit/squad portrait photos from the club's official website (e.g. `manutd.com` or the player's current official club website) — NEVER use in-match action photos.
+   - **Count-up animation**: Every numeric value or statistic rendered in video scenes (`big-stat`, `player-stats`, `match-stats-comparison`, `player-rating` ratings & `miniStats`, `league-table` M/GD/PTS, `scoreboard-story` scores, and `intro` `alertCounter` in video mode) MUST animate with a deterministic, frame-accurate count-up (`src/lib/countUp.ts`, cubic ease-out, `tabular-nums`). Static 4:5 thumbnails/posters render the final settled value.
+   - **FotMob Goal & Assist stacked icons**: Whenever a player scores a goal or provides an assist, ALWAYS show the FotMob-style Goal (football) and/or Assist (boot/cleat) icon badge (`src/components/FotMobContributionBadges.tsx`). When the same player has >1 goal or >1 assist, stack/overlap the icons horizontally.
+9. **Copywriting Hygiene (`antislop-copywriting` Only)**: Always apply `.agents/skills/antislop-copywriting/SKILL.md` (**ONLY `antislop-copywriting`** from `miqdadbadjuber/anti-slop` — do not apply `antislop-ui`, `antislop-code`, or `antislop-layoutmobile` to this studio) for all on-screen copy (headlines, badges, kickers, stat labels, summaries, CTAs) so videos never pile up with vague, filler, cliché, or redundant text.

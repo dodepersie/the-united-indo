@@ -43,13 +43,12 @@ export const EngagementOutro: React.FC<EngagementOutroProps> = ({
 
       timeline.fromTo(
         selector("[data-outro-card]"),
-        { opacity: 0, y: 44, rotationY: -8, scale: 0.92 },
+        { opacity: 0, y: 34, scale: 0.95 },
         {
           opacity: 1,
           y: 0,
-          rotationY: 0,
           scale: 1,
-          duration: 0.48,
+          duration: 0.46,
           stagger: 0.1,
           ease: GSAP_EASES.editorialSnap,
         },
@@ -59,45 +58,45 @@ export const EngagementOutro: React.FC<EngagementOutroProps> = ({
       timeline.fromTo(
         selector("[data-outro-img]"),
         { scale: 1.02 },
-        { scale: 1.09, duration: durSec, ease: GSAP_EASES.cinematicDolly },
+        { scale: 1.08, duration: durSec, ease: GSAP_EASES.cinematicDolly },
         0,
       );
 
       timeline.fromTo(
         selector("[data-outro-q]"),
-        { opacity: 0, y: 30, scale: 0.96 },
+        { opacity: 0, y: 26, scale: 0.97 },
         {
           opacity: 1,
           y: 0,
           scale: 1,
-          duration: 0.44,
-          ease: GSAP_EASES.slamImpact,
+          duration: 0.42,
+          ease: GSAP_EASES.editorialSnap,
         },
         0.26,
       );
 
       timeline.fromTo(
         selector("[data-outro-cta]"),
-        { autoAlpha: 0, scale: 0.82, y: 24 },
+        { opacity: 0, scale: 0.9, y: 20 },
         {
-          autoAlpha: 1,
+          opacity: 1,
           scale: 1,
           y: 0,
-          duration: 0.42,
-          ease: GSAP_EASES.slamImpact,
+          duration: 0.4,
+          ease: GSAP_EASES.editorialSnap,
         },
         ctaDelaySec,
       );
 
       timeline.fromTo(
         selector("[data-outro-follow]"),
-        { autoAlpha: 0, scale: 0.82, y: 24 },
+        { opacity: 0, scale: 0.9, y: 20 },
         {
-          autoAlpha: 1,
+          opacity: 1,
           scale: 1,
           y: 0,
-          duration: 0.46,
-          ease: GSAP_EASES.slamImpact,
+          duration: 0.44,
+          ease: GSAP_EASES.editorialSnap,
         },
         followDelaySec,
       );
@@ -132,7 +131,6 @@ export const EngagementOutro: React.FC<EngagementOutroProps> = ({
           flexDirection: "column",
           alignItems: "center",
           gap: 18,
-          transformStyle: "preserve-3d",
         }}
       >
         {config.matchupPill ? (
@@ -205,8 +203,10 @@ export const EngagementOutro: React.FC<EngagementOutroProps> = ({
                   borderRadius: 22,
                   overflow: "hidden",
                   position: "relative",
+                  isolation: "isolate",
                   border: `3px solid ${accent}`,
                   boxShadow: "0 20px 48px rgba(0, 0, 0, 0.78)",
+                  opacity: 0,
                   backfaceVisibility: "hidden",
                   willChange: "transform, opacity",
                 }}
@@ -328,6 +328,7 @@ export const EngagementOutro: React.FC<EngagementOutroProps> = ({
               borderRadius: 999,
               backgroundColor: COLORS.highlight,
               boxShadow: "0 16px 40px rgba(255, 212, 59, 0.42)",
+              opacity: 0,
               willChange: "transform, opacity",
             }}
           >
@@ -358,6 +359,7 @@ export const EngagementOutro: React.FC<EngagementOutroProps> = ({
               background: "linear-gradient(90deg, #DA291C 0%, #991B1B 100%)",
               border: `2px solid ${COLORS.highlight}`,
               boxShadow: "0 18px 46px rgba(218, 41, 28, 0.65)",
+              opacity: 0,
               willChange: "transform, opacity",
             }}
           >

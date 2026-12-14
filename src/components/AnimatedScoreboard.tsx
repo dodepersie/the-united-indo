@@ -1,6 +1,7 @@
 import React from "react";
 import { Img, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { resolveAsset } from "../lib/assets";
+import { formatCountUpNumber, getCountUpProgress } from "../lib/countUp";
 import { FONTS } from "../lib/fonts";
 import { COLORS } from "../lib/theme";
 
@@ -83,6 +84,14 @@ export const AnimatedScoreboard: React.FC<AnimatedScoreboardProps> = ({
     frame: local,
     fps,
     config: { damping: 18, stiffness: 210, mass: 0.8 },
+  });
+
+  const scoreCountT = getCountUpProgress(frame, fps, delaySec + 0.08, 0.55);
+  const animatedHomeScore = formatCountUpNumber(homeScore, scoreCountT, {
+    decimals: 0,
+  });
+  const animatedAwayScore = formatCountUpNumber(awayScore, scoreCountT, {
+    decimals: 0,
   });
 
   let scorePop = 1;
@@ -197,10 +206,11 @@ export const AnimatedScoreboard: React.FC<AnimatedScoreboardProps> = ({
               fontSize: 78,
               fontWeight: 800,
               lineHeight: 1,
+              fontVariantNumeric: "tabular-nums",
               color: highlightSide === "home" ? COLORS.highlight : COLORS.text,
             }}
           >
-            {homeScore}
+            {animatedHomeScore}
           </span>
           <span
             style={{
@@ -218,10 +228,11 @@ export const AnimatedScoreboard: React.FC<AnimatedScoreboardProps> = ({
               fontSize: 78,
               fontWeight: 800,
               lineHeight: 1,
+              fontVariantNumeric: "tabular-nums",
               color: highlightSide === "away" ? COLORS.highlight : COLORS.text,
             }}
           >
-            {awayScore}
+            {animatedAwayScore}
           </span>
         </div>
 

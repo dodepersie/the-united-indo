@@ -1,6 +1,7 @@
 import React from "react";
 import { Img, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { resolveAsset } from "../lib/assets";
+import { formatCountUpNumber, getCountUpProgress } from "../lib/countUp";
 import { FONTS } from "../lib/fonts";
 import type { MatchStatsComparisonRow } from "../lib/schema";
 import { COLORS } from "../lib/theme";
@@ -43,6 +44,14 @@ export const MatchStatsComparisonCard: React.FC<MatchStatsComparisonCardProps> =
     frame,
     fps,
     config: { damping: 18, stiffness: 200 },
+  });
+
+  const scoreCountT = getCountUpProgress(frame, fps, 0.1, 0.55);
+  const animatedHomeScore = formatCountUpNumber(homeScore, scoreCountT, {
+    decimals: 0,
+  });
+  const animatedAwayScore = formatCountUpNumber(awayScore, scoreCountT, {
+    decimals: 0,
   });
 
   return (
@@ -154,12 +163,13 @@ export const MatchStatsComparisonCard: React.FC<MatchStatsComparisonCardProps> =
             fontFamily: FONTS.statistics,
             fontSize: 44,
             fontWeight: 800,
+            fontVariantNumeric: "tabular-nums",
             color: COLORS.highlight,
             letterSpacing: "0.08em",
             lineHeight: 1,
           }}
         >
-          {homeScore} – {awayScore}
+          {animatedHomeScore} – {animatedAwayScore}
         </div>
 
         <div

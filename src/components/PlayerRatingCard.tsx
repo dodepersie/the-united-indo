@@ -9,6 +9,11 @@ import {
   useVideoConfig,
 } from "remotion";
 import { resolveAsset } from "../lib/assets";
+import {
+  formatCountUpNumber,
+  formatCountUpText,
+  getCountUpProgress,
+} from "../lib/countUp";
 import { FONTS } from "../lib/fonts";
 import type { PlayerRatingData } from "../lib/schema";
 import {
@@ -17,6 +22,11 @@ import {
   getRatingTierLabel,
   SAFE_AREA,
 } from "../lib/theme";
+import {
+  detectContributionKind,
+  FotMobContributionBadges,
+  parseLeadingInt,
+} from "./FotMobContributionBadges";
 
 type PlayerRatingCardProps = {
   readonly player: PlayerRatingData;
@@ -73,36 +83,29 @@ export const PlayerRatingCard: React.FC<PlayerRatingCardProps> = ({
     },
   );
 
-  const showSecondary =
-    heroMode &&
-    player.secondaryPhoto &&
-    frame >= Math.floor(durationInFrames * 0.56);
-  const secondaryOpacity = showSecondary
-    ? interpolate(
-        frame - Math.floor(durationInFrames * 0.56),
-        [0, Math.round(0.24 * fps)],
-        [0, 1],
-        { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
-      )
-    : 0;
+  const secondaryStartFrame = Math.floor(durationInFrames * 0.56);
+  const secondaryOpacity =
+    heroMode && player.secondaryPhoto
+      ? interpolate(
+          frame,
+          [secondaryStartFrame, secondaryStartFrame + Math.max(1, Math.round(0.32 * fps))],
+          [0, 1],
+          {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+            easing: Easing.out(Easing.cubic),
+          },
+        )
+      : 0;
 
   const ratingColor = getRatingColor(player.rating, player.potm);
   const tierLabel = getRatingTierLabel(player.rating, player.potm);
 
-  const countT = interpolate(
-    frame,
-    [Math.round(0.06 * fps), Math.round(0.36 * fps)],
-    [0, 1],
-    {
-      extrapolateLeft: "clamp",
-      extrapolateRight: "clamp",
-      easing: Easing.out(Easing.cubic),
-    },
-  );
+  const countT = getCountUpProgress(frame, fps, 0.08, 0.55);
   const animatedRating =
     player.rating === null
       ? "N/A"
-      : (player.rating * (0.45 + 0.55 * countT)).toFixed(1);
+      : formatCountUpNumber(player.rating, countT, { decimals: 1 });
 
   const slideX =
     transitionDirection === "left"
@@ -114,9 +117,10 @@ export const PlayerRatingCard: React.FC<PlayerRatingCardProps> = ({
     transitionDirection === "up"
       ? interpolate(enterSpring, [0, 1], [60, 0])
       : 0;
-  const cardOpacity = interpolate(frame, [0, Math.round(0.14 * fps)], [0, 1], {
+  const cardOpacity = interpolate(frame, [0, Math.max(1, Math.round(0.26 * fps))], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
+    easing: Easing.out(Easing.quad),
   });
 
   const isHighlighted = Boolean(player.potm || player.standout || heroMode);
@@ -141,6 +145,23 @@ export const PlayerRatingCard: React.FC<PlayerRatingCardProps> = ({
 
   const miniStats = player.miniStats;
   const portraitHeight = miniStats && miniStats.length > 0 ? 575 : 655;
+
+  const inferredGoalStat = miniStats?.find(
+    (st) => detectContributionKind(st.label) === "goal",
+  );
+  const inferredAssistStat = miniStats?.find(
+    (st) => detectContributionKind(st.label) === "assist",
+  );
+  const resolvedGoals =
+    player.goals ??
+    (inferredGoalStat ? parseLeadingInt(inferredGoalStat.value) : 0);
+  const resolvedAssists =
+    player.assists ??
+    (inferredAssistStat ? parseLeadingInt(inferredAssistStat.value) : 0);
+  const resolvedGoalsAtSec =
+    player.goalsAtSec ?? inferredGoalStat?.revealAtSec ?? 0.16;
+  const resolvedAssistsAtSec =
+    player.assistsAtSec ?? inferredAssistStat?.revealAtSec ?? 0.22;
 
   return (
     <div
@@ -278,6 +299,8 @@ export const PlayerRatingCard: React.FC<PlayerRatingCardProps> = ({
           height: portraitHeight,
           borderRadius: 26,
           overflow: "hidden",
+          isolation: "isolate",
+          backfaceVisibility: "hidden",
           background: player.isMatchAction
             ? "#0C0E14"
             : "radial-gradient(circle at 50% 38%, #1A1B20 0%, #0E0F12 58%, #090A0D 100%)",
@@ -313,13 +336,15 @@ export const PlayerRatingCard: React.FC<PlayerRatingCardProps> = ({
           />
         ) : null}
 
-        {showSecondary && player.secondaryPhoto ? (
+        {heroMode && player.secondaryPhoto ? (
           <div
             style={{
               position: "absolute",
               inset: 0,
               opacity: secondaryOpacity,
               background: "#0C0E14",
+              pointerEvents: "none",
+              backfaceVisibility: "hidden",
             }}
           >
             <Img
@@ -329,7 +354,7 @@ export const PlayerRatingCard: React.FC<PlayerRatingCardProps> = ({
                 height: "100%",
                 objectFit: "cover",
                 objectPosition: "50% 18%",
-                transform: `scale(${interpolate(photoProgress, [0.55, 1], [1.02, 1.08])})`,
+                transform: `scale(${interpolate(photoProgress, [0.55, 1], [1.02, 1.08], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })})`,
                 transformOrigin: "50% 35%",
               }}
             />
@@ -391,6 +416,17 @@ export const PlayerRatingCard: React.FC<PlayerRatingCardProps> = ({
               #{player.shirtNumber}
             </span>
           </div>
+
+          {resolvedGoals > 0 || resolvedAssists > 0 ? (
+            <FotMobContributionBadges
+              goals={resolvedGoals}
+              assists={resolvedAssists}
+              goalsAtSec={resolvedGoalsAtSec}
+              assistsAtSec={resolvedAssistsAtSec}
+              size={44}
+              showLabel
+            />
+          ) : null}
 
           {player.minuteOn !== undefined ? (
             <div
@@ -533,6 +569,7 @@ export const PlayerRatingCard: React.FC<PlayerRatingCardProps> = ({
                 fontSize: player.rating === null ? 72 : 88,
                 fontWeight: 800,
                 lineHeight: 0.94,
+                fontVariantNumeric: "tabular-nums",
                 color: "#FFFFFF",
                 textShadow: "0 4px 16px rgba(0, 0, 0, 0.35)",
                 marginTop: 2,
@@ -624,6 +661,12 @@ export const PlayerRatingCard: React.FC<PlayerRatingCardProps> = ({
                   config: { damping: 14, stiffness: 260 },
                 })
               : 0;
+            const miniCountT = revealed
+              ? getCountUpProgress(frame, fps, st.revealAtSec, 0.65)
+              : 0;
+            const displayMiniValue = revealed
+              ? formatCountUpText(st.value, miniCountT)
+              : formatCountUpText(st.value, 0);
 
             return (
               <div
@@ -655,10 +698,11 @@ export const PlayerRatingCard: React.FC<PlayerRatingCardProps> = ({
                     fontSize: 52,
                     fontWeight: 800,
                     lineHeight: 1,
+                    fontVariantNumeric: "tabular-nums",
                     color: st.accent ?? COLORS.highlight,
                   }}
                 >
-                  {st.value}
+                  {displayMiniValue}
                 </span>
                 <span
                   style={{

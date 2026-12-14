@@ -1,7 +1,12 @@
 import React from "react";
 import { useGsapTimeline } from "@remotion/gsap";
-import { Img } from "remotion";
+import { Img, useCurrentFrame, useVideoConfig } from "remotion";
 import { resolveAsset } from "../lib/assets";
+import {
+  formatCountUpNumber,
+  formatCountUpText,
+  getCountUpProgress,
+} from "../lib/countUp";
 import { FONTS } from "../lib/fonts";
 import type { LeagueTableRow } from "../lib/schema";
 import { COLORS } from "../lib/theme";
@@ -28,6 +33,9 @@ export const LeagueTableCard: React.FC<LeagueTableCardProps> = ({
   rows,
   footerNote,
 }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
   const scope = useGsapTimeline<HTMLDivElement>(
     ({ timeline, selector }) => {
       timeline.fromTo(
@@ -215,6 +223,19 @@ export const LeagueTableCard: React.FC<LeagueTableCardProps> = ({
           {rows.map((row, idx) => {
             const isHighlighted = Boolean(row.highlight);
             const accent = row.highlightColor ?? COLORS.primary;
+            const rowCountT = getCountUpProgress(
+              frame,
+              fps,
+              0.16 + idx * 0.08,
+              0.72,
+            );
+            const animatedPlayed = formatCountUpNumber(row.played, rowCountT, {
+              decimals: 0,
+            });
+            const animatedGd = formatCountUpText(row.gd, rowCountT);
+            const animatedPoints = formatCountUpNumber(row.points, rowCountT, {
+              decimals: 0,
+            });
             const showCutoffDivider =
               idx > 0 &&
               row.position === relegationCutoffPos &&
@@ -399,10 +420,11 @@ export const LeagueTableCard: React.FC<LeagueTableCardProps> = ({
                       fontFamily: FONTS.statistics,
                       fontSize: isHighlighted ? 30 : 26,
                       fontWeight: 700,
+                      fontVariantNumeric: "tabular-nums",
                       color: isHighlighted ? "#FFFFFF" : "rgba(255,255,255,0.58)",
                     }}
                   >
-                    {row.played}
+                    {animatedPlayed}
                   </div>
 
                   {/* Goal difference */}
@@ -413,10 +435,11 @@ export const LeagueTableCard: React.FC<LeagueTableCardProps> = ({
                       fontFamily: FONTS.statistics,
                       fontSize: isHighlighted ? 30 : 26,
                       fontWeight: 700,
+                      fontVariantNumeric: "tabular-nums",
                       color: isHighlighted ? "#FCA5A5" : "rgba(255,255,255,0.55)",
                     }}
                   >
-                    {row.gd}
+                    {animatedGd}
                   </div>
 
                   {/* Points */}
@@ -439,10 +462,11 @@ export const LeagueTableCard: React.FC<LeagueTableCardProps> = ({
                         fontFamily: FONTS.headline,
                         fontSize: isHighlighted ? 36 : 30,
                         lineHeight: 1,
+                        fontVariantNumeric: "tabular-nums",
                         color: isHighlighted ? "#08090C" : "rgba(255,255,255,0.8)",
                       }}
                     >
-                      {row.points}
+                      {animatedPoints}
                     </div>
                   </div>
                 </div>
