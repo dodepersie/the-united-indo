@@ -62,6 +62,15 @@ export type SfxCue = {
   readonly volume?: number;
 };
 
+export type GoalEffectCue = {
+  readonly id: string;
+  readonly atMs: number;
+  readonly label?: string; // default "GOL!"
+  readonly sublabel?: string; // e.g. "CRYSTAL PALACE 1 - 0"
+  readonly accentColor?: string;
+  readonly durationMs?: number; // default 1350ms
+};
+
 export type MatchupPillConfig = {
   readonly homeName: string;
   readonly homeCrest: string;
@@ -289,6 +298,7 @@ export type PlayerStatsScene = BaseSceneConfig & {
   readonly roleBadge: string;
   readonly stats: ReadonlyArray<{
     readonly value: number;
+    readonly decimals?: number;
     readonly suffix?: string;
     readonly label: string;
     readonly sublabel: string;
@@ -296,6 +306,33 @@ export type PlayerStatsScene = BaseSceneConfig & {
     readonly accent: string;
     readonly highlight?: boolean;
   }>;
+};
+
+export type MatchStatsComparisonRow = {
+  readonly label: string;
+  readonly homeValue: number;
+  readonly awayValue: number;
+  readonly decimals?: number;
+  readonly suffix?: string;
+  readonly revealAtSec: number;
+  readonly highlightSide?: "home" | "away" | "none";
+};
+
+export type MatchStatsComparisonScene = BaseSceneConfig & {
+  readonly type: "match-stats-comparison";
+  readonly competitionLogo?: string;
+  readonly headerTitle: string;
+  readonly sourceBadge: string;
+  readonly homeName: string;
+  readonly homeCrest: string;
+  readonly homeColor?: string;
+  readonly homeScore: number;
+  readonly awayName: string;
+  readonly awayCrest: string;
+  readonly awayColor?: string;
+  readonly awayScore: number;
+  readonly rows: readonly MatchStatsComparisonRow[];
+  readonly footerNote?: string;
 };
 
 export type TacticalPitchScene = BaseSceneConfig & {
@@ -390,7 +427,8 @@ export type MasterSceneConfig =
   | TacticalPitchScene
   | MatchFixtureScene
   | ScoreboardStoryScene
-  | LeagueTableScene;
+  | LeagueTableScene
+  | MatchStatsComparisonScene;
 
 export type AudioConfig = {
   readonly narrationSrc?: string; // e.g. "audio/narration.mp3" (optional for silent visual preview)
@@ -446,6 +484,7 @@ export type MasterVideoConfig = {
   readonly scenes: readonly MasterSceneConfig[];
   readonly outroStartMs: number;
   readonly outro: OutroConfig;
+  readonly goalEffects?: readonly GoalEffectCue[];
   readonly captions?: readonly CaptionGroup[];
   readonly silences?: readonly SilenceSpan[];
 };

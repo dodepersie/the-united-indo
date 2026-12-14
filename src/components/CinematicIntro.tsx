@@ -472,40 +472,54 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
               style={{
                 display: "inline-flex",
                 alignItems: "center",
-                gap: 16,
-                padding: "7px 22px",
+                gap: 18,
+                padding: "9px 28px",
                 borderRadius: 999,
-                backgroundColor: "rgba(18, 20, 28, 0.92)",
-                border: "1px solid rgba(255, 255, 255, 0.22)",
-                boxShadow: "0 10px 28px rgba(0, 0, 0, 0.78)",
-                marginBottom: 10,
+                backgroundColor: "rgba(18, 20, 28, 0.94)",
+                border: "2px solid rgba(255, 255, 255, 0.26)",
+                boxShadow: "0 12px 32px rgba(0, 0, 0, 0.82)",
+                marginBottom: 12,
               }}
             >
               <Img
                 src={resolveAsset(config.matchupPill.homeCrest)}
-                style={{ width: 38, height: 38, objectFit: "contain" }}
+                style={{ width: 46, height: 46, objectFit: "contain" }}
               />
               <span
                 style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 12,
                   fontFamily: FONTS.statistics,
-                  fontSize: 28,
+                  fontSize: 33,
                   fontWeight: 800,
-                  letterSpacing: "0.08em",
+                  letterSpacing: "0.07em",
                   color: "#FFFFFF",
                   textTransform: "uppercase",
                 }}
               >
-                {config.matchupPill.homeName}{" "}
-                <span style={{ color: COLORS.highlight, margin: "0 5px" }}>
+                <span>{config.matchupPill.homeName}</span>
+                <span
+                  style={{
+                    color: COLORS.highlight,
+                    fontSize: 38,
+                    lineHeight: 1,
+                    padding: "4px 14px",
+                    borderRadius: 10,
+                    backgroundColor: "rgba(218, 41, 28, 0.28)",
+                    border: "1.5px solid rgba(255, 212, 59, 0.65)",
+                    letterSpacing: "0.06em",
+                  }}
+                >
                   {config.matchupPill.separator ?? "VS"}
-                </span>{" "}
-                {config.matchupPill.awayName}
+                </span>
+                <span>{config.matchupPill.awayName}</span>
               </span>
               <Img
                 src={resolveAsset(config.matchupPill.awayCrest)}
                 style={{
-                  width: 40,
-                  height: 40,
+                  width: 48,
+                  height: 48,
                   objectFit: "contain",
                   filter: "drop-shadow(0 0 4px rgba(255, 255, 255, 0.55))",
                 }}

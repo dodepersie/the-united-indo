@@ -3,6 +3,7 @@ import { AbsoluteFill, Sequence, useVideoConfig } from "remotion";
 import { AudioMixer } from "./components/AudioMixer";
 import { CinematicIntro } from "./components/CinematicIntro";
 import { EngagementOutro } from "./components/EngagementOutro";
+import { GoalImpactOverlay } from "./components/GoalImpactOverlay";
 import { GSAPMotionProvider } from "./components/GSAPMotionProvider";
 import { SafeAreaGuides } from "./components/SafeAreaGuides";
 import { SelectedTextCaptions } from "./components/SelectedTextCaptions";
@@ -100,6 +101,11 @@ export const MasterComposition: React.FC<MasterCompositionProps> = ({
             defaultBackdrop={defaultBackdrop}
           />
         </Sequence>
+
+        {/* Optional Kinetic GOL! Screen Impact Effects */}
+        {config.goalEffects && config.goalEffects.length > 0 ? (
+          <GoalImpactOverlay cues={config.goalEffects} />
+        ) : null}
 
         {/* Global Composition Red Progress Bar */}
         <VideoProgressBar visible={config.showProgressBar ?? true} />

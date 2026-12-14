@@ -13,6 +13,7 @@ import {
 } from "../components/KineticTypography";
 import { LeagueTableCard } from "../components/LeagueTableCard";
 import { MatchFixtureCard } from "../components/MatchFixtureCard";
+import { MatchStatsComparisonCard } from "../components/MatchStatsComparisonCard";
 import { NewsHeadline } from "../components/NewsHeadline";
 import { Parallax3DPhoto } from "../components/Parallax3DPhoto";
 import { PlayerRatingCard } from "../components/PlayerRatingCard";
@@ -747,6 +748,35 @@ export const SceneRenderer: React.FC<SceneRendererProps> = ({
               headerSubtitle={scene.headerSubtitle}
               badgeLabel={scene.badgeLabel}
               relegationCutoffPos={scene.relegationCutoffPos}
+              rows={scene.rows}
+              footerNote={scene.footerNote}
+            />
+          </div>
+        );
+      case "match-stats-comparison":
+        return (
+          <div
+            style={{
+              position: "absolute",
+              top: SAFE_AREA.cardStartY + 26,
+              left: SAFE_AREA.columnLeftPx,
+              width: SAFE_AREA.columnWidthPx,
+              display: "flex",
+              justifyContent: "center",
+            }}
+          >
+            <MatchStatsComparisonCard
+              competitionLogo={scene.competitionLogo}
+              headerTitle={scene.headerTitle}
+              sourceBadge={scene.sourceBadge}
+              homeName={scene.homeName}
+              homeCrest={scene.homeCrest}
+              homeColor={scene.homeColor}
+              homeScore={scene.homeScore}
+              awayName={scene.awayName}
+              awayCrest={scene.awayCrest}
+              awayColor={scene.awayColor}
+              awayScore={scene.awayScore}
               rows={scene.rows}
               footerNote={scene.footerNote}
             />

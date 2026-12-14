@@ -5,6 +5,7 @@ import { COLORS } from "../lib/theme";
 
 export type StatRowConfig = {
   readonly value: number;
+  readonly decimals?: number;
   readonly suffix?: string;
   readonly label: string;
   readonly sublabel: string;
@@ -41,73 +42,101 @@ export const PlayerStatsCard: React.FC<PlayerStatsCardProps> = ({
         width: 900,
         display: "flex",
         flexDirection: "column",
-        gap: 18,
+        gap: 16,
       }}
     >
+      {/* Restyled Clean Editorial Header (zero overlap) */}
       <div
         style={{
+          position: "relative",
+          overflow: "hidden",
           display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          padding: "16px 26px",
+          flexDirection: "column",
+          gap: 10,
+          padding: "18px 26px",
           background:
-            "linear-gradient(90deg, rgba(218,41,28,0.95) 0%, rgba(120,16,12,0.92) 100%)",
-          borderRadius: 16,
-          border: "1px solid rgba(255,255,255,0.22)",
-          boxShadow: "0 16px 40px rgba(218, 41, 28, 0.35)",
+            "linear-gradient(135deg, rgba(22, 12, 16, 0.96) 0%, rgba(12, 14, 22, 0.96) 100%)",
+          borderRadius: 20,
+          border: `3px solid ${COLORS.primary}`,
+          boxShadow: "0 18px 44px rgba(0, 0, 0, 0.72)",
+          backfaceVisibility: "hidden",
           opacity: interpolate(frame, [0, Math.round(0.14 * fps)], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
           }),
-          transform: `translateY(${interpolate(headerEnter, [0, 1], [-24, 0])}px)`,
+          transform: `translateY(${interpolate(headerEnter, [0, 1], [-22, 0])}px)`,
         }}
       >
-        <div>
-          <div
+        <div
+          style={{
+            position: "absolute",
+            left: 0,
+            top: 0,
+            bottom: 0,
+            width: 8,
+            backgroundColor: COLORS.primary,
+          }}
+        />
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 14,
+            paddingLeft: 8,
+          }}
+        >
+          <span
             style={{
-              fontFamily: FONTS.secondary,
-              fontSize: 20,
-              fontWeight: 700,
-              letterSpacing: "0.18em",
+              fontFamily: FONTS.statistics,
+              fontSize: 22,
+              fontWeight: 800,
+              letterSpacing: "0.14em",
               color: COLORS.highlight,
               textTransform: "uppercase",
+              whiteSpace: "nowrap",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
             }}
           >
             {matchLabel}
-          </div>
+          </span>
           <div
             style={{
-              fontFamily: FONTS.headline,
-              fontSize: 50,
+              flexShrink: 0,
+              padding: "5px 14px",
+              borderRadius: 999,
+              backgroundColor: "rgba(218, 41, 28, 0.24)",
+              border: "1.5px solid rgba(255, 212, 59, 0.55)",
+              fontFamily: FONTS.statistics,
+              fontSize: 20,
+              fontWeight: 800,
               color: "#FFFFFF",
-              letterSpacing: "0.03em",
-              lineHeight: 1.05,
-              marginTop: 4,
+              letterSpacing: "0.12em",
               textTransform: "uppercase",
+              whiteSpace: "nowrap",
             }}
           >
-            {playerTitle}
+            {roleBadge}
           </div>
         </div>
         <div
           style={{
-            padding: "8px 18px",
-            borderRadius: 10,
-            backgroundColor: "rgba(8,9,12,0.45)",
-            border: "1px solid rgba(255,212,59,0.5)",
-            fontFamily: FONTS.statistics,
-            fontSize: 28,
-            fontWeight: 800,
-            color: COLORS.highlight,
-            letterSpacing: "0.1em",
+            paddingLeft: 8,
+            fontFamily: FONTS.headline,
+            fontSize: 52,
+            color: "#FFFFFF",
+            letterSpacing: "0.025em",
+            lineHeight: 1.0,
             textTransform: "uppercase",
           }}
         >
-          {roleBadge}
+          {playerTitle}
         </div>
       </div>
 
-      <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+      {/* Stat Rows with Smooth 0.95s Ease-Out Count-Up */}
+      <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
         {stats.map((stat) => {
           const revealFrame = Math.round(stat.revealAtSec * fps);
           const isRevealed = frame >= revealFrame;
@@ -116,9 +145,9 @@ export const PlayerStatsCard: React.FC<PlayerStatsCardProps> = ({
               <div
                 key={stat.label}
                 style={{
-                  height: 136,
+                  height: 132,
                   borderRadius: 18,
-                  border: "1px dashed rgba(255,255,255,0.08)",
+                  border: "2px solid rgba(255,255,255,0.06)",
                   backgroundColor: "rgba(10, 12, 18, 0.28)",
                 }}
               />
@@ -129,87 +158,88 @@ export const PlayerStatsCard: React.FC<PlayerStatsCardProps> = ({
           const pop = spring({
             frame: local,
             fps,
-            config: { damping: 14, stiffness: 250, mass: 0.7 },
+            config: { damping: 16, stiffness: 220, mass: 0.75 },
           });
-          const countProgress = interpolate(
+          const rawT = interpolate(
             local,
-            [0, Math.round(0.28 * fps)],
+            [0, Math.round(0.95 * fps)],
             [0, 1],
             {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
             },
           );
-          const displayNum = Number.isInteger(stat.value)
-            ? Math.max(1, Math.round(stat.value * countProgress))
-            : (stat.value * countProgress).toFixed(1);
-          const barWidth = interpolate(
-            local,
-            [0, Math.round(0.34 * fps)],
-            [0, 100],
-            {
-              extrapolateLeft: "clamp",
-              extrapolateRight: "clamp",
-            },
-          );
+          const easedT = 1 - Math.pow(1 - rawT, 3);
+          const decimals =
+            stat.decimals ?? (Number.isInteger(stat.value) ? 0 : 2);
+          const currentVal = stat.value * easedT;
+          const displayNum =
+            decimals === 0
+              ? String(Math.round(currentVal))
+              : currentVal.toFixed(decimals);
+
+          const barWidth = easedT * 100;
 
           return (
             <div
               key={stat.label}
               style={{
-                height: 136,
+                height: 132,
                 borderRadius: 18,
-                backgroundColor: stat.highlight
-                  ? "rgba(218, 41, 28, 0.24)"
-                  : "rgba(12, 14, 20, 0.88)",
+                background: stat.highlight
+                  ? "linear-gradient(90deg, rgba(218, 41, 28, 0.24) 0%, rgba(12, 14, 22, 0.94) 65%)"
+                  : "linear-gradient(90deg, rgba(16, 19, 28, 0.95) 0%, rgba(10, 12, 18, 0.92) 100%)",
                 border: stat.highlight
-                  ? `2px solid ${COLORS.highlight}`
-                  : "1px solid rgba(255,255,255,0.16)",
-                padding: "18px 28px",
+                  ? `3px solid ${COLORS.highlight}`
+                  : "3px solid rgba(255,255,255,0.16)",
+                padding: "16px 26px",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
                 boxShadow: stat.highlight
-                  ? "0 20px 50px rgba(218, 41, 28, 0.45)"
-                  : "0 16px 36px rgba(0, 0, 0, 0.6)",
-                transform: `translateX(${interpolate(pop, [0, 1], [-48, 0])}px) scale(${interpolate(pop, [0, 1], [0.94, 1])})`,
+                  ? "0 18px 46px rgba(218, 41, 28, 0.34)"
+                  : "0 14px 32px rgba(0, 0, 0, 0.56)",
+                transform: `translateX(${interpolate(pop, [0, 1], [-40, 0])}px)`,
                 position: "relative",
                 overflow: "hidden",
+                backfaceVisibility: "hidden",
               }}
             >
+              {/* Animated bottom progress bar */}
               <div
                 style={{
                   position: "absolute",
                   left: 0,
                   bottom: 0,
-                  height: 5,
+                  height: 6,
                   width: `${barWidth}%`,
                   backgroundColor: stat.accent,
                 }}
               />
 
-              <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 26 }}>
                 <div
                   style={{
-                    minWidth: 112,
-                    height: 92,
-                    padding: "0 14px",
+                    minWidth: 146,
+                    height: 88,
+                    padding: "0 16px",
                     borderRadius: 14,
-                    backgroundColor: stat.highlight
-                      ? COLORS.highlight
-                      : COLORS.primary,
+                    background: stat.highlight
+                      ? "linear-gradient(135deg, #FFD43B 0%, #F59E0B 100%)"
+                      : "linear-gradient(135deg, #DA291C 0%, #991B1B 100%)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    boxShadow: "0 10px 24px rgba(0,0,0,0.45)",
+                    boxShadow: "0 10px 24px rgba(0,0,0,0.48)",
                   }}
                 >
                   <span
                     style={{
                       fontFamily: FONTS.statistics,
-                      fontSize: 72,
+                      fontSize: 66,
                       fontWeight: 800,
                       lineHeight: 1,
+                      fontVariantNumeric: "tabular-nums",
                       color: stat.highlight ? "#08090C" : "#FFFFFF",
                     }}
                   >
@@ -222,10 +252,10 @@ export const PlayerStatsCard: React.FC<PlayerStatsCardProps> = ({
                   <div
                     style={{
                       fontFamily: FONTS.headline,
-                      fontSize: 52,
+                      fontSize: 48,
                       color: stat.highlight ? COLORS.highlight : "#FFFFFF",
                       letterSpacing: "0.02em",
-                      lineHeight: 1,
+                      lineHeight: 1.02,
                       textTransform: "uppercase",
                     }}
                   >
@@ -238,7 +268,7 @@ export const PlayerStatsCard: React.FC<PlayerStatsCardProps> = ({
                       fontWeight: 600,
                       color: COLORS.textMuted,
                       marginTop: 6,
-                      letterSpacing: "0.04em",
+                      letterSpacing: "0.03em",
                     }}
                   >
                     {stat.sublabel}
