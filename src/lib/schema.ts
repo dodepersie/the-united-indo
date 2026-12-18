@@ -95,6 +95,7 @@ export type IntroConfig = {
   readonly heroObjectPosition?: string;
   readonly heroCaption?: string;
   readonly heroCaptionColor?: string;
+  /** @deprecated No longer rendered on Intro/Thumbnail (no top-left red badge). */
   readonly alertCounter?: {
     readonly value: string;
     readonly line1: string;
@@ -106,7 +107,8 @@ export type IntroConfig = {
   };
   readonly supportStrip?: readonly IntroSupportItem[];
   readonly matchupPill?: MatchupPillConfig;
-  readonly kicker: string;
+  /** @deprecated No longer rendered as a red kicker strip on Intro/Thumbnail. */
+  readonly kicker?: string;
   readonly headlineLine1: string;
   readonly headlineLine2: string;
   readonly subheadline?: string;
@@ -434,6 +436,7 @@ export type LeagueTableRow = {
   readonly highlight?: boolean;
   readonly highlightColor?: string;
   readonly highlightAtSec?: number;
+  /** @deprecated No longer rendered beneath team names in LeagueTableCard. */
   readonly statusTag?: string;
 };
 

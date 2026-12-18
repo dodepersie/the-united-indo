@@ -382,34 +382,18 @@ export const LeagueTableCard: React.FC<LeagueTableCardProps> = ({
                         objectFit: "contain",
                       }}
                     />
-                    <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-                      <span
-                        style={{
-                          fontFamily: FONTS.headline,
-                          fontSize: isHighlighted ? 38 : 30,
-                          lineHeight: 1,
-                          letterSpacing: "0.02em",
-                          color: isHighlighted ? "#FFFFFF" : "rgba(255,255,255,0.72)",
-                          textTransform: "uppercase",
-                        }}
-                      >
-                        {row.team}
-                      </span>
-                      {row.statusTag ? (
-                        <span
-                          style={{
-                            fontFamily: FONTS.statistics,
-                            fontSize: 17,
-                            fontWeight: 800,
-                            letterSpacing: "0.1em",
-                            color: COLORS.highlight,
-                            textTransform: "uppercase",
-                          }}
-                        >
-                          {row.statusTag}
-                        </span>
-                      ) : null}
-                    </div>
+                    <span
+                      style={{
+                        fontFamily: FONTS.headline,
+                        fontSize: isHighlighted ? 38 : 30,
+                        lineHeight: 1,
+                        letterSpacing: "0.02em",
+                        color: isHighlighted ? "#FFFFFF" : "rgba(255,255,255,0.72)",
+                        textTransform: "uppercase",
+                      }}
+                    >
+                      {row.team}
+                    </span>
                   </div>
 
                   {/* Played */}

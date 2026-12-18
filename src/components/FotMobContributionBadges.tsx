@@ -241,3 +241,104 @@ export const parseLeadingInt = (raw: string): number => {
   const m = raw.trim().match(/^(\d+)/);
   return m ? Number(m[1]) : 0;
 };
+
+type MatchInfoIconProps = {
+  readonly size?: number;
+  readonly color?: string;
+};
+
+/**
+ * Minimal FotMob-style Calendar icon for match date.
+ */
+export const FotMobCalendarIcon: React.FC<MatchInfoIconProps> = ({
+  size = 24,
+  color = "rgba(255, 255, 255, 0.78)",
+}) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    style={{ display: "block", flexShrink: 0 }}
+  >
+    <rect
+      x="3"
+      y="4.5"
+      width="18"
+      height="16.5"
+      rx="3"
+      stroke={color}
+      strokeWidth="2"
+    />
+    <path
+      d="M8 2.5V6M16 2.5V6M3 9.5H21"
+      stroke={color}
+      strokeWidth="2"
+      strokeLinecap="round"
+    />
+    <circle cx="8.5" cy="14" r="1.25" fill={color} />
+    <circle cx="12" cy="14" r="1.25" fill={color} />
+    <circle cx="15.5" cy="14" r="1.25" fill={color} />
+  </svg>
+);
+
+/**
+ * Minimal FotMob-style Clock icon for kick-off time.
+ */
+export const FotMobClockIcon: React.FC<MatchInfoIconProps> = ({
+  size = 24,
+  color = COLORS.highlight,
+}) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    style={{ display: "block", flexShrink: 0 }}
+  >
+    <circle cx="12" cy="12" r="9" stroke={color} strokeWidth="2" />
+    <path
+      d="M12 7.2V12L15.4 14"
+      stroke={color}
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+/**
+ * Minimal FotMob-style Stadium icon for match venue.
+ */
+export const FotMobStadiumIcon: React.FC<MatchInfoIconProps> = ({
+  size = 24,
+  color = "rgba(255, 255, 255, 0.78)",
+}) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    style={{ display: "block", flexShrink: 0 }}
+  >
+    <ellipse cx="12" cy="9.5" rx="9" ry="4" stroke={color} strokeWidth="2" />
+    <path
+      d="M3 9.5V16.5C3 18.7 7.03 20.5 12 20.5C16.97 20.5 21 18.7 21 16.5V9.5"
+      stroke={color}
+      strokeWidth="2"
+      strokeLinecap="round"
+    />
+    <path
+      d="M9.5 20.2V16.8C9.5 15.7 10.62 14.8 12 14.8C13.38 14.8 14.5 15.7 14.5 16.8V20.2"
+      stroke={color}
+      strokeWidth="1.8"
+      strokeLinecap="round"
+    />
+    <path
+      d="M7 5.8V3.5M17 5.8V3.5"
+      stroke={color}
+      strokeWidth="1.8"
+      strokeLinecap="round"
+    />
+  </svg>
+);

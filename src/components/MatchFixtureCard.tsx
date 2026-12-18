@@ -4,6 +4,11 @@ import { Img } from "remotion";
 import { resolveAsset } from "../lib/assets";
 import { FONTS } from "../lib/fonts";
 import { COLORS, DEPTH_LAYERS } from "../lib/theme";
+import {
+  FotMobCalendarIcon,
+  FotMobClockIcon,
+  FotMobStadiumIcon,
+} from "./FotMobContributionBadges";
 import { ensureGsapRegistered, GSAP_EASES } from "./GSAPMotionProvider";
 
 ensureGsapRegistered();
@@ -387,52 +392,81 @@ export const MatchFixtureCard: React.FC<MatchFixtureCardProps> = ({
 
         <div
           style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(3, 1fr)",
-            borderTop: "1px solid rgba(255, 255, 255, 0.16)",
-            backgroundColor: "rgba(8, 9, 14, 0.74)",
+            display: "flex",
+            flexDirection: "column",
+            gap: 14,
+            padding: "22px 36px 24px",
+            borderTop: "1px solid rgba(255, 255, 255, 0.14)",
+            backgroundColor: "rgba(8, 9, 14, 0.78)",
           }}
         >
           {[
-            { label: "TANGGAL", value: dateIndonesia },
-            { label: "KICK-OFF", value: kickoffWib },
-            { label: "STADION", value: venue },
-          ].map((info, i) => (
+            {
+              key: "date",
+              icon: (
+                <FotMobCalendarIcon
+                  size={24}
+                  color="rgba(255, 255, 255, 0.72)"
+                />
+              ),
+              value: dateIndonesia,
+              highlight: false,
+            },
+            {
+              key: "kickoff",
+              icon: <FotMobClockIcon size={24} color={COLORS.highlight} />,
+              value: kickoffWib,
+              highlight: true,
+            },
+            {
+              key: "venue",
+              icon: (
+                <FotMobStadiumIcon
+                  size={24}
+                  color="rgba(255, 255, 255, 0.72)"
+                />
+              ),
+              value: venue,
+              highlight: false,
+            },
+          ].map((info) => (
             <div
-              key={info.label}
+              key={info.key}
               data-fx-meta
               style={{
-                padding: "24px 16px",
-                textAlign: "center",
-                borderRight:
-                  i < 2 ? "1px solid rgba(255, 255, 255, 0.12)" : "none",
+                display: "flex",
+                alignItems: "center",
+                gap: 16,
                 willChange: "transform, opacity",
               }}
             >
               <div
                 style={{
-                  fontFamily: FONTS.secondary,
-                  fontSize: 17,
-                  fontWeight: 700,
-                  letterSpacing: "0.18em",
-                  color: COLORS.textMuted,
-                  marginBottom: 6,
+                  width: 32,
+                  height: 32,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  flexShrink: 0,
                 }}
               >
-                {info.label}
+                {info.icon}
               </div>
-              <div
+              <span
                 style={{
-                  fontFamily: FONTS.statistics,
-                  fontSize: 36,
-                  fontWeight: 800,
-                  letterSpacing: "0.06em",
-                  color: i === 1 ? COLORS.highlight : COLORS.text,
-                  textTransform: "uppercase",
+                  fontFamily: FONTS.secondary,
+                  fontSize: 24,
+                  fontWeight: info.highlight ? 700 : 600,
+                  letterSpacing: "0.02em",
+                  color: info.highlight ? COLORS.highlight : COLORS.text,
+                  lineHeight: 1.25,
+                  whiteSpace: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
                 }}
               >
                 {info.value}
-              </div>
+              </span>
             </div>
           ))}
         </div>

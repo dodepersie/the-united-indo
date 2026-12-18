@@ -1,8 +1,7 @@
 import React from "react";
 import { useGsapTimeline } from "@remotion/gsap";
-import { AbsoluteFill, Img, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, useVideoConfig } from "remotion";
 import { resolveAsset } from "../lib/assets";
-import { formatCountUpText, getCountUpProgress } from "../lib/countUp";
 import { FONTS } from "../lib/fonts";
 import type { IntroConfig } from "../lib/schema";
 import { COLORS, DEPTH_LAYERS, SAFE_AREA } from "../lib/theme";
@@ -27,10 +26,8 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
   mode = "video",
 }) => {
   const isThumb = mode === "thumbnail";
-  const frame = useCurrentFrame();
   const { durationInFrames, fps } = useVideoConfig();
   const durSec = Math.max(1.2, durationInFrames / fps);
-  const alertCountT = isThumb ? 1 : getCountUpProgress(frame, fps, 0.08, 0.65);
 
   const scope = useGsapTimeline<HTMLDivElement>(
     ({ timeline, selector }) => {
@@ -215,67 +212,6 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
             }}
           />
 
-          {/* Optional Top-Left Alert Counter Badge */}
-          {config.alertCounter ? (
-            <div
-              data-intro-support
-              style={{
-                position: "absolute",
-                top: 18,
-                left: 18,
-                padding: "9px 18px",
-                borderRadius: 14,
-                background: "linear-gradient(135deg, #DA291C 0%, #8B110B 100%)",
-                border: `2px solid ${COLORS.highlight}`,
-                boxShadow: "0 14px 36px rgba(218, 41, 28, 0.68)",
-                display: "flex",
-                alignItems: "center",
-                gap: 10,
-              }}
-            >
-              <span
-                style={{
-                  fontFamily: FONTS.statistics,
-                  fontSize: isThumb ? 54 : 56,
-                  fontWeight: 800,
-                  lineHeight: 0.9,
-                  fontVariantNumeric: "tabular-nums",
-                  color: COLORS.highlight,
-                }}
-              >
-                {formatCountUpText(config.alertCounter.value, alertCountT)}
-              </span>
-              <div style={{ display: "flex", flexDirection: "column" }}>
-                <span
-                  style={{
-                    fontFamily: FONTS.statistics,
-                    fontSize: 20,
-                    fontWeight: 800,
-                    letterSpacing: "0.1em",
-                    color: "#FFFFFF",
-                    lineHeight: 1.05,
-                    textTransform: "uppercase",
-                  }}
-                >
-                  {config.alertCounter.line1}
-                </span>
-                <span
-                  style={{
-                    fontFamily: FONTS.statistics,
-                    fontSize: 17,
-                    fontWeight: 800,
-                    letterSpacing: "0.1em",
-                    color: COLORS.highlight,
-                    lineHeight: 1.05,
-                    textTransform: "uppercase",
-                  }}
-                >
-                  {config.alertCounter.line2}
-                </span>
-              </div>
-            </div>
-          ) : null}
-
           {/* Optional Top-Right Competition Badge */}
           {config.competitionBadge ? (
             <div
@@ -318,8 +254,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
             <div
               style={{
                 position: "absolute",
-                top: config.alertCounter ? undefined : 18,
-                bottom: config.alertCounter ? 12 : undefined,
+                top: 18,
                 left: 18,
                 display: "inline-flex",
                 alignItems: "center",
@@ -478,96 +413,90 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
               "linear-gradient(180deg, #0A0B10 0%, rgba(16, 10, 14, 0.99) 100%)",
           }}
         >
-          {/* Optional Official Club Crests Pill */}
-          {config.matchupPill ? (
-            <div
-              data-intro-headline
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 18,
-                padding: "9px 28px",
-                borderRadius: 999,
-                backgroundColor: "rgba(18, 20, 28, 0.94)",
-                border: "2px solid rgba(255, 255, 255, 0.26)",
-                boxShadow: "0 12px 32px rgba(0, 0, 0, 0.82)",
-                marginBottom: 12,
-              }}
-            >
-              <Img
-                src={resolveAsset(config.matchupPill.homeCrest)}
-                style={{ width: 46, height: 46, objectFit: "contain" }}
-              />
-              <span
+          {/* Large Borderless Matchup Title */}
+          {config.matchupPill ? (() => {
+            const sep = config.matchupPill.separator ?? "VS";
+            const totalChars =
+              config.matchupPill.homeName.length +
+              sep.length +
+              config.matchupPill.awayName.length;
+            const matchupFontSize =
+              totalChars > 26
+                ? isThumb
+                  ? 44
+                  : 42
+                : totalChars > 20
+                  ? isThumb
+                    ? 50
+                    : 48
+                  : isThumb
+                    ? 58
+                    : 56;
+            const crestSize = totalChars > 24 ? 50 : 58;
+
+            return (
+              <div
+                data-intro-headline
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
-                  gap: 12,
-                  fontFamily: FONTS.statistics,
-                  fontSize: 33,
-                  fontWeight: 800,
-                  letterSpacing: "0.07em",
-                  color: "#FFFFFF",
-                  textTransform: "uppercase",
+                  justifyContent: "center",
+                  gap: 18,
+                  marginBottom: 14,
                 }}
               >
-                <span>{config.matchupPill.homeName}</span>
+                <Img
+                  src={resolveAsset(config.matchupPill.homeCrest)}
+                  style={{
+                    width: crestSize,
+                    height: crestSize,
+                    objectFit: "contain",
+                    filter: "drop-shadow(0 6px 14px rgba(0, 0, 0, 0.78))",
+                  }}
+                />
                 <span
                   style={{
-                    color: COLORS.highlight,
-                    fontSize: 38,
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 14,
+                    fontFamily: FONTS.headline,
+                    fontSize: matchupFontSize,
                     lineHeight: 1,
-                    padding: "4px 14px",
-                    borderRadius: 10,
-                    backgroundColor: "rgba(218, 41, 28, 0.28)",
-                    border: "1.5px solid rgba(255, 212, 59, 0.65)",
-                    letterSpacing: "0.06em",
+                    letterSpacing: "0.03em",
+                    color: "#FFFFFF",
+                    textTransform: "uppercase",
+                    textShadow: "0 10px 28px rgba(0, 0, 0, 0.94)",
                   }}
                 >
-                  {config.matchupPill.separator ?? "VS"}
+                  <span>{config.matchupPill.homeName}</span>
+                  <span
+                    style={{
+                      color: COLORS.highlight,
+                      fontSize: Math.round(matchupFontSize * 0.88),
+                      fontStyle: "italic",
+                      lineHeight: 1,
+                      letterSpacing: "0.04em",
+                      textShadow:
+                        "0 8px 24px rgba(0, 0, 0, 0.95), 0 0 22px rgba(255, 212, 59, 0.32)",
+                    }}
+                  >
+                    {sep}
+                  </span>
+                  <span>{config.matchupPill.awayName}</span>
                 </span>
-                <span>{config.matchupPill.awayName}</span>
-              </span>
-              <Img
-                src={resolveAsset(config.matchupPill.awayCrest)}
-                style={{
-                  width: 48,
-                  height: 48,
-                  objectFit: "contain",
-                  filter: "drop-shadow(0 0 4px rgba(255, 255, 255, 0.55))",
-                }}
-              />
-            </div>
-          ) : null}
-
-          {/* Crimson Editorial Strip (hidden when kicker is empty) */}
-          {config.kicker.trim() ? (
-            <div
-              data-intro-headline
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                padding: "5px 20px",
-                backgroundColor: COLORS.primary,
-                borderRadius: 6,
-                marginBottom: 8,
-                boxShadow: "0 8px 24px rgba(218, 41, 28, 0.58)",
-              }}
-            >
-              <span
-                style={{
-                  fontFamily: FONTS.statistics,
-                  fontSize: 23,
-                  fontWeight: 800,
-                  letterSpacing: "0.18em",
-                  color: "#FFFFFF",
-                  textTransform: "uppercase",
-                }}
-              >
-                {config.kicker}
-              </span>
-            </div>
-          ) : null}
+                <Img
+                  src={resolveAsset(config.matchupPill.awayCrest)}
+                  style={{
+                    width: crestSize,
+                    height: crestSize,
+                    objectFit: "contain",
+                    filter:
+                      "drop-shadow(0 0 4px rgba(255, 255, 255, 0.45)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.78))",
+                  }}
+                />
+              </div>
+            );
+          })() : null}
 
           {/* Bold Anton 2-Line Headline */}
           <div
