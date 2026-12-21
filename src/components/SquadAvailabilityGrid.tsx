@@ -9,10 +9,14 @@ import {
 } from "remotion";
 import { resolveAsset } from "../lib/assets";
 import { FONTS } from "../lib/fonts";
+import {
+  LIQUID_GLASS_CARD_STYLE,
+  LIQUID_GLASS_PILL_STYLE,
+  LiquidGlassSheen,
+} from "../lib/liquidGlass";
 import type { PlayerCardData } from "../lib/schema";
 import {
   COLORS,
-  getStatusBg,
   getStatusColor,
   SAFE_AREA,
 } from "../lib/theme";
@@ -86,7 +90,7 @@ export const SquadAvailabilityGrid: React.FC<SquadAvailabilityGridProps> = ({
           width: SAFE_AREA.columnWidthPx,
           display: "flex",
           flexDirection: "column",
-          gap: 16,
+          gap: 18,
         }}
       >
         <div
@@ -95,32 +99,41 @@ export const SquadAvailabilityGrid: React.FC<SquadAvailabilityGridProps> = ({
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            gap: 6,
+            gap: 10,
             opacity: headT,
             transform: `translate3d(0, ${interpolate(headT, [0, 1], [-22, 0])}px, 0)`,
             backfaceVisibility: "hidden",
             willChange: "transform, opacity",
           }}
         >
+          {/* High-Contrast Progressive Liquid-Glass Header Pill */}
           <div
             style={{
+              position: "relative",
+              overflow: "hidden",
               display: "inline-flex",
               alignItems: "center",
-              gap: 10,
-              padding: "6px 20px",
-              borderRadius: 6,
-              backgroundColor: accentColor,
-              boxShadow: `0 10px 28px ${accentColor}66`,
+              padding: "10px 28px",
+              marginBottom: 14,
+              borderRadius: 999,
+              ...LIQUID_GLASS_PILL_STYLE,
             }}
           >
+            <LiquidGlassSheen
+              borderRadius="999px"
+              tintColor={`${accentColor}28`}
+            />
             <span
               style={{
+                position: "relative",
                 fontFamily: FONTS.statistics,
-                fontSize: 24,
+                fontSize: 27,
                 fontWeight: 800,
-                letterSpacing: "0.18em",
+                letterSpacing: "0.14em",
                 color: "#FFFFFF",
                 textTransform: "uppercase",
+                lineHeight: 1,
+                textShadow: "0 2px 10px rgba(0, 0, 0, 0.85)",
               }}
             >
               {headerBadge}
@@ -155,7 +168,6 @@ export const SquadAvailabilityGrid: React.FC<SquadAvailabilityGridProps> = ({
         >
           {items.map(({ player, revealAtSec }, idx) => {
             const pColor = getStatusColor(player.category);
-            const pBg = getStatusBg(player.category);
             const dir = idx % 2 === 0 ? -1 : 1;
             const startFrame = Math.max(0, Math.round(revealAtSec * fps));
             const moveT = interpolate(
@@ -215,107 +227,76 @@ export const SquadAvailabilityGrid: React.FC<SquadAvailabilityGridProps> = ({
                 <AbsoluteFill
                   style={{
                     background:
-                      "linear-gradient(180deg, rgba(8,9,12,0.22) 0%, rgba(8,9,12,0.02) 34%, rgba(8,9,12,0.78) 72%, rgba(8,9,12,0.96) 100%)",
+                      "linear-gradient(180deg, rgba(8,9,12,0.16) 0%, rgba(8,9,12,0.02) 34%, rgba(8,9,12,0.78) 72%, rgba(8,9,12,0.96) 100%)",
                   }}
                 />
 
                 <div
                   style={{
                     position: "absolute",
-                    top: 14,
-                    left: 14,
-                    right: 14,
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    gap: 8,
-                  }}
-                >
-                  <div
-                    style={{
-                      padding:
-                        layout === "three-col" ? "5px 10px" : "6px 14px",
-                      borderRadius: 999,
-                      background: pBg,
-                      fontFamily: FONTS.statistics,
-                      fontSize: layout === "three-col" ? 18 : 22,
-                      fontWeight: 800,
-                      letterSpacing: "0.1em",
-                      color: "#FFFFFF",
-                      textTransform: "uppercase",
-                      lineHeight: 1,
-                    }}
-                  >
-                    {player.statusLabel}
-                  </div>
-                  <div
-                    style={{
-                      padding: "4px 10px",
-                      borderRadius: 8,
-                      backgroundColor: "rgba(8, 9, 12, 0.80)",
-                      border: "1px solid rgba(255,255,255,0.22)",
-                      fontFamily: FONTS.statistics,
-                      fontSize: layout === "three-col" ? 18 : 22,
-                      fontWeight: 800,
-                      color: COLORS.highlight,
-                      lineHeight: 1,
-                    }}
-                  >
-                    {player.position}
-                  </div>
-                </div>
-
-                <div
-                  style={{
-                    position: "absolute",
-                    bottom: 16,
-                    left: 16,
-                    right: 16,
+                    bottom: 20,
+                    left: 18,
+                    right: 18,
                     display: "flex",
                     flexDirection: "column",
                     gap: 6,
                   }}
                 >
-                  {(player.goals ?? 0) > 0 || (player.assists ?? 0) > 0 ? (
-                    <FotMobContributionBadges
-                      goals={player.goals}
-                      assists={player.assists}
-                      goalsAtSec={revealAtSec + 0.12}
-                      assistsAtSec={revealAtSec + 0.18}
-                      size={layout === "three-col" ? 30 : 36}
-                    />
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "flex-start",
+                      gap: layout === "three-col" ? 10 : 14,
+                      flexWrap: "nowrap",
+                    }}
+                  >
+                    <div
+                      style={{
+                        fontFamily: FONTS.headline,
+                        fontSize:
+                          layout === "three-col"
+                            ? 38
+                            : layout === "two-by-two"
+                              ? 42
+                              : 50,
+                        lineHeight: 0.98,
+                        color: "#FFFFFF",
+                        textTransform: "uppercase",
+                        textShadow: "0 6px 20px rgba(0,0,0,0.95)",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      {layout === "three-col"
+                        ? (player.shortName ?? player.name)
+                        : player.name}
+                    </div>
+                    {(player.goals ?? 0) > 0 || (player.assists ?? 0) > 0 ? (
+                      <div style={{ flexShrink: 0 }}>
+                        <FotMobContributionBadges
+                          goals={player.goals}
+                          assists={player.assists}
+                          goalsAtSec={revealAtSec + 0.12}
+                          assistsAtSec={revealAtSec + 0.18}
+                          size={layout === "three-col" ? 32 : 38}
+                        />
+                      </div>
+                    ) : null}
+                  </div>
+                  {player.detail?.trim() ? (
+                    <div
+                      style={{
+                        fontFamily: FONTS.statistics,
+                        fontSize: layout === "three-col" ? 20 : 22,
+                        fontWeight: 800,
+                        letterSpacing: "0.08em",
+                        color: pColor,
+                        textTransform: "uppercase",
+                      }}
+                    >
+                      {player.detail}
+                    </div>
                   ) : null}
-                  <div
-                    style={{
-                      fontFamily: FONTS.headline,
-                      fontSize:
-                        layout === "three-col"
-                          ? 38
-                          : layout === "two-by-two"
-                            ? 42
-                            : 52,
-                      lineHeight: 0.98,
-                      color: "#FFFFFF",
-                      textTransform: "uppercase",
-                      textShadow: "0 6px 20px rgba(0,0,0,0.95)",
-                    }}
-                  >
-                    {layout === "three-col"
-                      ? (player.shortName ?? player.name)
-                      : player.name}
-                  </div>
-                  <div
-                    style={{
-                      fontFamily: FONTS.statistics,
-                      fontSize: layout === "three-col" ? 20 : 22,
-                      fontWeight: 800,
-                      letterSpacing: "0.08em",
-                      color: pColor,
-                      textTransform: "uppercase",
-                    }}
-                  >
-                    {player.detail}
-                  </div>
                 </div>
               </div>
             );
@@ -326,11 +307,12 @@ export const SquadAvailabilityGrid: React.FC<SquadAvailabilityGridProps> = ({
           <div
             data-grid-foot
             style={{
+              position: "relative",
+              overflow: "hidden",
               width: 900,
-              padding: "14px 24px",
-              borderRadius: 16,
-              backgroundColor: "rgba(12, 14, 20, 0.92)",
-              border: `1px solid ${accentColor}88`,
+              padding: "14px 26px",
+              borderRadius: 18,
+              ...LIQUID_GLASS_CARD_STYLE,
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -341,17 +323,10 @@ export const SquadAvailabilityGrid: React.FC<SquadAvailabilityGridProps> = ({
               willChange: "transform, opacity",
             }}
           >
-            <div
-              style={{
-                width: 10,
-                height: 10,
-                borderRadius: "50%",
-                backgroundColor: accentColor,
-                boxShadow: `0 0 12px ${accentColor}`,
-              }}
-            />
+            <LiquidGlassSheen borderRadius={18} tintColor={`${accentColor}20`} />
             <span
               style={{
+                position: "relative",
                 fontFamily: FONTS.statistics,
                 fontSize: 26,
                 fontWeight: 800,

@@ -3,6 +3,7 @@ import { useGsapTimeline } from "@remotion/gsap";
 import { AbsoluteFill, Img, useVideoConfig } from "remotion";
 import { resolveAsset } from "../lib/assets";
 import { FONTS } from "../lib/fonts";
+import { VideoScreenSourceCredit } from "../lib/liquidGlass";
 import type { IntroConfig } from "../lib/schema";
 import { COLORS, DEPTH_LAYERS, SAFE_AREA } from "../lib/theme";
 import {
@@ -714,28 +715,32 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
         />
       </div>
 
-      {/* Optional Source Attribution strictly outside, below Card Box, ALWAYS left-aligned with clean top margin */}
+      {/* Source Attribution: below Card Box on static 4:5 & 9:16 thumbnails; bottom-left of video screen once video starts */}
       {hasSourceCredit ? (
-        <div
-          style={{
-            position: "absolute",
-            top: cardTop + cardHeight + 22,
-            left: cardLeft,
-            width: cardWidth,
-            textAlign: "left",
-            paddingLeft: 4,
-            fontFamily: FONTS.secondary,
-            fontSize: 18,
-            fontWeight: 600,
-            letterSpacing: "0.04em",
-            color: "rgba(255, 255, 255, 0.68)",
-            textShadow: "0 2px 8px rgba(0, 0, 0, 0.85)",
-          }}
-        >
-          {config.sourceCredit!.trim().toLowerCase().startsWith("source:")
-            ? config.sourceCredit!.trim()
-            : `Source: ${config.sourceCredit!.trim()}`}
-        </div>
+        isThumb ? (
+          <div
+            style={{
+              position: "absolute",
+              top: cardTop + cardHeight + 22,
+              left: cardLeft,
+              width: cardWidth,
+              textAlign: "left",
+              paddingLeft: 4,
+              fontFamily: FONTS.secondary,
+              fontSize: 18,
+              fontWeight: 600,
+              letterSpacing: "0.04em",
+              color: "rgba(255, 255, 255, 0.68)",
+              textShadow: "0 2px 8px rgba(0, 0, 0, 0.85)",
+            }}
+          >
+            {config.sourceCredit!.trim().toLowerCase().startsWith("source:")
+              ? config.sourceCredit!.trim()
+              : `Source: ${config.sourceCredit!.trim()}`}
+          </div>
+        ) : (
+          <VideoScreenSourceCredit sourceCredit={config.sourceCredit} />
+        )
       ) : null}
 
       {/* Smooth atmospheric gradient into top & bottom 15% reserved branding areas */}

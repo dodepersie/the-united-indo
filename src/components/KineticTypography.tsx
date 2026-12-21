@@ -3,6 +3,7 @@ import { useGsapTimeline } from "@remotion/gsap";
 import { Img } from "remotion";
 import { resolveAsset } from "../lib/assets";
 import { FONTS } from "../lib/fonts";
+import { LIQUID_GLASS_PILL_STYLE, LiquidGlassSheen } from "../lib/liquidGlass";
 import { COLORS } from "../lib/theme";
 import { ensureGsapRegistered, GSAP_EASES } from "./GSAPMotionProvider";
 
@@ -133,52 +134,44 @@ export const EditorialBadge: React.FC<EditorialBadgeProps> = ({
   );
 
   return (
-    <div ref={scope}>
+    <div ref={scope} style={{ marginBottom: 10 }}>
       <div
         data-ebadge
         style={{
+          position: "relative",
+          overflow: "hidden",
           display: "inline-flex",
           alignItems: "center",
           gap: 12,
-          padding: "9px 22px",
-          backgroundColor: "rgba(8, 9, 12, 0.88)",
-          borderLeft: `6px solid ${accent}`,
-          borderTop: "1px solid rgba(255,255,255,0.16)",
-          borderRight: "1px solid rgba(255,255,255,0.16)",
-          borderBottom: "1px solid rgba(255,255,255,0.16)",
-          borderRadius: 6,
-          boxShadow: "0 12px 30px rgba(0, 0, 0, 0.62)",
+          padding: "10px 26px",
+          borderRadius: 999,
+          ...LIQUID_GLASS_PILL_STYLE,
+          backfaceVisibility: "hidden",
           willChange: "transform, opacity",
         }}
       >
+        <LiquidGlassSheen borderRadius="999px" tintColor={`${accent}22`} />
         {logo ? (
           <Img
             src={resolveAsset(logo)}
             style={{
+              position: "relative",
               height: 28,
               width: "auto",
               objectFit: "contain",
             }}
           />
-        ) : (
-          <div
-            style={{
-              width: 10,
-              height: 10,
-              borderRadius: "50%",
-              backgroundColor: accent,
-              boxShadow: `0 0 12px ${accent}`,
-            }}
-          />
-        )}
+        ) : null}
         <span
           style={{
+            position: "relative",
             fontFamily: FONTS.statistics,
-            fontSize: 28,
+            fontSize: 27,
             fontWeight: 800,
-            letterSpacing: "0.16em",
+            letterSpacing: "0.14em",
             color: COLORS.text,
             textTransform: "uppercase",
+            lineHeight: 1,
           }}
         >
           {label}

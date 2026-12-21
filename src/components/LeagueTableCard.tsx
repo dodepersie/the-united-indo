@@ -8,6 +8,11 @@ import {
   getCountUpProgress,
 } from "../lib/countUp";
 import { FONTS } from "../lib/fonts";
+import {
+  LIQUID_GLASS_CARD_STYLE,
+  LIQUID_GLASS_PILL_STYLE,
+  LiquidGlassSheen,
+} from "../lib/liquidGlass";
 import type { LeagueTableRow } from "../lib/schema";
 import { COLORS } from "../lib/theme";
 import { ensureGsapRegistered, GSAP_EASES } from "./GSAPMotionProvider";
@@ -92,36 +97,41 @@ export const LeagueTableCard: React.FC<LeagueTableCardProps> = ({
       <div
         data-lt-shell
         style={{
+          position: "relative",
           width: 900,
-          borderRadius: 24,
+          borderRadius: 28,
           overflow: "hidden",
-          backgroundColor: "rgba(10, 12, 18, 0.95)",
-          border: `3px solid ${COLORS.primary}`,
-          boxShadow: "0 26px 70px rgba(0, 0, 0, 0.84)",
+          ...LIQUID_GLASS_CARD_STYLE,
           backfaceVisibility: "hidden",
           WebkitBackfaceVisibility: "hidden",
         }}
       >
-        {/* Top editorial header */}
+        <LiquidGlassSheen borderRadius={28} />
+
+        {/* Top Progressive Liquid-Glass Editorial Header */}
         <div
           style={{
+            position: "relative",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
             padding: "22px 28px",
-            background: `linear-gradient(135deg, ${COLORS.primaryDark} 0%, ${COLORS.primary} 100%)`,
-            borderBottom: "2px solid rgba(255,255,255,0.16)",
+            background:
+              "linear-gradient(125deg, rgba(218, 41, 28, 0.72) 0%, rgba(145, 22, 18, 0.56) 58%, rgba(16, 20, 32, 0.40) 100%)",
+            borderBottom: "1.5px solid rgba(255,255,255,0.22)",
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
             {competitionLogo ? (
               <div
                 style={{
-                  width: 54,
-                  height: 54,
-                  borderRadius: 14,
-                  backgroundColor: "rgba(8, 9, 12, 0.88)",
-                  border: "2px solid rgba(255,255,255,0.2)",
+                  width: 56,
+                  height: 56,
+                  borderRadius: 16,
+                  backgroundColor: "rgba(10, 12, 22, 0.65)",
+                  backdropFilter: "blur(14px)",
+                  WebkitBackdropFilter: "blur(14px)",
+                  border: "1.5px solid rgba(255,255,255,0.28)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -139,7 +149,7 @@ export const LeagueTableCard: React.FC<LeagueTableCardProps> = ({
               </div>
             ) : null}
             <div>
-              {headerSubtitle ? (
+              {headerSubtitle?.trim() ? (
                 <div
                   style={{
                     fontFamily: FONTS.statistics,
@@ -161,6 +171,7 @@ export const LeagueTableCard: React.FC<LeagueTableCardProps> = ({
                   letterSpacing: "0.02em",
                   color: "#FFFFFF",
                   textTransform: "uppercase",
+                  textShadow: "0 4px 16px rgba(0, 0, 0, 0.55)",
                 }}
               >
                 {headerTitle}
@@ -168,22 +179,37 @@ export const LeagueTableCard: React.FC<LeagueTableCardProps> = ({
             </div>
           </div>
 
-          {badgeLabel ? (
+          {badgeLabel?.trim() ? (
             <div
               style={{
-                padding: "9px 18px",
-                borderRadius: 12,
-                backgroundColor: "rgba(8, 9, 12, 0.82)",
-                border: "2px solid rgba(255, 212, 59, 0.55)",
-                fontFamily: FONTS.statistics,
-                fontSize: 20,
-                fontWeight: 800,
-                letterSpacing: "0.12em",
-                color: COLORS.highlight,
-                textTransform: "uppercase",
+                position: "relative",
+                overflow: "hidden",
+                padding: "10px 22px",
+                borderRadius: 999,
+                ...LIQUID_GLASS_PILL_STYLE,
+                flexShrink: 0,
               }}
             >
-              {badgeLabel}
+              <LiquidGlassSheen
+                borderRadius="999px"
+                tintColor="rgba(255, 212, 59, 0.16)"
+              />
+              <span
+                style={{
+                  position: "relative",
+                  fontFamily: FONTS.statistics,
+                  fontSize: 25,
+                  fontWeight: 800,
+                  letterSpacing: "0.12em",
+                  color: COLORS.highlight,
+                  textTransform: "uppercase",
+                  lineHeight: 1,
+                  whiteSpace: "nowrap",
+                  textShadow: "0 2px 10px rgba(0, 0, 0, 0.85)",
+                }}
+              >
+                {badgeLabel}
+              </span>
             </div>
           ) : null}
         </div>
@@ -191,16 +217,18 @@ export const LeagueTableCard: React.FC<LeagueTableCardProps> = ({
         {/* Column headers */}
         <div
           style={{
+            position: "relative",
             display: "grid",
             gridTemplateColumns: "82px 1fr 78px 92px 104px",
             alignItems: "center",
             padding: "14px 28px 10px 28px",
-            borderBottom: "1px solid rgba(255,255,255,0.12)",
+            borderBottom: "1px solid rgba(255,255,255,0.14)",
+            backgroundColor: "rgba(8, 10, 18, 0.28)",
             fontFamily: FONTS.statistics,
             fontSize: 20,
             fontWeight: 800,
             letterSpacing: "0.14em",
-            color: COLORS.textMuted,
+            color: "rgba(255,255,255,0.72)",
             textTransform: "uppercase",
           }}
         >
@@ -214,7 +242,8 @@ export const LeagueTableCard: React.FC<LeagueTableCardProps> = ({
         {/* Standings rows */}
         <div
           style={{
-            padding: "14px 20px 20px 20px",
+            position: "relative",
+            padding: "16px 20px 22px 20px",
             display: "flex",
             flexDirection: "column",
             gap: 12,
@@ -256,26 +285,26 @@ export const LeagueTableCard: React.FC<LeagueTableCardProps> = ({
                       style={{
                         flex: 1,
                         height: 2,
-                        backgroundColor: "rgba(229, 57, 53, 0.55)",
+                        backgroundColor: "rgba(229, 57, 53, 0.65)",
                       }}
                     />
                     <span
                       style={{
                         fontFamily: FONTS.statistics,
-                        fontSize: 16,
+                        fontSize: 17,
                         fontWeight: 800,
                         letterSpacing: "0.16em",
-                        color: "#FF6B6B",
+                        color: "#FF8080",
                         textTransform: "uppercase",
                       }}
                     >
-                      ZONA DEGRADASI (18 – 20)
+                      ZONA DEGRADASI (18 - 20)
                     </span>
                     <div
                       style={{
                         flex: 1,
                         height: 2,
-                        backgroundColor: "rgba(229, 57, 53, 0.55)",
+                        backgroundColor: "rgba(229, 57, 53, 0.65)",
                       }}
                     />
                   </div>
@@ -288,17 +317,19 @@ export const LeagueTableCard: React.FC<LeagueTableCardProps> = ({
                     display: "grid",
                     gridTemplateColumns: "74px 1fr 78px 92px 104px",
                     alignItems: "center",
-                    padding: isHighlighted ? "18px 18px 18px 22px" : "14px 18px 14px 22px",
+                    padding: isHighlighted
+                      ? "18px 18px 18px 22px"
+                      : "14px 18px 14px 22px",
                     borderRadius: 16,
                     overflow: "hidden",
                     backgroundColor: isHighlighted
-                      ? "rgba(24, 14, 18, 0.96)"
-                      : "rgba(18, 22, 30, 0.78)",
+                      ? "rgba(18, 12, 18, 0.68)"
+                      : "rgba(16, 20, 32, 0.44)",
                     border: isHighlighted
-                      ? `3px solid ${accent}`
-                      : "2px solid rgba(255,255,255,0.1)",
+                      ? `2.5px solid ${accent}`
+                      : "1.5px solid rgba(255,255,255,0.14)",
                     boxShadow: isHighlighted
-                      ? `0 12px 32px rgba(0, 0, 0, 0.65)`
+                      ? "0 12px 30px rgba(0, 0, 0, 0.52)"
                       : "none",
                     backfaceVisibility: "hidden",
                     WebkitBackfaceVisibility: "hidden",
@@ -315,8 +346,8 @@ export const LeagueTableCard: React.FC<LeagueTableCardProps> = ({
                       backgroundColor: isHighlighted
                         ? accent
                         : row.position >= relegationCutoffPos
-                          ? "rgba(229, 57, 53, 0.5)"
-                          : "rgba(161, 161, 170, 0.3)",
+                          ? "rgba(229, 57, 53, 0.55)"
+                          : "rgba(255, 255, 255, 0.22)",
                     }}
                   />
 
@@ -327,7 +358,7 @@ export const LeagueTableCard: React.FC<LeagueTableCardProps> = ({
                       style={{
                         position: "absolute",
                         inset: 0,
-                        background: `linear-gradient(90deg, ${accent}33 0%, ${accent}14 60%, transparent 100%)`,
+                        background: `linear-gradient(90deg, ${accent}38 0%, ${accent}14 60%, transparent 100%)`,
                         opacity: row.highlightAtSec !== undefined ? 0 : 1,
                         pointerEvents: "none",
                       }}
@@ -350,8 +381,8 @@ export const LeagueTableCard: React.FC<LeagueTableCardProps> = ({
                         backgroundColor: isHighlighted
                           ? accent
                           : row.position >= relegationCutoffPos
-                            ? "rgba(229, 57, 53, 0.22)"
-                            : "rgba(255, 255, 255, 0.08)",
+                            ? "rgba(229, 57, 53, 0.26)"
+                            : "rgba(255, 255, 255, 0.10)",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
@@ -388,7 +419,7 @@ export const LeagueTableCard: React.FC<LeagueTableCardProps> = ({
                         fontSize: isHighlighted ? 38 : 30,
                         lineHeight: 1,
                         letterSpacing: "0.02em",
-                        color: isHighlighted ? "#FFFFFF" : "rgba(255,255,255,0.72)",
+                        color: isHighlighted ? "#FFFFFF" : "rgba(255,255,255,0.82)",
                         textTransform: "uppercase",
                       }}
                     >
@@ -405,7 +436,7 @@ export const LeagueTableCard: React.FC<LeagueTableCardProps> = ({
                       fontSize: isHighlighted ? 30 : 26,
                       fontWeight: 700,
                       fontVariantNumeric: "tabular-nums",
-                      color: isHighlighted ? "#FFFFFF" : "rgba(255,255,255,0.58)",
+                      color: isHighlighted ? "#FFFFFF" : "rgba(255,255,255,0.68)",
                     }}
                   >
                     {animatedPlayed}
@@ -420,7 +451,7 @@ export const LeagueTableCard: React.FC<LeagueTableCardProps> = ({
                       fontSize: isHighlighted ? 30 : 26,
                       fontWeight: 700,
                       fontVariantNumeric: "tabular-nums",
-                      color: isHighlighted ? "#FCA5A5" : "rgba(255,255,255,0.55)",
+                      color: isHighlighted ? "#FCA5A5" : "rgba(255,255,255,0.65)",
                     }}
                   >
                     {animatedGd}
@@ -441,13 +472,13 @@ export const LeagueTableCard: React.FC<LeagueTableCardProps> = ({
                         borderRadius: 11,
                         backgroundColor: isHighlighted
                           ? COLORS.highlight
-                          : "rgba(255,255,255,0.08)",
+                          : "rgba(255,255,255,0.12)",
                         textAlign: "center",
                         fontFamily: FONTS.headline,
                         fontSize: isHighlighted ? 36 : 30,
                         lineHeight: 1,
                         fontVariantNumeric: "tabular-nums",
-                        color: isHighlighted ? "#08090C" : "rgba(255,255,255,0.8)",
+                        color: isHighlighted ? "#08090C" : "#FFFFFF",
                       }}
                     >
                       {animatedPoints}
@@ -459,11 +490,12 @@ export const LeagueTableCard: React.FC<LeagueTableCardProps> = ({
           })}
         </div>
 
-        {footerNote ? (
+        {footerNote?.trim() ? (
           <div
             style={{
+              position: "relative",
               padding: "12px 24px 16px 24px",
-              borderTop: "1px solid rgba(255,255,255,0.1)",
+              borderTop: "1px solid rgba(255,255,255,0.14)",
               textAlign: "center",
               fontFamily: FONTS.statistics,
               fontSize: 19,

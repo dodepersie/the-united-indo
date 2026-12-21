@@ -25,6 +25,12 @@ import { TeamCrestRow } from "../components/TeamCrestRow";
 import { resolveAsset } from "../lib/assets";
 import { formatCountUpText, getCountUpProgress } from "../lib/countUp";
 import { FONTS } from "../lib/fonts";
+import {
+  LIQUID_GLASS_CARD_STYLE,
+  LIQUID_GLASS_PILL_STYLE,
+  LiquidGlassSheen,
+  VideoScreenSourceCredit,
+} from "../lib/liquidGlass";
 import type {
   BigStatScene,
   HeroStoryScene,
@@ -121,11 +127,15 @@ const HeroStoryView: React.FC<{ readonly scene: HeroStoryScene }> = ({
 
   const photoHeight = scene.scoreboard
     ? scene.alertBanner
-      ? 570
-      : 680
+      ? 520
+      : 660
     : scene.headlineLines
       ? 540
-      : 670;
+      : scene.alertBanner
+        ? 590
+        : 670;
+  const cardAccent =
+    scene.alertBanner?.accentColor ?? scene.badgeAccent ?? COLORS.primary;
 
   return (
     <AbsoluteFill
@@ -171,111 +181,132 @@ const HeroStoryView: React.FC<{ readonly scene: HeroStoryScene }> = ({
           </div>
         ) : null}
 
+        {/* Unified Intro-Style Card merging Photo + Alert/News Panel */}
         <div
           data-hs-card
           style={{
             width: 900,
-            height: photoHeight,
-            borderRadius: 26,
+            borderRadius: 28,
             overflow: "hidden",
             position: "relative",
             isolation: "isolate",
-            border: "3px solid rgba(255, 255, 255, 0.24)",
-            boxShadow: "0 28px 76px rgba(0, 0, 0, 0.86)",
+            backgroundColor: "#0A0B10",
+            border: scene.alertBanner
+              ? `3px solid ${cardAccent}`
+              : "2.5px solid rgba(255, 255, 255, 0.24)",
+            boxShadow: "0 30px 84px rgba(0, 0, 0, 0.88)",
+            display: "flex",
+            flexDirection: "column",
             opacity: 0,
             backfaceVisibility: "hidden",
             willChange: "transform, opacity",
           }}
         >
-          <Img
-            data-hs-photo
-            src={resolveAsset(scene.photo)}
+          <div
             style={{
+              position: "relative",
               width: "100%",
-              height: "100%",
-              objectFit: "cover",
-              objectPosition: scene.photoObjectPosition ?? "50% 24%",
-              willChange: "transform",
+              height: photoHeight,
+              overflow: "hidden",
+              flexShrink: 0,
+              background:
+                "radial-gradient(circle at 50% 35%, rgba(44, 48, 66, 0.55) 0%, rgba(10, 11, 16, 0.96) 80%)",
             }}
-          />
-
-          {scene.secondaryPhoto ? (
-            <div
-              data-hs-secondary
+          >
+            <Img
+              data-hs-photo
+              src={resolveAsset(scene.photo)}
               style={{
-                position: "absolute",
-                inset: 0,
-                backgroundColor: COLORS.background,
-                willChange: "clip-path, opacity",
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                objectPosition: scene.photoObjectPosition ?? "50% 24%",
+                willChange: "transform",
+              }}
+            />
+
+            {scene.secondaryPhoto ? (
+              <div
+                data-hs-secondary
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  background:
+                    "radial-gradient(circle at 50% 35%, rgba(44, 48, 66, 0.55) 0%, rgba(10, 11, 16, 0.96) 80%)",
+                  willChange: "clip-path, opacity",
+                }}
+              >
+                <Img
+                  src={resolveAsset(scene.secondaryPhoto)}
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    objectPosition:
+                      scene.secondaryPhotoObjectPosition ?? "50% 22%",
+                  }}
+                />
+              </div>
+            ) : null}
+
+            <AbsoluteFill
+              style={{
+                background: scene.alertBanner
+                  ? "linear-gradient(180deg, rgba(8,9,12,0.16) 0%, rgba(8,9,12,0) 36%, rgba(10,11,16,0.74) 84%, #0A0B10 100%)"
+                  : "linear-gradient(180deg, rgba(8,9,12,0.16) 0%, transparent 40%, rgba(8,9,12,0.88) 100%)",
+              }}
+            />
+          </div>
+
+          {scene.alertBanner ? (
+            <div
+              data-hs-alert
+              style={{
+                width: "100%",
+                padding: "18px 28px 26px",
+                background:
+                  "linear-gradient(180deg, #0A0B10 0%, rgba(16, 10, 14, 0.99) 100%)",
+                textAlign: "left",
+                opacity: 0,
+                backfaceVisibility: "hidden",
+                willChange: "transform, opacity",
               }}
             >
-              <Img
-                src={resolveAsset(scene.secondaryPhoto)}
+              {scene.alertBanner.kicker?.trim() ? (
+                <div
+                  style={{
+                    fontFamily: FONTS.statistics,
+                    fontSize: 24,
+                    fontWeight: 800,
+                    letterSpacing: "0.16em",
+                    color: COLORS.highlight,
+                    textTransform: "uppercase",
+                    marginBottom: 6,
+                    lineHeight: 1.05,
+                  }}
+                >
+                  {scene.alertBanner.kicker}
+                </div>
+              ) : null}
+              <div
                 style={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                  objectPosition:
-                    scene.secondaryPhotoObjectPosition ?? "50% 22%",
+                  fontFamily: FONTS.headline,
+                  fontSize: 52,
+                  lineHeight: 1.04,
+                  color: "#FFFFFF",
+                  letterSpacing: "0.02em",
+                  textTransform: "uppercase",
+                  textShadow: "0 8px 24px rgba(0, 0, 0, 0.9)",
                 }}
-              />
+              >
+                {scene.alertBanner.title}
+              </div>
             </div>
           ) : null}
-
-          <AbsoluteFill
-            style={{
-              background:
-                "linear-gradient(180deg, rgba(8,9,12,0.16) 0%, transparent 40%, rgba(8,9,12,0.88) 100%)",
-            }}
-          />
         </div>
 
         {scene.headlineLines && scene.headlineLines.length > 0 ? (
           <KineticTypography lines={scene.headlineLines} delaySec={0.14} />
-        ) : null}
-
-        {scene.alertBanner ? (
-          <div
-            data-hs-alert
-            style={{
-              width: 900,
-              padding: "16px 26px",
-              borderRadius: 18,
-              backgroundColor: "rgba(10, 12, 18, 0.94)",
-              border: `2.5px solid ${scene.alertBanner.accentColor ?? COLORS.primary}`,
-              borderLeft: `8px solid ${scene.alertBanner.accentColor ?? COLORS.primary}`,
-              boxShadow: "0 18px 46px rgba(0, 0, 0, 0.80)",
-              textAlign: "left",
-              opacity: 0,
-              backfaceVisibility: "hidden",
-              willChange: "transform, opacity",
-            }}
-          >
-            <div
-              style={{
-                fontFamily: FONTS.statistics,
-                fontSize: 22,
-                fontWeight: 800,
-                letterSpacing: "0.18em",
-                color: COLORS.highlight,
-                textTransform: "uppercase",
-              }}
-            >
-              {scene.alertBanner.kicker}
-            </div>
-            <div
-              style={{
-                fontFamily: FONTS.headline,
-                fontSize: 48,
-                lineHeight: 1.04,
-                color: "#FFFFFF",
-                letterSpacing: "0.02em",
-                textTransform: "uppercase",
-              }}
-            >
-              {scene.alertBanner.title}
-            </div>
-          </div>
         ) : null}
       </div>
     </AbsoluteFill>
@@ -335,19 +366,22 @@ const BigStatView: React.FC<{ readonly scene: BigStatScene }> = ({ scene }) => {
         <div
           data-bs-num
           style={{
+            position: "relative",
+            overflow: "hidden",
             width: 900,
-            padding: "30px 32px",
-            borderRadius: 26,
-            background:
-              "linear-gradient(145deg, rgba(218,41,28,0.22) 0%, rgba(10,12,18,0.95) 60%)",
-            border: `3px solid ${accent}`,
-            boxShadow: `0 28px 72px rgba(0,0,0,0.85), 0 0 42px ${accent}38`,
+            padding: "28px 32px",
+            borderRadius: 28,
+            ...LIQUID_GLASS_CARD_STYLE,
+            border: `2px solid ${accent}`,
             textAlign: "center",
+            backfaceVisibility: "hidden",
             willChange: "transform, opacity",
           }}
         >
+          <LiquidGlassSheen borderRadius={28} tintColor={`${accent}24`} />
           <div
             style={{
+              position: "relative",
               fontFamily: FONTS.statistics,
               fontSize: 184,
               fontWeight: 800,
@@ -362,6 +396,7 @@ const BigStatView: React.FC<{ readonly scene: BigStatScene }> = ({ scene }) => {
           </div>
           <div
             style={{
+              position: "relative",
               fontFamily: FONTS.headline,
               fontSize: 66,
               lineHeight: 1.0,
@@ -376,11 +411,12 @@ const BigStatView: React.FC<{ readonly scene: BigStatScene }> = ({ scene }) => {
           {scene.statSubLabel ? (
             <div
               style={{
+                position: "relative",
                 fontFamily: FONTS.statistics,
                 fontSize: 28,
                 fontWeight: 800,
                 letterSpacing: "0.14em",
-                color: COLORS.textMuted,
+                color: "rgba(255, 255, 255, 0.86)",
                 textTransform: "uppercase",
                 marginTop: 8,
               }}
@@ -396,11 +432,12 @@ const BigStatView: React.FC<{ readonly scene: BigStatScene }> = ({ scene }) => {
             style={{
               width: 900,
               height: 410,
-              borderRadius: 24,
+              borderRadius: 28,
               overflow: "hidden",
               position: "relative",
-              border: "2.5px solid rgba(255,255,255,0.22)",
+              border: "2px solid rgba(255,255,255,0.24)",
               boxShadow: "0 24px 64px rgba(0,0,0,0.84)",
+              backfaceVisibility: "hidden",
               willChange: "transform, opacity",
             }}
           >
@@ -425,19 +462,27 @@ const BigStatView: React.FC<{ readonly scene: BigStatScene }> = ({ scene }) => {
                   position: "absolute",
                   bottom: 18,
                   left: 22,
-                  padding: "7px 18px",
+                  overflow: "hidden",
+                  padding: "9px 22px",
                   borderRadius: 999,
-                  backgroundColor: "rgba(8,9,12,0.86)",
-                  border: `1px solid ${COLORS.highlight}88`,
-                  fontFamily: FONTS.statistics,
-                  fontSize: 22,
-                  fontWeight: 800,
-                  letterSpacing: "0.12em",
-                  color: "#FFFFFF",
-                  textTransform: "uppercase",
+                  ...LIQUID_GLASS_PILL_STYLE,
                 }}
               >
-                {scene.captionPill}
+                <LiquidGlassSheen borderRadius="999px" />
+                <span
+                  style={{
+                    position: "relative",
+                    fontFamily: FONTS.statistics,
+                    fontSize: 23,
+                    fontWeight: 800,
+                    letterSpacing: "0.12em",
+                    color: "#FFFFFF",
+                    textTransform: "uppercase",
+                    lineHeight: 1,
+                  }}
+                >
+                  {scene.captionPill}
+                </span>
               </div>
             ) : null}
           </div>
@@ -460,46 +505,75 @@ const NewsQuoteView: React.FC<{ readonly scene: NewsQuoteScene }> = ({
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
-        gap: 18,
       }}
     >
       {scene.badge ? (
-        <div style={{ alignSelf: "flex-start" }}>
+        <div style={{ alignSelf: "flex-start", marginBottom: 16 }}>
           <EditorialBadge label={scene.badge} />
         </div>
       ) : null}
 
       {scene.subjectPhoto ? (
+        /* Unified Intro-Style Card merging Subject Photo + Editorial News Box */
         <div
           style={{
             width: 900,
-            height: 410,
-            borderRadius: 24,
+            borderRadius: 28,
             overflow: "hidden",
-            border: "2.5px solid rgba(255,255,255,0.22)",
-            boxShadow: "0 24px 64px rgba(0,0,0,0.84)",
+            backgroundColor: "#0A0B10",
+            border: `3px solid ${COLORS.primary}`,
+            boxShadow: "0 30px 84px rgba(0, 0, 0, 0.88)",
+            display: "flex",
+            flexDirection: "column",
+            backfaceVisibility: "hidden",
           }}
         >
-          <Img
-            src={resolveAsset(scene.subjectPhoto)}
+          <div
             style={{
+              position: "relative",
               width: "100%",
-              height: "100%",
-              objectFit: "cover",
-              objectPosition: scene.subjectObjectPosition ?? "50% 18%",
+              height: 470,
+              overflow: "hidden",
+              flexShrink: 0,
             }}
+          >
+            <Img
+              src={resolveAsset(scene.subjectPhoto)}
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                objectPosition: scene.subjectObjectPosition ?? "50% 18%",
+              }}
+            />
+            <AbsoluteFill
+              style={{
+                background:
+                  "linear-gradient(180deg, rgba(8,9,12,0.16) 0%, rgba(8,9,12,0) 36%, rgba(10,11,16,0.74) 84%, #0A0B10 100%)",
+              }}
+            />
+          </div>
+
+          <NewsHeadline
+            sourceLabel={scene.sourceLabel}
+            dateLabel={scene.dateLabel}
+            kicker={scene.kicker}
+            headline={scene.headline}
+            summary={scene.summary}
+            delaySec={0.08}
+            embedded
           />
         </div>
-      ) : null}
-
-      <NewsHeadline
-        sourceLabel={scene.sourceLabel}
-        dateLabel={scene.dateLabel}
-        kicker={scene.kicker}
-        headline={scene.headline}
-        summary={scene.summary}
-        delaySec={0.08}
-      />
+      ) : (
+        <NewsHeadline
+          sourceLabel={scene.sourceLabel}
+          dateLabel={scene.dateLabel}
+          kicker={scene.kicker}
+          headline={scene.headline}
+          summary={scene.summary}
+          delaySec={0.08}
+        />
+      )}
     </div>
   );
 };
@@ -707,6 +781,7 @@ export const SceneRenderer: React.FC<SceneRendererProps> = ({
             badgeHeader={scene.badgeHeader}
             extraCrest={scene.extraCrest}
             extraCrestLabel={scene.extraCrestLabel}
+            hideNumberBadge={scene.hideNumberBadge}
           />
         );
       case "player-grid":
@@ -799,20 +874,26 @@ export const SceneRenderer: React.FC<SceneRendererProps> = ({
     }
   };
 
+  const sceneSourceCredit =
+    "sourceCredit" in scene ? scene.sourceCredit : undefined;
+
   return (
-    <CinematicCamera
-      movement={cameraMovement}
-      entry={cameraEntry}
-      entryDurationSec={0.44}
-    >
-      <Parallax3DPhoto
-        src={backdropSrc}
-        motion={backdropMotion}
-        grade={backdropGrade}
-        vignetteStrength={0.8}
-        redRimGlow
-      />
-      {renderContent()}
-    </CinematicCamera>
+    <AbsoluteFill>
+      <CinematicCamera
+        movement={cameraMovement}
+        entry={cameraEntry}
+        entryDurationSec={0.44}
+      >
+        <Parallax3DPhoto
+          src={backdropSrc}
+          motion={backdropMotion}
+          grade={backdropGrade}
+          vignetteStrength={0.8}
+          redRimGlow
+        />
+        {renderContent()}
+      </CinematicCamera>
+      <VideoScreenSourceCredit sourceCredit={sceneSourceCredit} />
+    </AbsoluteFill>
   );
 };

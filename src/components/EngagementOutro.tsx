@@ -1,8 +1,20 @@
 import React from "react";
 import { useGsapTimeline } from "@remotion/gsap";
-import { AbsoluteFill, Img, useVideoConfig } from "remotion";
+import {
+  AbsoluteFill,
+  Img,
+  interpolate,
+  spring,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
 import { resolveAsset } from "../lib/assets";
 import { FONTS } from "../lib/fonts";
+import {
+  LIQUID_GLASS_CARD_STYLE,
+  LIQUID_GLASS_PILL_STYLE,
+  LiquidGlassSheen,
+} from "../lib/liquidGlass";
 import type { OutroConfig } from "../lib/schema";
 import { COLORS, DEPTH_LAYERS, SAFE_AREA } from "../lib/theme";
 import { ensureGsapRegistered, GSAP_EASES } from "./GSAPMotionProvider";
@@ -17,17 +29,57 @@ type EngagementOutroProps = {
 
 /**
  * Reusable The United Indo Engagement Outro.
- * - Optional club crest pill + 1-to-3 portrait cards + Question Card + speech-synced CTA & Follow pills.
+ * - Progressive liquid-glass club crest pill + 1-to-3 clean portrait cards (name only)
+ *   + Question Card + compact side-by-side animated Comment & Follow CTA pills.
  */
 export const EngagementOutro: React.FC<EngagementOutroProps> = ({
   config,
   defaultBackdrop = "shared/backdrops/old-trafford.jpg",
 }) => {
+  const frame = useCurrentFrame();
   const { durationInFrames, fps } = useVideoConfig();
   const durSec = durationInFrames / fps;
 
   const ctaDelaySec = config.ctaDelaySec ?? Math.min(1.4, durSec * 0.28);
   const followDelaySec = config.followDelaySec ?? Math.min(2.6, durSec * 0.56);
+
+  // Micro-animation timings for Comment & Follow pills (120 FPS smooth)
+  const ctaStartFrame = Math.round(ctaDelaySec * fps);
+  const followStartFrame = Math.round(followDelaySec * fps);
+  const ctaAgeSec = Math.max(0, (frame - ctaStartFrame) / fps);
+  const followAgeSec = Math.max(0, (frame - followStartFrame) / fps);
+
+  // Comment speech-bubble 3 typing dots staggered bounce
+  const dotY = (phaseOffset: number) =>
+    frame >= ctaStartFrame
+      ? Math.sin(ctaAgeSec * 6.5 - phaseOffset) * -2.6
+      : 0;
+  const commentPulse =
+    frame >= ctaStartFrame
+      ? 1 + Math.sin(ctaAgeSec * 3.6) * 0.025
+      : 1;
+
+  // Follow button animated plus -> check pop & diagonal light sweep
+  const followPop =
+    frame >= followStartFrame
+      ? spring({
+          frame: frame - followStartFrame,
+          fps,
+          config: { damping: 12, stiffness: 220, mass: 0.7 },
+        })
+      : 0;
+  const followCheckProgress = interpolate(
+    followAgeSec,
+    [0.55, 0.85],
+    [0, 1],
+    { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+  );
+  const followSweepCycle = (followAgeSec * 0.75) % 1;
+  const followSweepX = interpolate(followSweepCycle, [0, 1], [-180, 360]);
+  const followPulse =
+    frame >= followStartFrame
+      ? 1 + Math.sin(followAgeSec * 3.6) * 0.025
+      : 1;
 
   const scope = useGsapTimeline<HTMLDivElement>(
     ({ timeline, selector }) => {
@@ -77,12 +129,12 @@ export const EngagementOutro: React.FC<EngagementOutroProps> = ({
 
       timeline.fromTo(
         selector("[data-outro-cta]"),
-        { opacity: 0, scale: 0.9, y: 20 },
+        { opacity: 0, scale: 0.84, y: 22 },
         {
           opacity: 1,
           scale: 1,
           y: 0,
-          duration: 0.4,
+          duration: 0.42,
           ease: GSAP_EASES.editorialSnap,
         },
         ctaDelaySec,
@@ -90,7 +142,7 @@ export const EngagementOutro: React.FC<EngagementOutroProps> = ({
 
       timeline.fromTo(
         selector("[data-outro-follow]"),
-        { opacity: 0, scale: 0.9, y: 20 },
+        { opacity: 0, scale: 0.84, y: 22 },
         {
           opacity: 1,
           scale: 1,
@@ -137,40 +189,82 @@ export const EngagementOutro: React.FC<EngagementOutroProps> = ({
           <div
             data-outro-pill
             style={{
+              position: "relative",
+              overflow: "hidden",
               display: "inline-flex",
               alignItems: "center",
-              gap: 18,
-              padding: "9px 26px",
+              gap: 14,
+              padding: "10px 24px",
+              marginBottom: 8,
               borderRadius: 999,
-              backgroundColor: "rgba(14, 16, 24, 0.92)",
-              border: "1px solid rgba(255, 255, 255, 0.22)",
-              boxShadow: "0 14px 36px rgba(0, 0, 0, 0.72)",
+              ...LIQUID_GLASS_PILL_STYLE,
               willChange: "transform, opacity",
             }}
           >
+            <LiquidGlassSheen borderRadius="999px" />
             <Img
               src={resolveAsset(config.matchupPill.homeCrest)}
-              style={{ width: 40, height: 40, objectFit: "contain" }}
+              style={{
+                position: "relative",
+                width: 42,
+                height: 42,
+                objectFit: "contain",
+              }}
             />
             <span
               style={{
-                fontFamily: FONTS.statistics,
-                fontSize: 30,
-                fontWeight: 800,
-                letterSpacing: "0.08em",
+                position: "relative",
+                fontFamily: FONTS.headline,
+                fontSize: 34,
+                letterSpacing: "0.03em",
                 color: "#FFFFFF",
                 textTransform: "uppercase",
+                lineHeight: 1,
               }}
             >
-              {config.matchupPill.homeName}{" "}
-              <span style={{ color: COLORS.highlight }}>
-                {config.matchupPill.separator ?? "VS"}
-              </span>{" "}
+              {config.matchupPill.homeName}
+            </span>
+            <span
+              style={{
+                position: "relative",
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                padding: "5px 16px",
+                borderRadius: 999,
+                backgroundColor: COLORS.primary,
+                border: "1.5px solid rgba(255, 255, 255, 0.28)",
+                boxShadow: "none",
+                fontFamily: FONTS.statistics,
+                fontSize: 32,
+                fontWeight: 800,
+                fontStyle: "normal",
+                fontVariantNumeric: "tabular-nums",
+                color: "#FFFFFF",
+                letterSpacing: "0.06em",
+                lineHeight: 1,
+                textShadow: "none",
+              }}
+            >
+              {config.matchupPill.separator ?? "VS"}
+            </span>
+            <span
+              style={{
+                position: "relative",
+                fontFamily: FONTS.headline,
+                fontSize: 34,
+                letterSpacing: "0.03em",
+                color: "#FFFFFF",
+                textTransform: "uppercase",
+                lineHeight: 1,
+              }}
+            >
               {config.matchupPill.awayName}
             </span>
             <Img
               src={resolveAsset(config.matchupPill.awayCrest)}
               style={{
+                position: "relative",
                 width: 42,
                 height: 42,
                 objectFit: "contain",
@@ -180,7 +274,7 @@ export const EngagementOutro: React.FC<EngagementOutroProps> = ({
           </div>
         ) : null}
 
-        {/* Symmetrical Portrait Row */}
+        {/* Symmetrical Portrait Row (Clean Name Only — NO tag text above names) */}
         <div
           style={{
             width: 900,
@@ -199,7 +293,7 @@ export const EngagementOutro: React.FC<EngagementOutroProps> = ({
                 data-outro-card
                 style={{
                   flex: p.isCenter ? 1.24 : 1,
-                  height: config.matchupPill ? 368 : 420,
+                  height: config.matchupPill ? 378 : 420,
                   borderRadius: 22,
                   overflow: "hidden",
                   position: "relative",
@@ -225,13 +319,13 @@ export const EngagementOutro: React.FC<EngagementOutroProps> = ({
                 <AbsoluteFill
                   style={{
                     background:
-                      "linear-gradient(180deg, rgba(8,9,12,0.12) 0%, transparent 45%, rgba(8,9,12,0.95) 100%)",
+                      "linear-gradient(180deg, rgba(8,9,12,0.12) 0%, transparent 48%, rgba(8,9,12,0.95) 100%)",
                   }}
                 />
                 <div
                   style={{
                     position: "absolute",
-                    bottom: 14,
+                    bottom: 16,
                     left: 12,
                     right: 12,
                     textAlign: "center",
@@ -239,23 +333,13 @@ export const EngagementOutro: React.FC<EngagementOutroProps> = ({
                 >
                   <div
                     style={{
-                      fontFamily: FONTS.statistics,
-                      fontSize: 18,
-                      fontWeight: 800,
-                      letterSpacing: "0.14em",
-                      color: COLORS.highlight,
-                      textTransform: "uppercase",
-                    }}
-                  >
-                    {p.tag}
-                  </div>
-                  <div
-                    style={{
                       fontFamily: FONTS.headline,
-                      fontSize: 34,
+                      fontSize: p.name.length > 13 ? 31 : 35,
                       color: "#FFFFFF",
                       lineHeight: 1.02,
                       textTransform: "uppercase",
+                      whiteSpace: "nowrap",
+                      textShadow: "0 6px 18px rgba(0, 0, 0, 0.95)",
                     }}
                   >
                     {p.name}
@@ -266,29 +350,32 @@ export const EngagementOutro: React.FC<EngagementOutroProps> = ({
           })}
         </div>
 
-        {/* Question Card */}
+        {/* Progressive Liquid-Glass Question Card */}
         <div
           data-outro-q
           style={{
+            position: "relative",
+            overflow: "hidden",
             width: 900,
-            padding: "22px 32px",
-            borderRadius: 22,
-            backgroundColor: "rgba(12, 14, 20, 0.94)",
-            border: `3px solid ${COLORS.primary}`,
+            padding: "24px 32px",
+            borderRadius: 24,
+            ...LIQUID_GLASS_CARD_STYLE,
+            border: `2px solid ${COLORS.primary}`,
             textAlign: "center",
-            boxShadow: "0 18px 46px rgba(0, 0, 0, 0.76)",
             backfaceVisibility: "hidden",
             willChange: "transform, opacity",
           }}
         >
+          <LiquidGlassSheen borderRadius={24} />
           <div
             style={{
+              position: "relative",
               fontFamily: FONTS.statistics,
               fontSize: 22,
               fontWeight: 800,
               letterSpacing: "0.18em",
               color: COLORS.highlight,
-              marginBottom: 6,
+              marginBottom: 8,
               textTransform: "uppercase",
             }}
           >
@@ -296,11 +383,12 @@ export const EngagementOutro: React.FC<EngagementOutroProps> = ({
           </div>
           <div
             style={{
+              position: "relative",
               fontFamily: FONTS.headline,
               fontSize: config.questionTitle.length > 26 ? 52 : 60,
               color: "#FFFFFF",
               letterSpacing: "0.025em",
-              lineHeight: 1.02,
+              lineHeight: 1.04,
               textTransform: "uppercase",
             }}
           >
@@ -308,72 +396,177 @@ export const EngagementOutro: React.FC<EngagementOutroProps> = ({
           </div>
         </div>
 
-        {/* Speech-Synced CTA & Follow Badges */}
+        {/* Compact Side-by-Side Animated Comment & Follow Pills */}
         <div
           style={{
+            width: 900,
             display: "flex",
-            flexDirection: "column",
+            flexDirection: "row",
             alignItems: "center",
-            gap: 14,
-            minHeight: 158,
+            justifyContent: "center",
+            gap: 20,
+            marginTop: 6,
+            minHeight: 84,
           }}
         >
+          {/* Animated Comment Pill (bouncing typing dots inside chat bubble) */}
           <div
             data-outro-cta
             style={{
+              position: "relative",
+              overflow: "hidden",
               display: "inline-flex",
               alignItems: "center",
-              gap: 14,
-              padding: "13px 34px",
+              justifyContent: "center",
+              gap: 12,
+              padding: "14px 32px",
               borderRadius: 999,
               backgroundColor: COLORS.highlight,
-              boxShadow: "0 16px 40px rgba(255, 212, 59, 0.42)",
+              border: "2px solid rgba(255, 255, 255, 0.45)",
+              boxShadow: "0 14px 36px rgba(255, 212, 59, 0.38)",
               opacity: 0,
               willChange: "transform, opacity",
             }}
           >
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-              <path
-                d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
-                fill="#08090C"
-              />
-            </svg>
-            <span
+            <div
               style={{
-                fontFamily: FONTS.headline,
-                fontSize: 36,
-                letterSpacing: "0.03em",
-                color: "#08090C",
-                textTransform: "uppercase",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 12,
+                transform: `scale(${commentPulse})`,
               }}
             >
-              {config.ctaText}
-            </span>
+              <svg width="32" height="32" viewBox="0 0 28 28" fill="none">
+                <path
+                  d="M24 13.4c0 5.1-4.5 9.2-10 9.2-1.5 0-3-.3-4.3-.9L4 23.6l1.7-4.5C4.6 17.6 4 15.6 4 13.4 4 8.3 8.5 4.2 14 4.2s10 4.1 10 9.2z"
+                  fill="#08090C"
+                />
+                <circle
+                  cx="9.5"
+                  cy={13.5 + dotY(0)}
+                  r="1.6"
+                  fill={COLORS.highlight}
+                />
+                <circle
+                  cx="14"
+                  cy={13.5 + dotY(1.1)}
+                  r="1.6"
+                  fill={COLORS.highlight}
+                />
+                <circle
+                  cx="18.5"
+                  cy={13.5 + dotY(2.2)}
+                  r="1.6"
+                  fill={COLORS.highlight}
+                />
+              </svg>
+              <span
+                style={{
+                  fontFamily: FONTS.headline,
+                  fontSize: 34,
+                  letterSpacing: "0.04em",
+                  color: "#08090C",
+                  textTransform: "uppercase",
+                  lineHeight: 1,
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {config.ctaText}
+              </span>
+            </div>
           </div>
 
+          {/* Animated Follow Pill (plus -> check badge + diagonal shimmer sweep) */}
           <div
             data-outro-follow
             style={{
-              padding: "13px 40px",
+              position: "relative",
+              overflow: "hidden",
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 12,
+              padding: "14px 34px",
               borderRadius: 999,
-              background: "linear-gradient(90deg, #DA291C 0%, #991B1B 100%)",
+              background: "linear-gradient(135deg, #DA291C 0%, #991B1B 100%)",
               border: `2px solid ${COLORS.highlight}`,
-              boxShadow: "0 18px 46px rgba(218, 41, 28, 0.65)",
+              boxShadow: "0 14px 38px rgba(218, 41, 28, 0.56)",
               opacity: 0,
               willChange: "transform, opacity",
             }}
           >
-            <span
+            {/* Animated Shimmer Sweep */}
+            <div
               style={{
-                fontFamily: FONTS.headline,
-                fontSize: 40,
-                letterSpacing: "0.06em",
-                color: "#FFFFFF",
-                textTransform: "uppercase",
+                position: "absolute",
+                top: 0,
+                bottom: 0,
+                width: 90,
+                transform: `translateX(${followSweepX}px) skewX(-20deg)`,
+                background:
+                  "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.28) 50%, transparent 100%)",
+                pointerEvents: "none",
+              }}
+            />
+
+            <div
+              style={{
+                position: "relative",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 12,
+                transform: `scale(${followPulse})`,
               }}
             >
-              {config.followText}
-            </span>
+              {/* Animated Plus -> Checkmark Follow Badge */}
+              <div
+                style={{
+                  width: 32,
+                  height: 32,
+                  borderRadius: "50%",
+                  backgroundColor:
+                    followCheckProgress > 0.5 ? COLORS.highlight : "#FFFFFF",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  transform: `scale(${0.85 + followPop * 0.15})`,
+                }}
+              >
+                {followCheckProgress > 0.5 ? (
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M5 13l4 4L19 7"
+                      stroke="#08090C"
+                      strokeWidth="3.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                ) : (
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M12 5v14M5 12h14"
+                      stroke="#991B1B"
+                      strokeWidth="3.2"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                )}
+              </div>
+              <span
+                style={{
+                  fontFamily: FONTS.headline,
+                  fontSize: 34,
+                  letterSpacing: "0.05em",
+                  color: "#FFFFFF",
+                  textTransform: "uppercase",
+                  lineHeight: 1,
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {config.followText}
+              </span>
+            </div>
           </div>
         </div>
       </div>

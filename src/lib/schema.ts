@@ -146,11 +146,11 @@ export type PlayerCardData = {
   readonly id: string;
   readonly name: string;
   readonly shortName?: string;
-  readonly number: string;
+  readonly number?: string;
   readonly position: string;
   readonly category: AvailabilityCategory;
   readonly statusLabel: string;
-  readonly detail: string;
+  readonly detail?: string;
   readonly subTag?: string;
   readonly photo: string;
   readonly objectPosition?: string;
@@ -235,11 +235,12 @@ export type HeroStoryScene = BaseSceneConfig & {
     readonly size?: number;
   }>;
   readonly alertBanner?: {
-    readonly kicker: string;
+    readonly kicker?: string;
     readonly title: string;
     readonly accentColor?: string;
     readonly revealAtSec?: number;
   };
+  readonly sourceCredit?: string;
 };
 
 export type BigStatScene = BaseSceneConfig & {
@@ -252,6 +253,7 @@ export type BigStatScene = BaseSceneConfig & {
   readonly photo?: string;
   readonly photoObjectPosition?: string;
   readonly captionPill?: string;
+  readonly sourceCredit?: string;
 };
 
 export type PlayerSpotlightScene = BaseSceneConfig & {
@@ -260,6 +262,8 @@ export type PlayerSpotlightScene = BaseSceneConfig & {
   readonly badgeHeader?: string;
   readonly extraCrest?: string;
   readonly extraCrestLabel?: string;
+  readonly hideNumberBadge?: boolean;
+  readonly sourceCredit?: string;
   readonly player: PlayerCardData;
 };
 
@@ -298,13 +302,14 @@ export type PlayerRatingScene = BaseSceneConfig & {
 export type NewsQuoteScene = BaseSceneConfig & {
   readonly type: "news-quote";
   readonly badge?: string;
-  readonly sourceLabel: string;
-  readonly dateLabel: string;
+  readonly sourceLabel?: string;
+  readonly dateLabel?: string;
   readonly kicker: string;
   readonly headline: string;
   readonly summary: string;
   readonly subjectPhoto?: string;
   readonly subjectObjectPosition?: string;
+  readonly sourceCredit?: string;
 };
 
 export type StatContributorConfig = {
@@ -362,7 +367,8 @@ export type MatchStatsComparisonScene = BaseSceneConfig & {
   readonly type: "match-stats-comparison";
   readonly competitionLogo?: string;
   readonly headerTitle: string;
-  readonly sourceBadge: string;
+  readonly sourceBadge?: string;
+  readonly sourceCredit?: string;
   readonly homeName: string;
   readonly homeCrest: string;
   readonly homeColor?: string;

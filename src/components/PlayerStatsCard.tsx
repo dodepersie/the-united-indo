@@ -2,6 +2,11 @@ import React from "react";
 import { Img, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { resolveAsset } from "../lib/assets";
 import { FONTS } from "../lib/fonts";
+import {
+  LIQUID_GLASS_CARD_STYLE,
+  LIQUID_GLASS_PILL_STYLE,
+  LiquidGlassSheen,
+} from "../lib/liquidGlass";
 import type {
   ContributorTeamsConfig,
   StatContributorConfig,
@@ -42,7 +47,6 @@ export const PlayerStatsCard: React.FC<PlayerStatsCardProps> = ({
   matchLabel,
   playerTitle,
   roleBadge,
-  sourceCredit,
   contributorTeams,
   contributors,
   stats,
@@ -67,7 +71,7 @@ export const PlayerStatsCard: React.FC<PlayerStatsCardProps> = ({
         gap: 16,
       }}
     >
-      {/* Restyled Clean Editorial Header (zero overlap) */}
+      {/* Progressive Liquid-Glass Editorial Header */}
       <div
         style={{
           position: "relative",
@@ -75,12 +79,9 @@ export const PlayerStatsCard: React.FC<PlayerStatsCardProps> = ({
           display: "flex",
           flexDirection: "column",
           gap: 10,
-          padding: "18px 26px",
-          background:
-            "linear-gradient(135deg, rgba(22, 12, 16, 0.96) 0%, rgba(12, 14, 22, 0.96) 100%)",
-          borderRadius: 20,
-          border: `3px solid ${COLORS.primary}`,
-          boxShadow: "0 18px 44px rgba(0, 0, 0, 0.72)",
+          padding: "20px 28px",
+          borderRadius: 24,
+          ...LIQUID_GLASS_CARD_STYLE,
           backfaceVisibility: "hidden",
           opacity: interpolate(frame, [0, Math.round(0.14 * fps)], [0, 1], {
             extrapolateLeft: "clamp",
@@ -89,6 +90,7 @@ export const PlayerStatsCard: React.FC<PlayerStatsCardProps> = ({
           transform: `translateY(${interpolate(headerEnter, [0, 1], [-22, 0])}px)`,
         }}
       >
+        <LiquidGlassSheen borderRadius={24} />
         <div
           style={{
             position: "absolute",
@@ -141,18 +143,20 @@ export const PlayerStatsCard: React.FC<PlayerStatsCardProps> = ({
           {roleBadge?.trim() ? (
             <div
               style={{
+                position: "relative",
+                overflow: "hidden",
                 flexShrink: 0,
-                padding: "5px 14px",
+                padding: "6px 16px",
                 borderRadius: 999,
-                backgroundColor: "rgba(218, 41, 28, 0.24)",
-                border: "1.5px solid rgba(255, 212, 59, 0.55)",
+                ...LIQUID_GLASS_PILL_STYLE,
                 fontFamily: FONTS.statistics,
                 fontSize: 20,
                 fontWeight: 800,
-                color: "#FFFFFF",
+                color: COLORS.highlight,
                 letterSpacing: "0.12em",
                 textTransform: "uppercase",
                 whiteSpace: "nowrap",
+                lineHeight: 1,
               }}
             >
               {roleBadge}
@@ -226,20 +230,15 @@ export const PlayerStatsCard: React.FC<PlayerStatsCardProps> = ({
               key={stat.label}
               style={{
                 height: rowHeight,
-                borderRadius: 18,
-                background: stat.highlight
-                  ? "linear-gradient(90deg, rgba(218, 41, 28, 0.24) 0%, rgba(12, 14, 22, 0.94) 65%)"
-                  : "linear-gradient(90deg, rgba(16, 19, 28, 0.95) 0%, rgba(10, 12, 18, 0.92) 100%)",
+                borderRadius: 20,
+                ...LIQUID_GLASS_CARD_STYLE,
                 border: stat.highlight
-                  ? `3px solid ${COLORS.highlight}`
-                  : "3px solid rgba(255,255,255,0.16)",
+                  ? `2.5px solid ${COLORS.highlight}`
+                  : "1.5px solid rgba(255,255,255,0.24)",
                 padding: hasContributors ? "12px 24px" : "16px 26px",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
-                boxShadow: stat.highlight
-                  ? "0 18px 46px rgba(218, 41, 28, 0.34)"
-                  : "0 14px 32px rgba(0, 0, 0, 0.56)",
                 transform: `translateX(${interpolate(pop, [0, 1], [-40, 0])}px)`,
                 position: "relative",
                 overflow: "hidden",
@@ -534,19 +533,19 @@ export const PlayerStatsCard: React.FC<PlayerStatsCardProps> = ({
           return (
             <div
               style={{
+                position: "relative",
+                overflow: "hidden",
                 display: "grid",
                 gridTemplateColumns: "1fr 2px 1fr",
                 alignItems: "stretch",
                 gap: 18,
-                padding: "18px 20px 20px",
-                borderRadius: 20,
-                background:
-                  "linear-gradient(180deg, rgba(16, 19, 28, 0.96) 0%, rgba(10, 12, 18, 0.96) 100%)",
-                border: "2.5px solid rgba(255, 255, 255, 0.16)",
-                boxShadow: "0 14px 32px rgba(0, 0, 0, 0.56)",
+                padding: "20px 20px 22px",
+                borderRadius: 24,
+                ...LIQUID_GLASS_CARD_STYLE,
                 backfaceVisibility: "hidden",
               }}
             >
+              <LiquidGlassSheen borderRadius={24} />
               {/* Home Team Column */}
               <div
                 style={{
@@ -668,42 +667,22 @@ export const PlayerStatsCard: React.FC<PlayerStatsCardProps> = ({
         return (
           <div
             style={{
+              position: "relative",
+              overflow: "hidden",
               display: "grid",
               gridTemplateColumns: `repeat(${contributors.length}, 1fr)`,
               gap: 16,
               padding: "22px 20px 20px",
-              borderRadius: 20,
-              background:
-                "linear-gradient(180deg, rgba(16, 19, 28, 0.96) 0%, rgba(10, 12, 18, 0.96) 100%)",
-              border: "2.5px solid rgba(255, 255, 255, 0.16)",
-              boxShadow: "0 14px 32px rgba(0, 0, 0, 0.56)",
+              borderRadius: 24,
+              ...LIQUID_GLASS_CARD_STYLE,
               backfaceVisibility: "hidden",
             }}
           >
+            <LiquidGlassSheen borderRadius={24} />
             {contributors.map((c, idx) => renderContributorItem(c, idx, false))}
           </div>
         );
       })() : null}
-
-      {sourceCredit?.trim() ? (
-        <div
-          style={{
-            paddingLeft: 6,
-            marginTop: -2,
-            textAlign: "left",
-            fontFamily: FONTS.secondary,
-            fontSize: 18,
-            fontWeight: 600,
-            letterSpacing: "0.04em",
-            color: "rgba(255, 255, 255, 0.68)",
-            textShadow: "0 2px 8px rgba(0, 0, 0, 0.85)",
-          }}
-        >
-          {sourceCredit.trim().toLowerCase().startsWith("source:")
-            ? sourceCredit.trim()
-            : `Source: ${sourceCredit.trim()}`}
-        </div>
-      ) : null}
     </div>
   );
 };

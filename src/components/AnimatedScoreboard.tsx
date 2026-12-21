@@ -3,7 +3,9 @@ import { Img, interpolate, spring, useCurrentFrame, useVideoConfig } from "remot
 import { resolveAsset } from "../lib/assets";
 import { formatCountUpNumber, getCountUpProgress } from "../lib/countUp";
 import { FONTS } from "../lib/fonts";
+import { LIQUID_GLASS_CARD_STYLE, LiquidGlassSheen } from "../lib/liquidGlass";
 import { COLORS } from "../lib/theme";
+import { FotMobStadiumIcon } from "./FotMobContributionBadges";
 
 type TeamBadge = {
   readonly code: string;
@@ -26,29 +28,37 @@ type AnimatedScoreboardProps = {
   readonly pulseAtSec?: number;
 };
 
-const ClubCrestPill: React.FC<{ readonly team: TeamBadge }> = ({ team }) => (
-  <div
-    style={{
-      width: 68,
-      height: 68,
-      borderRadius: 16,
-      background: team.crest
-        ? "rgba(255,255,255,0.08)"
-        : `linear-gradient(145deg, ${team.primaryColor}, ${team.secondaryColor})`,
-      border: "2px solid rgba(255,255,255,0.28)",
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      boxShadow: "0 8px 20px rgba(0,0,0,0.45)",
-      flexShrink: 0,
-    }}
-  >
-    {team.crest ? (
-      <Img
-        src={resolveAsset(team.crest)}
-        style={{ width: 52, height: 52, objectFit: "contain" }}
-      />
-    ) : (
+const ClubCrestIcon: React.FC<{ readonly team: TeamBadge; readonly isAway?: boolean }> = ({
+  team,
+  isAway = false,
+}) =>
+  team.crest ? (
+    <Img
+      src={resolveAsset(team.crest)}
+      style={{
+        width: 68,
+        height: 68,
+        objectFit: "contain",
+        flexShrink: 0,
+        filter: isAway
+          ? "drop-shadow(0 0 4px rgba(255, 255, 255, 0.42)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.65))"
+          : "drop-shadow(0 6px 14px rgba(0, 0, 0, 0.65))",
+      }}
+    />
+  ) : (
+    <div
+      style={{
+        width: 66,
+        height: 66,
+        borderRadius: 16,
+        background: `linear-gradient(145deg, ${team.primaryColor}, ${team.secondaryColor})`,
+        border: "1.5px solid rgba(255,255,255,0.28)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        flexShrink: 0,
+      }}
+    >
       <span
         style={{
           fontFamily: FONTS.statistics,
@@ -60,9 +70,8 @@ const ClubCrestPill: React.FC<{ readonly team: TeamBadge }> = ({ team }) => (
       >
         {team.code}
       </span>
-    )}
-  </div>
-);
+    </div>
+  );
 
 export const AnimatedScoreboard: React.FC<AnimatedScoreboardProps> = ({
   home,
@@ -103,19 +112,18 @@ export const AnimatedScoreboard: React.FC<AnimatedScoreboardProps> = ({
       fps,
       config: { damping: 12, stiffness: 260 },
     });
-    scorePop = 1 + Math.sin(Math.min(1, p) * Math.PI) * 0.16;
+    scorePop = 1 + Math.sin(Math.min(1, p) * Math.PI) * 0.14;
   }
 
   return (
     <div
       style={{
+        position: "relative",
         width: 900,
-        backgroundColor: "rgba(10, 12, 18, 0.90)",
-        borderRadius: 22,
-        border: "1px solid rgba(255, 255, 255, 0.18)",
+        borderRadius: 28,
+        ...LIQUID_GLASS_CARD_STYLE,
         overflow: "hidden",
-        boxShadow:
-          "0 24px 60px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(218, 41, 28, 0.25)",
+        backfaceVisibility: "hidden",
         opacity: interpolate(local, [0, Math.round(0.16 * fps)], [0, 1], {
           extrapolateLeft: "clamp",
           extrapolateRight: "clamp",
@@ -123,14 +131,19 @@ export const AnimatedScoreboard: React.FC<AnimatedScoreboardProps> = ({
         transform: `translateY(${interpolate(enter, [0, 1], [34, 0])}px) scale(${interpolate(enter, [0, 1], [0.95, 1])})`,
       }}
     >
+      <LiquidGlassSheen borderRadius={28} />
+
+      {/* Top Glass Header Strip */}
       <div
         style={{
+          position: "relative",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          padding: "12px 26px",
+          padding: "14px 28px",
           background:
-            "linear-gradient(90deg, #DA291C 0%, #991B1B 60%, #1F2430 100%)",
+            "linear-gradient(90deg, rgba(218, 41, 28, 0.72) 0%, rgba(153, 27, 27, 0.44) 56%, rgba(255, 255, 255, 0.06) 100%)",
+          borderBottom: "1.5px solid rgba(255, 255, 255, 0.18)",
         }}
       >
         <span
@@ -141,6 +154,7 @@ export const AnimatedScoreboard: React.FC<AnimatedScoreboardProps> = ({
             letterSpacing: "0.14em",
             color: "#FFFFFF",
             textTransform: "uppercase",
+            lineHeight: 1,
           }}
         >
           {statusLabel}
@@ -148,12 +162,13 @@ export const AnimatedScoreboard: React.FC<AnimatedScoreboardProps> = ({
         {dateLabel ? (
           <span
             style={{
-              fontFamily: FONTS.secondary,
-              fontSize: 20,
-              fontWeight: 700,
-              letterSpacing: "0.08em",
+              fontFamily: FONTS.statistics,
+              fontSize: 22,
+              fontWeight: 800,
+              letterSpacing: "0.1em",
               color: "rgba(255,255,255,0.92)",
               textTransform: "uppercase",
+              lineHeight: 1,
             }}
           >
             {dateLabel}
@@ -161,26 +176,28 @@ export const AnimatedScoreboard: React.FC<AnimatedScoreboardProps> = ({
         ) : null}
       </div>
 
+      {/* Center Scoreboard Row */}
       <div
         style={{
+          position: "relative",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          padding: "26px 28px",
-          gap: 16,
+          padding: "30px 30px",
+          gap: 18,
         }}
       >
         <div
           style={{ display: "flex", alignItems: "center", gap: 16, flex: 1 }}
         >
-          <ClubCrestPill team={home} />
+          <ClubCrestIcon team={home} />
           <div
             style={{
-              fontFamily: FONTS.statistics,
-              fontSize: 36,
-              fontWeight: 800,
-              color: highlightSide === "home" ? COLORS.highlight : COLORS.text,
-              lineHeight: 1.05,
+              fontFamily: FONTS.headline,
+              fontSize: 40,
+              color: highlightSide === "home" ? COLORS.highlight : "#FFFFFF",
+              letterSpacing: "0.025em",
+              lineHeight: 1.02,
               textTransform: "uppercase",
             }}
           >
@@ -188,26 +205,32 @@ export const AnimatedScoreboard: React.FC<AnimatedScoreboardProps> = ({
           </div>
         </div>
 
+        {/* Crisp Flat Upright Score Pill */}
         <div
           style={{
             display: "flex",
             alignItems: "center",
+            justifyContent: "center",
             gap: 14,
-            padding: "10px 26px",
-            backgroundColor: "rgba(255,255,255,0.07)",
-            borderRadius: 14,
-            border: "1px solid rgba(255,255,255,0.14)",
+            padding: "12px 30px",
+            backgroundColor: COLORS.primary,
+            borderRadius: 999,
+            border: "1.5px solid rgba(255, 255, 255, 0.30)",
+            boxShadow: "none",
             transform: `scale(${scorePop})`,
+            flexShrink: 0,
           }}
         >
           <span
             style={{
               fontFamily: FONTS.statistics,
-              fontSize: 78,
+              fontSize: 72,
               fontWeight: 800,
+              fontStyle: "normal",
               lineHeight: 1,
               fontVariantNumeric: "tabular-nums",
-              color: highlightSide === "home" ? COLORS.highlight : COLORS.text,
+              color: highlightSide === "home" ? COLORS.highlight : "#FFFFFF",
+              textShadow: "none",
             }}
           >
             {animatedHomeScore}
@@ -215,9 +238,10 @@ export const AnimatedScoreboard: React.FC<AnimatedScoreboardProps> = ({
           <span
             style={{
               fontFamily: FONTS.statistics,
-              fontSize: 54,
+              fontSize: 48,
               fontWeight: 700,
-              color: "rgba(255,255,255,0.45)",
+              color: "rgba(255,255,255,0.72)",
+              lineHeight: 1,
             }}
           >
             -
@@ -225,11 +249,13 @@ export const AnimatedScoreboard: React.FC<AnimatedScoreboardProps> = ({
           <span
             style={{
               fontFamily: FONTS.statistics,
-              fontSize: 78,
+              fontSize: 72,
               fontWeight: 800,
+              fontStyle: "normal",
               lineHeight: 1,
               fontVariantNumeric: "tabular-nums",
-              color: highlightSide === "away" ? COLORS.highlight : COLORS.text,
+              color: highlightSide === "away" ? COLORS.highlight : "#FFFFFF",
+              textShadow: "none",
             }}
           >
             {animatedAwayScore}
@@ -247,38 +273,45 @@ export const AnimatedScoreboard: React.FC<AnimatedScoreboardProps> = ({
         >
           <div
             style={{
-              fontFamily: FONTS.statistics,
-              fontSize: 36,
-              fontWeight: 800,
-              color: highlightSide === "away" ? COLORS.highlight : COLORS.text,
-              lineHeight: 1.05,
+              fontFamily: FONTS.headline,
+              fontSize: 40,
+              color: highlightSide === "away" ? COLORS.highlight : "#FFFFFF",
+              letterSpacing: "0.025em",
+              lineHeight: 1.02,
               textAlign: "right",
               textTransform: "uppercase",
             }}
           >
             {away.name}
           </div>
-          <ClubCrestPill team={away} />
+          <ClubCrestIcon team={away} isAway />
         </div>
       </div>
 
+      {/* Bottom Venue Row with FotMob Stadium Icon */}
       {venueLabel ? (
         <div
           style={{
-            padding: "10px 26px 14px",
-            borderTop: "1px solid rgba(255,255,255,0.08)",
+            position: "relative",
+            padding: "13px 28px 16px",
+            borderTop: "1.5px solid rgba(255,255,255,0.14)",
+            backgroundColor: "rgba(8, 10, 18, 0.34)",
             display: "flex",
+            alignItems: "center",
             justifyContent: "center",
+            gap: 12,
           }}
         >
+          <FotMobStadiumIcon size={25} color={COLORS.highlight} />
           <span
             style={{
-              fontFamily: FONTS.secondary,
-              fontSize: 20,
-              fontWeight: 600,
-              letterSpacing: "0.14em",
-              color: COLORS.textMuted,
+              fontFamily: FONTS.statistics,
+              fontSize: 24,
+              fontWeight: 800,
+              letterSpacing: "0.12em",
+              color: "#FFFFFF",
               textTransform: "uppercase",
+              lineHeight: 1,
             }}
           >
             {venueLabel}
