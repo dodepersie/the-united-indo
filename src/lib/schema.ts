@@ -93,6 +93,11 @@ export type IntroConfig = {
   readonly backdropImage?: string;
   readonly heroPhoto: string;
   readonly heroObjectPosition?: string;
+  /** Separate venue/stadium label rendered with FotMobStadiumIcon. */
+  readonly heroStadium?: string;
+  /** Separate match date label rendered with FotMobCalendarIcon. */
+  readonly heroDate?: string;
+  /** Legacy combined caption (e.g. "EMIRATES STADIUM • 20 DESEMBER 2026"); automatically split into stadium + date pills. */
   readonly heroCaption?: string;
   readonly heroCaptionColor?: string;
   /** @deprecated No longer rendered on Intro/Thumbnail (no top-left red badge). */
@@ -105,6 +110,7 @@ export type IntroConfig = {
     readonly logo: string;
     readonly label: string;
   };
+  /** @deprecated No longer rendered on Intro/Thumbnail (keep Intro/Thumbnail focused on hero photo + scoreboard + headline). */
   readonly supportStrip?: readonly IntroSupportItem[];
   readonly matchupPill?: MatchupPillConfig;
   /** @deprecated No longer rendered as a red kicker strip on Intro/Thumbnail. */
@@ -496,6 +502,7 @@ export type EpisodeStatus =
 
 export type PosterConfig = Partial<IntroConfig> & {
   readonly sourceCredit?: string;
+  readonly blurBackdropImage?: string;
 };
 
 export type MasterVideoConfig = {
@@ -511,6 +518,8 @@ export type MasterVideoConfig = {
   readonly durationMs: number;
   readonly showProgressBar?: boolean;
   readonly showCaptions?: boolean;
+  readonly showBrandOverlay?: boolean;
+  readonly showThumbnailFrame0?: boolean;
   readonly showSafeGuides?: boolean;
   readonly defaultBackdrop?: string;
   readonly audio: AudioConfig;

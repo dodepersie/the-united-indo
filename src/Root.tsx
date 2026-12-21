@@ -21,6 +21,9 @@ import {
 import {
   PosterComposition,
 } from "./compositions/PosterComposition";
+import {
+  Thumbnail9x16Composition,
+} from "./compositions/Thumbnail9x16Composition";
 
 const defaultStudioConfig =
   defaultEpisodeTemplate as unknown as MasterVideoConfig;
@@ -82,6 +85,18 @@ export const RemotionRoot: React.FC = () => {
       />
 
       <Still
+        id="Thumbnail9x16"
+        component={Thumbnail9x16Composition}
+        width={SAFE_AREA.width}
+        height={SAFE_AREA.height}
+        defaultProps={{
+          config: defaultStudioConfig,
+          showSafeGuides: false,
+          variant: "thumbnail",
+        }}
+      />
+
+      <Still
         id="InstagramPoster"
         component={PosterComposition}
         width={SAFE_AREA.thumbWidth}
@@ -89,6 +104,18 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{
           config: defaultStudioConfig,
           showSafeGuides: false,
+        }}
+      />
+
+      <Still
+        id="InstagramPoster9x16"
+        component={Thumbnail9x16Composition}
+        width={SAFE_AREA.width}
+        height={SAFE_AREA.height}
+        defaultProps={{
+          config: defaultStudioConfig,
+          showSafeGuides: false,
+          variant: "poster",
         }}
       />
 

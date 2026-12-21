@@ -2,15 +2,22 @@
 
 Dokumen ini mengunci seluruh aturan desain dan teknis **The United Indo** agar setiap video yang dibuat—baik secara manual maupun dengan bantuan AI di PC kantor / PC lain—selalu identik secara kualitas dan identitas visual.
 
-## 1. Canvas & Safe Area (WAJIB)
+## 1. Canvas, Brand Overlay & Safe Area (WAJIB)
 - **Video 9:16:** `1080 × 1920`, FPS `60` (standar cepat) atau `120` (flagship ultra-smooth).
-  - Top 15% (`0..288px`) & Bottom 15% (`1632..1920px`): **DILARANG** menaruh teks, kartu, atau badge! Hanya boleh gradasi backdrop atmosferik (tanpa bar hitam keras).
+  - **Cover Thumbnail di Frame 0 (WAJIB):** Frame `0` video (`from={0}, durationInFrames={1}`, `showThumbnailFrame0 ?? true`) menampilkan langsung komposisi **Thumbnail 9:16 Blur (`Thumbnail9x16Composition`)** tanpa progress bar, tanpa subtitle, dan tanpa duplikasi overlay logo, sehingga frame pertama `video.mp4` otomatis menjadi thumbnail video di Reels/TikTok/Shorts. Mulai frame `1` hingga selesai berjalan normal dengan `CinematicIntro`, progress bar, subtitle, dan Overlay 1 (audio tetap dimulai tepat di frame `0`).
+  - **Overlay Brand Video (WAJIB):** Pasang overlay PNG transparan `public/shared/overlays/video-overlay-9x16.png` (`1080 × 1920`, logo The United Indo di zona aman atas `y=130..228`) di atas frame pemutaran video (`MasterComposition.tsx`).
+  - **Background Dinamis Sesuai Match/Berita (WAJIB):** Jangan menggunakan `shared/backdrops/old-trafford.jpg` secara statis di setiap video. Selalu gunakan background stadion/suasana laga atau konteks berita yang dinamis dan relevan dengan episode (`defaultBackdrop`, `intro.backdropImage`, `poster.backdropImage`, dan `backdrop` per scene).
+  - Top 15% (`0..288px`) & Bottom 15% (`1632..1920px`): **DILARANG** menaruh teks, kartu, atau badge tambahan! Hanya boleh gradasi backdrop atmosferik dan overlay brand resmi (tanpa bar hitam keras).
   - Kolom broadcast utama: `x: 90..990` (lebar `900px`), konten kartu mulai `y: 350px` hingga maksimal `y: 1320px`.
   - Red Progress Bar global: `x: 90`, `y: 294`, lebar `900px`, tinggi `5px`, warna `#DA291C`, selalu `0%` (frame 0) → `100%` (frame akhir).
   - Subtitle CapCut Selected Text: `bottom: 400px`, `maxWidth: 810px` (aman di dalam zona 70% tengah, tidak pernah menabrak kartu maupun safe zone bawah).
-- **Thumbnail 4:5:** `1080 × 1350`.
-  - Top 15% (`0..203px`) & Bottom 15% (`1147..1350px`) **wajib kosong** untuk watermark/branding.
+- **Thumbnail / Poster 4:5:** `1080 × 1350`.
+  - **Overlay Brand Thumbnail (WAJIB):** Pasang overlay PNG transparan `public/shared/overlays/thumbnail-overlay-4x5.png` (`1080 × 1350`, logo The United Indo di zona aman atas `y=58..156`) di atas komposisi `Thumbnail` dan `InstagramPoster`.
+  - Top 15% (`0..203px`, hanya untuk overlay brand + backdrop) & Bottom 15% (`1147..1350px`) **wajib kosong** dari konten kartu/teks lain.
   - Tidak boleh ada subtitle maupun progress bar di Thumbnail.
+- **Thumbnail / Cover 9:16 (`Thumbnail9x16` / `InstagramPoster9x16`):** `1080 × 1920` (WAJIB dihasilkan berdampingan dengan versi 4:5 sekaligus dipasang pada **frame 0 video**).
+  - Menempatkan hasil thumbnail 4:5 (`1080 × 1350`, lengkap dengan overlay brand 4:5) tepat di tengah secara vertikal (`y=285..1635`).
+  - Bagian atas (`285px`, `y=0..285`) dan bawah (`285px`, `y=1635..1920`) diisi background blur dinamis sesuai match/berita yang diambil dari foto utama thumbnail 4:5 (`heroPhoto` atau `poster.blurBackdropImage`, `blur(24px)` + transisi tepi halus) agar selaras antara cover Reels/TikTok 9:16 dan grid profil 4:5.
 
 ## 2. Warna & Tipografi
 - **Primary Crimson:** `#DA291C` (Dark: `#8B110B`)
@@ -41,7 +48,7 @@ Dokumen ini mengunci seluruh aturan desain dan teknis **The United Indo** agar s
 - **Subjek Foto Terlihat Jelas (WAJIB):** Setiap foto (baik foto match maupun potret pemain) wajib menampilkan subjek utama dengan jelas — tajam, resolusi tinggi, tidak buram/terlalu jauh, tidak terhalang objek/pemain lain, dan framing (`objectPosition`) tepat sehingga wajah/kepala subjek tidak terpotong.
 - **Foto Pemain Kit Resmi (WAJIB):** Untuk kartu/potret pemain (spotlight, rating, grid skuad, cedera, intro/outro), wajib gunakan **foto pemain dengan kit resmi dari website resmi klub** (mis. `manutd.com` atau website resmi klub pemain saat ini), **JANGAN gunakan foto aksi di saat pertandingan**.
 - **Foto Dinamis & Tidak Repetitif (WAJIB):** Jangan menggunakan foto Mauricio Pochettino (atau tokoh/manajer/pemain lain) yang itu-itu saja berulang kali di setiap episode atau intro/thumbnail. Selalu gunakan foto yang dinamis, bervariasi, dan sesuai konteks laga/topik terbaru.
-- **Intro & Thumbnail/Poster 4:5:** Berdurasi ~`1.5s` (bisa langsung dipakai ulang sebagai Thumbnail/Poster 4:5). **DILARANG** memasang badge merah di kiri atas (`alertCounter` seperti `"1v19"`, `"18v19"`). **DILARANG** menampilkan badge merah `kicker` (seperti `"PREMIER LEAGUE • MATCH PREVIEW"`). Tampilkan **nama pertandingan (`matchupPill`) berukuran besar tanpa border/kotak pill**. Jika mencantumkan sumber, gunakan `sourceCredit` agar tampil kecil sebagai `"Source: ..."` di bawah dan di luar Card Box.
+- **Intro & Thumbnail/Poster 4:5 / 9:16:** Berdurasi ~`1.5s` (komponen bersama `CinematicIntro.tsx` dipakai untuk Intro video maupun Thumbnail/Poster). **DILARANG** memasang badge merah di kiri atas (`alertCounter`), badge merah `kicker`, maupun kartu strip mini potret (`supportStrip`) di bawah foto utama. Sejajarkan grid kiri dan kanan di bagian atas foto pada ketinggian pill yang sama (`50px`): di kiri, susun **tanggal pertandingan (`FotMobCalendarIcon`) di ATAS nama stadion (`FotMobStadiumIcon`)** dalam pill yang cukup besar, sejajar dengan badge kompetisi di kanan. Tampilkan **matchup (`matchupPill`) di dalam pill badge bergaya scoreboard dengan efek progressive fluid liquid glass**, dengan **skor/`VS` di dalam pill badge tersendiri TANPA italic dan TANPA shadow** (`fontStyle: "normal"`, `boxShadow: "none"`, `textShadow: "none"`). Teks `sourceCredit` (`"Source: ..."`) wajib **rata kiri (`textAlign: "left"`, jangan di tengah)** dengan jarak `margin-top` yang lega (`22px`) tepat di bawah dan di luar Card Box.
 - **Tabel Klasemen (`LeagueTableCard`):** **DILARANG** menaruh deskripsi/`statusTag` di bawah nama tim — tampilkan hanya posisi, logo klub, nama tim, M, GD, dan PTS secara bersih.
 - **Kartu Jadwal (`MatchFixtureCard`):** Tanggal, jam kick-off, dan nama stadion ditampilkan sebagai **list minimalis dengan icon FotMob** (`FotMobCalendarIcon`, `FotMobClockIcon`, `FotMobStadiumIcon`), bukan grid 3 kolom yang kepanjangan/menumpuk.
 - Kartu `PlayerRatingCard` menampilkan logo klub di samping nama pemain (tanpa badge nomor punggung), dengan glow/shadow skor yang halus dan bersih.

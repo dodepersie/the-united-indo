@@ -71,6 +71,36 @@ try {
 
   runRemotionCli(remotionArgs);
 
+  let output9x16Path = null;
+  const skip9x16 = Boolean(flags["4x5-only"] || flags["no-9x16"]);
+  if (!skip9x16) {
+    const comp9x16 =
+      typeof flags["composition-9x16"] === "string" &&
+      flags["composition-9x16"].trim()
+        ? flags["composition-9x16"].trim()
+        : "InstagramPoster9x16";
+    const filename9x16 =
+      typeof flags["filename-9x16"] === "string" &&
+      flags["filename-9x16"].trim()
+        ? flags["filename-9x16"].trim()
+        : filename.replace(/\.png$/i, "") + "-9x16.png";
+    output9x16Path = path.join(target.outputDir, filename9x16);
+
+    console.log(
+      `Rendering paired 9:16 blurred-cover poster for "${validation.paths.id}"`,
+    );
+    console.log(`  Composition : ${comp9x16}`);
+    console.log(`  Output      : ${output9x16Path}`);
+
+    runRemotionCli([
+      "still",
+      comp9x16,
+      output9x16Path,
+      `--props=${tempPropsPath}`,
+      "--image-format=png",
+    ]);
+  }
+
   const creditsPath = path.join(target.outputDir, "credits.txt");
   writeCreditsFromEpisode(
     validation.paths.id,
@@ -79,7 +109,10 @@ try {
     creditsPath,
   );
   console.log(`  Exported    : ${creditsPath}`);
-  console.log(`Poster complete: ${target.outputPath}`);
+  console.log(`Poster 4:5 complete: ${target.outputPath}`);
+  if (output9x16Path) {
+    console.log(`Poster 9:16 complete: ${output9x16Path}`);
+  }
 } catch (err) {
   console.error(
     `[episode:poster] Error: ${err instanceof Error ? err.message : String(err)}`,

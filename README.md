@@ -4,11 +4,12 @@ Studio produksi video vertikal **Remotion + GSAP** untuk **The United Indo**. St
 
 ## Standar Visual dan Teknis
 
-- **Video Utama (`FootballShort`)**: `1080x1920` (9:16), native `120 FPS`, H.264 MP4 (`yuv420p`), audio AAC, `CRF 17`, intermediate frame PNG (`Config.setVideoImageFormat("png")` dan `--image-format=png`).
-- **Thumbnail (`Thumbnail`) & Poster Statis (`InstagramPoster`)**: `1080x1350` (4:5) PNG still terpisah (bukan hasil crop dari 9:16), tanpa progress bar, tanpa subtitle, dan tanpa logo/watermark otomatis.
+- **Video Utama (`FootballShort`)**: `1080x1920` (9:16), native `120 FPS`, H.264 MP4 (`yuv420p`), audio AAC, `CRF 17`, intermediate frame PNG (`Config.setVideoImageFormat("png")` dan `--image-format=png`), dengan **Thumbnail 9:16 Blur terpasang di frame 0** sebagai cover native video, overlay brand resmi `public/shared/overlays/video-overlay-9x16.png` mulai frame 1, dan background dinamis sesuai match/berita.
+- **Thumbnail (`Thumbnail`) & Poster Statis (`InstagramPoster`)**: `1080x1350` (4:5) PNG still terpisah (bukan hasil crop dari 9:16), tanpa progress bar dan tanpa subtitle, dengan overlay brand resmi `public/shared/overlays/thumbnail-overlay-4x5.png`.
+- **Thumbnail / Cover 9:16 (`Thumbnail9x16` & `InstagramPoster9x16`)**: `1080x1920` (9:16) PNG still yang menempatkan thumbnail 4:5 (beserta overlay brand 4:5) tepat di tengah (`y=285..1635`) dengan bagian atas (`285px`) dan bawah (`285px`) di-blur menggunakan foto utama dari thumbnail 4:5.
 - **Safe Area 15% Atas dan Bawah**:
-  - Video 9:16: `288px` atas dan `288px` bawah kosong untuk ruang branding pengguna (hanya backdrop full-bleed yang masuk ke zona ini).
-  - Thumbnail & Poster 4:5: `203px` atas dan `203px` bawah kosong untuk ruang branding pengguna.
+  - Video 9:16: `288px` atas (khusus overlay brand `video-overlay-9x16.png` + backdrop) dan `288px` bawah kosong dari teks/kartu.
+  - Thumbnail & Poster 4:5: `203px` atas (khusus overlay brand `thumbnail-overlay-4x5.png` + backdrop) dan `203px` bawah kosong dari teks/kartu.
 - **Progress Bar Global**: Garis merah `#DA291C`, berjalan linear dari `0%` (frame pertama) hingga `100%` (frame terakhir), tidak pernah reset antar scene.
 - **Subtitle CapCut "Selected Text"**: `Montserrat ExtraBold`, kata yang sedang diucapkan menyala kuning `#FFD43B`, posisi stabil tanpa reflow teks.
 - **Tipografi dan Warna**: `Anton` (headline), `Barlow Condensed` (statistik dan badge), `Montserrat` (subtitle), `Inter` (teks pendukung); palet utama `#DA291C`, `#08090C`, `#FFD43B`.
@@ -299,9 +300,11 @@ npm run cloud:cache-pull -- --id 2026-12-10-preview-mu-vs-arsenal
 
 | Composition ID | Dimensi | Format | Kegunaan |
 | --- | --- | --- | --- |
-| `FootballShort` | `1080x1920` | 120 FPS MP4 | Komposisi utama video 9:16 multi-episode |
-| `Thumbnail` | `1080x1350` | PNG Still | Thumbnail 4:5 khusus |
-| `InstagramPoster` | `1080x1350` | PNG Still | Poster berita Instagram 4:5 (tanpa audio) |
+| `FootballShort` | `1080x1920` | 120 FPS MP4 | Komposisi utama video 9:16 multi-episode (+ overlay brand 9:16) |
+| `Thumbnail` | `1080x1350` | PNG Still | Thumbnail 4:5 khusus (+ overlay brand 4:5) |
+| `Thumbnail9x16` | `1080x1920` | PNG Still | Thumbnail 9:16 (4:5 di tengah + atas & bawah blur dari foto thumbnail 4:5) |
+| `InstagramPoster` | `1080x1350` | PNG Still | Poster berita Instagram 4:5 tanpa audio (+ overlay brand 4:5) |
+| `InstagramPoster9x16` | `1080x1920` | PNG Still | Cover 9:16 poster (4:5 di tengah + atas & bawah blur dari foto poster 4:5) |
 | `TheUnitedIndoMaster` | `1080x1920` | 120 FPS MP4 | ID kompatibilitas lama (menerima props episode dinamis) |
 | `TheUnitedIndoThumbnail` | `1080x1350` | PNG Still | ID thumbnail kompatibilitas lama |
 | `Presets/*` | `1080x1920` | Preview | Preset contoh di Studio (`InjuryUpdate`, `NewsStory`, `PlayerRatings`) |

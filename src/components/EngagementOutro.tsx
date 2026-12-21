@@ -21,7 +21,7 @@ type EngagementOutroProps = {
  */
 export const EngagementOutro: React.FC<EngagementOutroProps> = ({
   config,
-  defaultBackdrop = "images/old-trafford.jpg",
+  defaultBackdrop = "shared/backdrops/old-trafford.jpg",
 }) => {
   const { durationInFrames, fps } = useVideoConfig();
   const durSec = durationInFrames / fps;

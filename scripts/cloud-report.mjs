@@ -18,6 +18,7 @@ try {
   const outDir = paths.outDir;
   const videoPath = path.join(outDir, "video.mp4");
   const posterPath = path.join(outDir, "poster.png");
+  const poster9x16Path = path.join(outDir, "poster-9x16.png");
   const srtPath = path.join(outDir, "captions.srt");
   const creditsPath = path.join(outDir, "credits.txt");
 
@@ -46,10 +47,21 @@ try {
   const posterSize = fs.existsSync(posterPath)
     ? fs.statSync(posterPath).size
     : null;
+  const poster9x16Dims = fs.existsSync(poster9x16Path)
+    ? readPngDimensions(poster9x16Path)
+    : null;
+  const poster9x16Size = fs.existsSync(poster9x16Path)
+    ? fs.statSync(poster9x16Path).size
+    : null;
 
   if (!videoOnly && posterDims && (posterDims.width !== 1080 || posterDims.height !== 1350)) {
     throw new Error(
       `Poster dimensions mismatch: expected 1080x1350, got ${posterDims.width}x${posterDims.height}`,
+    );
+  }
+  if (!videoOnly && poster9x16Dims && (poster9x16Dims.width !== 1080 || poster9x16Dims.height !== 1920)) {
+    throw new Error(
+      `Poster 9:16 dimensions mismatch: expected 1080x1920, got ${poster9x16Dims.width}x${poster9x16Dims.height}`,
     );
   }
 
@@ -97,6 +109,14 @@ try {
             height: posterDims?.height ?? null,
           }
         : null,
+      poster9x16: fs.existsSync(poster9x16Path)
+        ? {
+            file: "poster-9x16.png",
+            sizeBytes: poster9x16Size,
+            width: poster9x16Dims?.width ?? null,
+            height: poster9x16Dims?.height ?? null,
+          }
+        : null,
       captionsSrt: fs.existsSync(srtPath),
       creditsTxt: fs.existsSync(creditsPath),
     },
@@ -122,6 +142,11 @@ try {
     );
   } else {
     console.log("  Poster   : skipped (--video-only)");
+  }
+  if (report.outputs.poster9x16) {
+    console.log(
+      `  Cover9:16: ${report.outputs.poster9x16.width}x${report.outputs.poster9x16.height} PNG, ${formatBytes(poster9x16Size)}`,
+    );
   }
 
   const summaryPath = process.env.GITHUB_STEP_SUMMARY;

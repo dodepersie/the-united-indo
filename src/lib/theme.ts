@@ -54,8 +54,15 @@ export const SAFE_AREA = {
   // 4:5 Thumbnail Still (1080 x 1350)
   thumbWidth: 1080,
   thumbHeight: 1350,
-  thumbTopReservedPx: 203, // 15% top strictly reserved for user branding
-  thumbBottomReservedPx: 203, // 15% bottom strictly reserved for user branding
+  thumbTopReservedPx: 203, // 15% top strictly reserved for brand overlay
+  thumbBottomReservedPx: 203, // 15% bottom strictly reserved for branding
+  // 9:16 Extended Thumbnail Still (1080 x 1920 with centered 4:5 card + blurred top/bottom)
+  thumb9x16OffsetY: 285, // (1920 - 1350) / 2
+} as const;
+
+export const BRAND_OVERLAYS = {
+  video9x16: "shared/overlays/video-overlay-9x16.png",
+  thumbnail4x5: "shared/overlays/thumbnail-overlay-4x5.png",
 } as const;
 
 export const DEPTH_LAYERS = {

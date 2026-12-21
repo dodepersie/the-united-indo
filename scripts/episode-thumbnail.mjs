@@ -69,7 +69,37 @@ try {
   );
 
   runRemotionCli(remotionArgs);
-  console.log(`Thumbnail complete: ${target.outputPath}`);
+  console.log(`Thumbnail 4:5 complete: ${target.outputPath}`);
+
+  const skip9x16 = Boolean(flags["4x5-only"] || flags["no-9x16"]);
+  if (!skip9x16) {
+    const comp9x16 =
+      typeof flags["composition-9x16"] === "string" &&
+      flags["composition-9x16"].trim()
+        ? flags["composition-9x16"].trim()
+        : "Thumbnail9x16";
+    const filename9x16 =
+      typeof flags["filename-9x16"] === "string" &&
+      flags["filename-9x16"].trim()
+        ? flags["filename-9x16"].trim()
+        : filename.replace(/\.png$/i, "") + "-9x16.png";
+    const output9x16Path = path.join(target.outputDir, filename9x16);
+
+    console.log(
+      `Rendering paired 9:16 blurred-cover thumbnail for "${validation.paths.id}"`,
+    );
+    console.log(`  Composition : ${comp9x16}`);
+    console.log(`  Output      : ${output9x16Path}`);
+
+    runRemotionCli([
+      "still",
+      comp9x16,
+      output9x16Path,
+      `--props=${tempPropsPath}`,
+      "--image-format=png",
+    ]);
+    console.log(`Thumbnail 9:16 complete: ${output9x16Path}`);
+  }
 } catch (err) {
   console.error(
     `[episode:thumbnail] Error: ${err instanceof Error ? err.message : String(err)}`,

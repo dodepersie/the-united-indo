@@ -119,6 +119,17 @@ try {
     flags["poster-filename"].trim()
       ? flags["poster-filename"].trim()
       : "poster.png";
+  const poster9x16CompositionId =
+    typeof flags["poster-9x16-composition"] === "string" &&
+    flags["poster-9x16-composition"].trim()
+      ? flags["poster-9x16-composition"].trim()
+      : "InstagramPoster9x16";
+  const poster9x16Filename =
+    typeof flags["poster-9x16-filename"] === "string" &&
+    flags["poster-9x16-filename"].trim()
+      ? flags["poster-9x16-filename"].trim()
+      : posterFilename.replace(/\.png$/i, "") + "-9x16.png";
+  const skip9x16Poster = Boolean(flags["4x5-only"] || flags["no-9x16"]);
 
   const crf =
     typeof flags.crf === "string" && flags.crf.trim() ? flags.crf.trim() : "17";
@@ -155,7 +166,7 @@ try {
     preferredDurationSec,
   });
 
-  // Helper: render or reuse 4:5 poster with change detection
+  // Helper: render or reuse 4:5 poster + paired 9:16 blurred-extension thumbnail with change detection
   const ensurePoster = (outputDir, isRevision, revisionLabel) => {
     const candidatePosterPath = resolveWithin(outputDir, posterFilename);
     let posterTarget = {
@@ -174,14 +185,15 @@ try {
 
     fs.mkdirSync(plan.cachePaths.posterDir, { recursive: true });
     let posterSha = plan.poster.fileSha256;
+    let posterPropsPath = null;
 
     if (plan.poster.cacheHit && renderMode !== "FULL") {
       fs.copyFileSync(plan.poster.filePath, posterTarget.outputPath);
       console.log(
-        `  Poster      : REUSED cached 4:5 PNG (${path.basename(plan.poster.filePath)}) -> ${posterTarget.outputPath}`,
+        `  Poster 4:5  : REUSED cached 4:5 PNG (${path.basename(plan.poster.filePath)}) -> ${posterTarget.outputPath}`,
       );
     } else {
-      const posterPropsPath = writeTempProps(`poster-${episodeId}`, {
+      posterPropsPath = writeTempProps(`poster-${episodeId}`, {
         episodeId,
         config: configToRender,
         showSafeGuides,
@@ -198,17 +210,64 @@ try {
       posterSha = sha256File(plan.poster.filePath);
       fs.copyFileSync(plan.poster.filePath, posterTarget.outputPath);
       console.log(
-        `  Poster      : RENDERED 4:5 PNG -> ${posterTarget.outputPath}`,
+        `  Poster 4:5  : RENDERED 4:5 PNG -> ${posterTarget.outputPath}`,
       );
+    }
+
+    let poster9x16OutputPath = null;
+    let poster9x16CacheEntry = null;
+    if (!skip9x16Poster) {
+      poster9x16OutputPath = resolveWithin(
+        posterTarget.outputDir,
+        poster9x16Filename,
+      );
+      let poster9x16Sha = plan.poster9x16.fileSha256;
+      if (plan.poster9x16.cacheHit && renderMode !== "FULL") {
+        fs.copyFileSync(plan.poster9x16.filePath, poster9x16OutputPath);
+        console.log(
+          `  Poster 9:16 : REUSED cached 9:16 PNG (${path.basename(plan.poster9x16.filePath)}) -> ${poster9x16OutputPath}`,
+        );
+      } else {
+        if (!posterPropsPath) {
+          posterPropsPath = writeTempProps(`poster-${episodeId}`, {
+            episodeId,
+            config: configToRender,
+            showSafeGuides,
+          });
+        }
+        const poster9x16Args = [
+          "still",
+          poster9x16CompositionId,
+          plan.poster9x16.filePath,
+          `--props=${posterPropsPath}`,
+          "--image-format=png",
+        ];
+        console.log(
+          `Rendering paired 9:16 blurred-cover thumbnail for "${episodeId}"...`,
+        );
+        runRemotionCli(poster9x16Args);
+        poster9x16Sha = sha256File(plan.poster9x16.filePath);
+        fs.copyFileSync(plan.poster9x16.filePath, poster9x16OutputPath);
+        console.log(
+          `  Poster 9:16 : RENDERED 9:16 PNG -> ${poster9x16OutputPath}`,
+        );
+      }
+      poster9x16CacheEntry = {
+        cacheKey: plan.poster9x16.cacheKey,
+        file: plan.poster9x16.fileRel,
+        fileSha256: poster9x16Sha,
+      };
     }
 
     return {
       outputPath: posterTarget.outputPath,
+      output9x16Path: poster9x16OutputPath,
       cacheEntry: {
         cacheKey: plan.poster.cacheKey,
         file: plan.poster.fileRel,
         fileSha256: posterSha,
       },
+      cacheEntry9x16: poster9x16CacheEntry,
     };
   };
 
@@ -237,6 +296,9 @@ try {
       creditsPath,
     );
     console.log(`Poster-only render complete: ${posterRes.outputPath}`);
+    if (posterRes.output9x16Path) {
+      console.log(`Poster 9:16 complete: ${posterRes.output9x16Path}`);
+    }
     process.exit(0);
   }
 
@@ -357,13 +419,13 @@ try {
 
     runRemotionCli(remotionArgs);
 
-    let posterPath = null;
+    let posterRes = null;
     if (!videoOnly) {
-      posterPath = ensurePoster(
+      posterRes = ensurePoster(
         target.outputDir,
         target.isRevision,
         target.revisionLabel,
-      ).outputPath;
+      );
     }
 
     const srtPath = path.join(target.outputDir, "captions.srt");
@@ -379,7 +441,8 @@ try {
     );
     console.log(`  Exported    : ${creditsPath}`);
     console.log(`Render complete: ${target.outputPath}`);
-    if (posterPath) console.log(`Poster complete: ${posterPath}`);
+    if (posterRes?.outputPath) console.log(`Poster 4:5 complete: ${posterRes.outputPath}`);
+    if (posterRes?.output9x16Path) console.log(`Poster 9:16 complete: ${posterRes.output9x16Path}`);
     process.exit(0);
   }
 
@@ -637,6 +700,7 @@ try {
     segments: manifestSegments,
     audio: manifestAudio,
     poster: posterResult ? posterResult.cacheEntry : null,
+    poster9x16: posterResult ? posterResult.cacheEntry9x16 : null,
   };
   const manifestPath = saveRenderManifest(episodeId, updatedManifest);
 
@@ -646,6 +710,9 @@ try {
     videoPath: path.relative(validation.paths.outDir, target.outputPath),
     posterPath: posterResult
       ? path.relative(validation.paths.outDir, posterResult.outputPath)
+      : null,
+    poster9x16Path: posterResult?.output9x16Path
+      ? path.relative(validation.paths.outDir, posterResult.output9x16Path)
       : null,
     assemblyMethod: assembly.method,
     reusedSegments: effectiveReusedSegments.length,
@@ -658,7 +725,10 @@ try {
   console.log(`  Revision Log: ${latestPath}`);
   console.log(`Render complete: ${target.outputPath}`);
   if (posterResult) {
-    console.log(`Poster complete: ${posterResult.outputPath}`);
+    console.log(`Poster 4:5 complete: ${posterResult.outputPath}`);
+    if (posterResult.output9x16Path) {
+      console.log(`Poster 9:16 complete: ${posterResult.output9x16Path}`);
+    }
   }
 } catch (err) {
   console.error(

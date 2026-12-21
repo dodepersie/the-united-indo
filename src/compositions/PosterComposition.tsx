@@ -1,10 +1,10 @@
 import React from "react";
-import { AbsoluteFill } from "remotion";
+import { AbsoluteFill, Img } from "remotion";
 import { CinematicIntro } from "../components/CinematicIntro";
 import { SafeAreaGuides } from "../components/SafeAreaGuides";
-import { FONTS } from "../lib/fonts";
+import { resolveAsset } from "../lib/assets";
 import type { IntroConfig, MasterVideoConfig } from "../lib/schema";
-import { COLORS, SAFE_AREA } from "../lib/theme";
+import { BRAND_OVERLAYS } from "../lib/theme";
 
 export type PosterCompositionProps = {
   readonly episodeId?: string;
@@ -17,6 +17,7 @@ export type PosterCompositionProps = {
  * - Requires no narration audio.
  * - Strictly preserves 15% top (203px) & 15% bottom (203px) branding safe zones.
  * - Uses `config.poster` overrides merged on top of `config.intro` when provided.
+ * - `sourceCredit` is rendered left-aligned below the Card Box by `CinematicIntro`.
  */
 export const PosterComposition: React.FC<PosterCompositionProps> = ({
   config,
@@ -27,37 +28,31 @@ export const PosterComposition: React.FC<PosterCompositionProps> = ({
     ...(config.poster ?? {}),
   };
 
-  const sourceCredit = config.poster?.sourceCredit;
-
   return (
     <AbsoluteFill>
       <CinematicIntro
         config={posterConfig}
         defaultBackdrop={
-          config.defaultBackdrop ?? "shared/backdrops/old-trafford.jpg"
+          config.defaultBackdrop ??
+          posterConfig.backdropImage ??
+          posterConfig.heroPhoto ??
+          "shared/backdrops/old-trafford.jpg"
         }
         mode="thumbnail"
       />
 
-      {sourceCredit ? (
-        <div
+      {(config.showBrandOverlay ?? true) ? (
+        <Img
+          src={resolveAsset(BRAND_OVERLAYS.thumbnail4x5)}
           style={{
             position: "absolute",
-            left: 60,
-            right: 60,
-            top: SAFE_AREA.thumbHeight - SAFE_AREA.thumbBottomReservedPx - 30,
-            textAlign: "right",
-            fontFamily: FONTS.secondary,
-            fontSize: 15,
-            fontWeight: 600,
-            letterSpacing: "0.06em",
-            color: COLORS.textMuted,
-            textShadow: "0 2px 8px rgba(0, 0, 0, 0.9)",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            objectFit: "fill",
             pointerEvents: "none",
           }}
-        >
-          {sourceCredit}
-        </div>
+        />
       ) : null}
 
       {showSafeGuides ? <SafeAreaGuides mode="thumbnail" /> : null}

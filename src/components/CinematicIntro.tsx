@@ -5,9 +5,49 @@ import { resolveAsset } from "../lib/assets";
 import { FONTS } from "../lib/fonts";
 import type { IntroConfig } from "../lib/schema";
 import { COLORS, DEPTH_LAYERS, SAFE_AREA } from "../lib/theme";
+import {
+  FotMobCalendarIcon,
+  FotMobStadiumIcon,
+} from "./FotMobContributionBadges";
 import { ensureGsapRegistered, GSAP_EASES } from "./GSAPMotionProvider";
 
 ensureGsapRegistered();
+
+const parseHeroVenueAndDate = (cfg: IntroConfig) => {
+  let stadium = cfg.heroStadium?.trim() || "";
+  let date = cfg.heroDate?.trim() || "";
+  let fallbackLabel = "";
+
+  if (!stadium && !date && cfg.heroCaption?.trim()) {
+    const parts = cfg.heroCaption
+      .split(/\s*(?:•|\||·|—|–)\s*/)
+      .map((p) => p.trim())
+      .filter(Boolean);
+    if (parts.length >= 2) {
+      stadium = parts[0];
+      date = parts.slice(1).join(" • ");
+    } else if (parts.length === 1) {
+      const single = parts[0];
+      if (
+        /\d{4}|\b(jan|feb|mar|apr|mei|may|jun|jul|agu|aug|sep|okt|oct|nov|des|dec)\b/i.test(
+          single,
+        )
+      ) {
+        date = single;
+      } else if (
+        /stadium|trafford|park|arena|bridge|anfield|etihad|emirates|ground|field|lane|villa/i.test(
+          single,
+        )
+      ) {
+        stadium = single;
+      } else {
+        fallbackLabel = single;
+      }
+    }
+  }
+
+  return { stadium, date, fallbackLabel };
+};
 
 type CinematicIntroProps = {
   readonly config: IntroConfig;
@@ -22,9 +62,14 @@ type CinematicIntroProps = {
  */
 export const CinematicIntro: React.FC<CinematicIntroProps> = ({
   config,
-  defaultBackdrop = "images/old-trafford.jpg",
+  defaultBackdrop,
   mode = "video",
 }) => {
+  const resolvedBackdrop =
+    config.backdropImage ??
+    defaultBackdrop ??
+    config.heroPhoto ??
+    "shared/backdrops/old-trafford.jpg";
   const isThumb = mode === "thumbnail";
   const { durationInFrames, fps } = useVideoConfig();
   const durSec = Math.max(1.2, durationInFrames / fps);
@@ -109,28 +154,22 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
     { dependencies: [isThumb, durSec] },
   );
 
-  const hasSupportStrip = Boolean(
-    config.supportStrip && config.supportStrip.length > 0,
-  );
+  const { stadium: heroStadium, date: heroDate, fallbackLabel: heroFallback } =
+    parseHeroVenueAndDate(config);
   const hasSourceCredit = Boolean(config.sourceCredit?.trim());
   const cardTop = isThumb ? 204 : SAFE_AREA.cardStartY;
   const cardLeft = isThumb ? 60 : SAFE_AREA.columnLeftPx;
   const cardWidth = isThumb ? 960 : SAFE_AREA.columnWidthPx;
   const cardHeight = isThumb
     ? hasSourceCredit
-      ? 908
+      ? 898
       : 942
-    : 970;
-  const heroPhotoHeight = hasSupportStrip
-    ? isThumb
-      ? 400
-      : 426
-    : isThumb
-      ? hasSourceCredit
-        ? 486
-        : 510
-      : 530;
-  const supportStripHeight = isThumb ? 112 : 116;
+    : 960;
+  const heroPhotoHeight = isThumb
+    ? hasSourceCredit
+      ? 484
+      : 516
+    : 526;
 
   return (
     <AbsoluteFill
@@ -141,10 +180,10 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
         perspective: `${DEPTH_LAYERS.perspectivePx}px`,
       }}
     >
-      {/* Layer 1: Full-bleed dark Old Trafford / atmospheric stadium backdrop */}
+      {/* Layer 1: Full-bleed dynamic match/news atmospheric backdrop */}
       <AbsoluteFill data-intro-bg style={{ willChange: "transform" }}>
         <Img
-          src={resolveAsset(config.backdropImage ?? defaultBackdrop)}
+          src={resolveAsset(resolvedBackdrop)}
           style={{
             width: "100%",
             height: "100%",
@@ -212,197 +251,197 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
             }}
           />
 
-          {/* Optional Top-Right Competition Badge */}
-          {config.competitionBadge ? (
+          {/* Aligned Top Header Grid: Left (Date stacked above Stadium) & Right (Competition Badge) */}
+          {(heroStadium || heroDate || heroFallback || config.competitionBadge) ? (
             <div
-              data-intro-support
               style={{
                 position: "absolute",
-                top: 18,
-                right: 18,
-                padding: "8px 14px",
-                borderRadius: 14,
-                backgroundColor: "rgba(10, 12, 22, 0.84)",
-                border: "1px solid rgba(255, 255, 255, 0.24)",
+                top: 20,
+                left: 20,
+                right: 20,
                 display: "flex",
-                alignItems: "center",
-                gap: 10,
-                boxShadow: "0 12px 28px rgba(0, 0, 0, 0.72)",
+                flexDirection: "row",
+                justifyContent: "space-between",
+                alignItems: "flex-start",
+                gap: 14,
+                pointerEvents: "none",
               }}
             >
-              <Img
-                src={resolveAsset(config.competitionBadge.logo)}
-                style={{ width: 34, height: 34, objectFit: "contain" }}
-              />
-              <span
+              {/* Left Grid: Date Pill on top, Stadium Pill below */}
+              <div
+                data-intro-support
                 style={{
-                  fontFamily: FONTS.statistics,
-                  fontSize: 20,
-                  fontWeight: 800,
-                  letterSpacing: "0.12em",
-                  color: "#FFFFFF",
-                  textTransform: "uppercase",
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "flex-start",
+                  gap: 10,
                 }}
               >
-                {config.competitionBadge.label}
-              </span>
-            </div>
-          ) : null}
+                {heroDate ? (
+                  <div
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 10,
+                      height: 50,
+                      padding: "0 18px",
+                      borderRadius: 14,
+                      backgroundColor: "rgba(10, 12, 22, 0.80)",
+                      backdropFilter: "blur(14px)",
+                      WebkitBackdropFilter: "blur(14px)",
+                      border: "1.5px solid rgba(255, 255, 255, 0.24)",
+                      boxShadow: "0 10px 26px rgba(0, 0, 0, 0.65)",
+                      boxSizing: "border-box",
+                    }}
+                  >
+                    <FotMobCalendarIcon
+                      size={23}
+                      color={config.heroCaptionColor ?? COLORS.highlight}
+                    />
+                    <span
+                      style={{
+                        fontFamily: FONTS.statistics,
+                        fontSize: 23,
+                        fontWeight: 800,
+                        letterSpacing: "0.09em",
+                        color: COLORS.text,
+                        textTransform: "uppercase",
+                        lineHeight: 1,
+                      }}
+                    >
+                      {heroDate}
+                    </span>
+                  </div>
+                ) : null}
 
-          {/* Optional Top-Left Photo Caption Pill (stadium & match date) */}
-          {config.heroCaption ? (
-            <div
-              style={{
-                position: "absolute",
-                top: 18,
-                left: 18,
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 8,
-                padding: "8px 14px",
-                borderRadius: 14,
-                backgroundColor: "rgba(10, 12, 22, 0.84)",
-                border: "1px solid rgba(255, 255, 255, 0.24)",
-                boxShadow: "0 12px 28px rgba(0, 0, 0, 0.72)",
-              }}
-            >
-              <span
-                style={{
-                  width: 8,
-                  height: 8,
-                  borderRadius: "50%",
-                  backgroundColor: config.heroCaptionColor ?? COLORS.doubtful,
-                }}
-              />
-              <span
-                style={{
-                  fontFamily: FONTS.statistics,
-                  fontSize: 19,
-                  fontWeight: 800,
-                  letterSpacing: "0.1em",
-                  color: COLORS.text,
-                  textTransform: "uppercase",
-                }}
-              >
-                {config.heroCaption}
-              </span>
+                {heroStadium ? (
+                  <div
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 10,
+                      height: 50,
+                      padding: "0 18px",
+                      borderRadius: 14,
+                      backgroundColor: "rgba(10, 12, 22, 0.80)",
+                      backdropFilter: "blur(14px)",
+                      WebkitBackdropFilter: "blur(14px)",
+                      border: "1.5px solid rgba(255, 255, 255, 0.24)",
+                      boxShadow: "0 10px 26px rgba(0, 0, 0, 0.65)",
+                      boxSizing: "border-box",
+                    }}
+                  >
+                    <FotMobStadiumIcon
+                      size={24}
+                      color={config.heroCaptionColor ?? COLORS.highlight}
+                    />
+                    <span
+                      style={{
+                        fontFamily: FONTS.statistics,
+                        fontSize: 23,
+                        fontWeight: 800,
+                        letterSpacing: "0.09em",
+                        color: COLORS.text,
+                        textTransform: "uppercase",
+                        lineHeight: 1,
+                      }}
+                    >
+                      {heroStadium}
+                    </span>
+                  </div>
+                ) : null}
+
+                {!heroStadium && !heroDate && heroFallback ? (
+                  <div
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 10,
+                      height: 50,
+                      padding: "0 18px",
+                      borderRadius: 14,
+                      backgroundColor: "rgba(10, 12, 22, 0.80)",
+                      backdropFilter: "blur(14px)",
+                      WebkitBackdropFilter: "blur(14px)",
+                      border: "1.5px solid rgba(255, 255, 255, 0.24)",
+                      boxShadow: "0 10px 26px rgba(0, 0, 0, 0.65)",
+                      boxSizing: "border-box",
+                    }}
+                  >
+                    <span
+                      style={{
+                        width: 9,
+                        height: 9,
+                        borderRadius: "50%",
+                        backgroundColor:
+                          config.heroCaptionColor ?? COLORS.doubtful,
+                      }}
+                    />
+                    <span
+                      style={{
+                        fontFamily: FONTS.statistics,
+                        fontSize: 23,
+                        fontWeight: 800,
+                        letterSpacing: "0.09em",
+                        color: COLORS.text,
+                        textTransform: "uppercase",
+                        lineHeight: 1,
+                      }}
+                    >
+                      {heroFallback}
+                    </span>
+                  </div>
+                ) : null}
+              </div>
+
+              {/* Right Grid: Competition Badge aligned flush with Top-Left Date Pill */}
+              {config.competitionBadge ? (
+                <div
+                  data-intro-support
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 10,
+                    height: 50,
+                    padding: "0 18px",
+                    borderRadius: 14,
+                    backgroundColor: "rgba(10, 12, 22, 0.80)",
+                    backdropFilter: "blur(14px)",
+                    WebkitBackdropFilter: "blur(14px)",
+                    border: "1.5px solid rgba(255, 255, 255, 0.24)",
+                    boxShadow: "0 10px 26px rgba(0, 0, 0, 0.65)",
+                    boxSizing: "border-box",
+                    flexShrink: 0,
+                  }}
+                >
+                  <Img
+                    src={resolveAsset(config.competitionBadge.logo)}
+                    style={{ width: 32, height: 32, objectFit: "contain" }}
+                  />
+                  <span
+                    style={{
+                      fontFamily: FONTS.statistics,
+                      fontSize: 23,
+                      fontWeight: 800,
+                      letterSpacing: "0.1em",
+                      color: "#FFFFFF",
+                      textTransform: "uppercase",
+                      lineHeight: 1,
+                    }}
+                  >
+                    {config.competitionBadge.label}
+                  </span>
+                </div>
+              ) : null}
             </div>
           ) : null}
         </div>
 
-        {/* Optional Twin Horizontal Supporting Strip */}
-        {hasSupportStrip && config.supportStrip ? (
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: `repeat(${config.supportStrip.length}, 1fr)`,
-              gap: 12,
-              padding: "10px 18px 8px",
-              height: supportStripHeight,
-              boxSizing: "border-box",
-              backgroundColor: "#0A0B10",
-              flexShrink: 0,
-            }}
-          >
-            {config.supportStrip.map((p) => {
-              const accent = p.accentColor ?? COLORS.doubtful;
-              return (
-                <div
-                  key={p.name}
-                  data-intro-support
-                  style={{
-                    position: "relative",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 14,
-                    padding: "8px 14px 8px 18px",
-                    borderRadius: 16,
-                    backgroundColor: "rgba(255, 255, 255, 0.05)",
-                    border: `2.5px solid ${accent}99`,
-                    overflow: "hidden",
-                  }}
-                >
-                  <div
-                    style={{
-                      position: "absolute",
-                      left: 0,
-                      top: 0,
-                      bottom: 0,
-                      width: 6,
-                      backgroundColor: accent,
-                    }}
-                  />
-                  <div
-                    style={{
-                      width: 72,
-                      height: 78,
-                      borderRadius: 12,
-                      overflow: "hidden",
-                      border: `1.5px solid ${accent}`,
-                      flexShrink: 0,
-                    }}
-                  >
-                    <Img
-                      src={resolveAsset(p.photo)}
-                      style={{
-                        width: "100%",
-                        height: "100%",
-                        objectFit: "cover",
-                        objectPosition: p.objectPosition ?? "50% 14%",
-                      }}
-                    />
-                  </div>
-                  <div
-                    style={{ display: "flex", flexDirection: "column", gap: 2 }}
-                  >
-                    <span
-                      style={{
-                        fontFamily: FONTS.statistics,
-                        fontSize: 16,
-                        fontWeight: 800,
-                        letterSpacing: "0.14em",
-                        color: accent,
-                        textTransform: "uppercase",
-                      }}
-                    >
-                      {p.tag}
-                    </span>
-                    <span
-                      style={{
-                        fontFamily: FONTS.headline,
-                        fontSize: 30,
-                        color: "#FFFFFF",
-                        lineHeight: 1.0,
-                        letterSpacing: "0.02em",
-                        textTransform: "uppercase",
-                      }}
-                    >
-                      {p.name}
-                    </span>
-                    <span
-                      style={{
-                        fontFamily: FONTS.secondary,
-                        fontSize: 14,
-                        fontWeight: 600,
-                        color: COLORS.textMuted,
-                        letterSpacing: "0.04em",
-                        textTransform: "uppercase",
-                      }}
-                    >
-                      {p.note}
-                    </span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        ) : null}
-
-        {/* Lower Editorial Headline Stack */}
+        {/* Lower Editorial Headline Stack (supportStrip intentionally omitted) */}
         <div
           style={{
             flex: 1,
-            padding: isThumb ? "10px 24px 20px" : "12px 24px 22px",
+            padding: isThumb ? "14px 24px 22px" : "16px 24px 24px",
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
@@ -413,7 +452,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
               "linear-gradient(180deg, #0A0B10 0%, rgba(16, 10, 14, 0.99) 100%)",
           }}
         >
-          {/* Large Borderless Matchup Title */}
+          {/* Progressive Fluid Liquid Glass Scoreboard Pill + Flat Non-Italic Score Pill */}
           {config.matchupPill ? (() => {
             const sep = config.matchupPill.separator ?? "VS";
             const totalChars =
@@ -423,77 +462,172 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
             const matchupFontSize =
               totalChars > 26
                 ? isThumb
-                  ? 44
-                  : 42
+                  ? 34
+                  : 32
                 : totalChars > 20
                   ? isThumb
-                    ? 50
-                    : 48
+                    ? 40
+                    : 38
                   : isThumb
-                    ? 58
-                    : 56;
-            const crestSize = totalChars > 24 ? 50 : 58;
+                    ? 44
+                    : 42;
+            const crestSize = totalChars > 24 ? 42 : 48;
 
             return (
               <div
                 data-intro-headline
                 style={{
+                  position: "relative",
                   display: "inline-flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  gap: 18,
-                  marginBottom: 14,
+                  marginBottom: 18,
+                  maxWidth: "100%",
                 }}
               >
-                <Img
-                  src={resolveAsset(config.matchupPill.homeCrest)}
+                {/* Soft progressive ambient light behind pill so liquid glass refracts fluidly */}
+                <div
                   style={{
-                    width: crestSize,
-                    height: crestSize,
-                    objectFit: "contain",
-                    filter: "drop-shadow(0 6px 14px rgba(0, 0, 0, 0.78))",
+                    position: "absolute",
+                    inset: "-10px 18px",
+                    borderRadius: 999,
+                    background:
+                      "radial-gradient(ellipse at 25% 50%, rgba(218, 41, 28, 0.26) 0%, rgba(255, 255, 255, 0.08) 50%, rgba(218, 41, 28, 0.22) 100%)",
+                    filter: "blur(18px)",
+                    pointerEvents: "none",
                   }}
                 />
-                <span
+
+                {/* Outer Progressive Fluid Liquid Glass Pill */}
+                <div
                   style={{
+                    position: "relative",
                     display: "inline-flex",
                     alignItems: "center",
+                    justifyContent: "center",
                     gap: 14,
-                    fontFamily: FONTS.headline,
-                    fontSize: matchupFontSize,
-                    lineHeight: 1,
-                    letterSpacing: "0.03em",
-                    color: "#FFFFFF",
-                    textTransform: "uppercase",
-                    textShadow: "0 10px 28px rgba(0, 0, 0, 0.94)",
+                    padding: isThumb ? "11px 24px" : "11px 22px",
+                    borderRadius: 999,
+                    overflow: "hidden",
+                    background:
+                      "linear-gradient(135deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0.07) 36%, rgba(16, 20, 32, 0.42) 66%, rgba(255, 255, 255, 0.14) 100%)",
+                    backdropFilter: "blur(26px) saturate(190%) brightness(1.08)",
+                    WebkitBackdropFilter:
+                      "blur(26px) saturate(190%) brightness(1.08)",
+                    border: "1.5px solid rgba(255, 255, 255, 0.34)",
+                    boxShadow:
+                      "inset 0 1.5px 1px rgba(255, 255, 255, 0.50), inset 0 -1.5px 2px rgba(255, 255, 255, 0.14), inset 0 0 24px rgba(255, 255, 255, 0.07), 0 14px 36px rgba(0, 0, 0, 0.55)",
+                    maxWidth: "100%",
                   }}
                 >
-                  <span>{config.matchupPill.homeName}</span>
+                  {/* Progressive fluid specular glass highlight across top arc */}
+                  <div
+                    style={{
+                      position: "absolute",
+                      top: 0,
+                      left: "4%",
+                      right: "4%",
+                      height: "52%",
+                      borderRadius: "999px 999px 48% 48%",
+                      background:
+                        "linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.05) 55%, rgba(255, 255, 255, 0) 100%)",
+                      pointerEvents: "none",
+                    }}
+                  />
+
+                  {/* Subtle progressive fluid refraction sheen sweep */}
+                  <div
+                    style={{
+                      position: "absolute",
+                      inset: 0,
+                      borderRadius: 999,
+                      background:
+                        "linear-gradient(105deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.09) 28%, rgba(255,255,255,0) 52%, rgba(218,41,28,0.10) 78%, rgba(255,255,255,0.08) 100%)",
+                      pointerEvents: "none",
+                    }}
+                  />
+
+                  <Img
+                    src={resolveAsset(config.matchupPill.homeCrest)}
+                    style={{
+                      position: "relative",
+                      width: crestSize,
+                      height: crestSize,
+                      objectFit: "contain",
+                      flexShrink: 0,
+                      filter: "drop-shadow(0 4px 10px rgba(0, 0, 0, 0.65))",
+                    }}
+                  />
                   <span
                     style={{
-                      color: COLORS.highlight,
-                      fontSize: Math.round(matchupFontSize * 0.88),
-                      fontStyle: "italic",
+                      position: "relative",
+                      fontFamily: FONTS.headline,
+                      fontSize: matchupFontSize,
                       lineHeight: 1,
-                      letterSpacing: "0.04em",
-                      textShadow:
-                        "0 8px 24px rgba(0, 0, 0, 0.95), 0 0 22px rgba(255, 212, 59, 0.32)",
+                      letterSpacing: "0.03em",
+                      color: "#FFFFFF",
+                      textTransform: "uppercase",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    {config.matchupPill.homeName}
+                  </span>
+
+                  {/* Inner Upright Scoreboard Score / VS Pill Badge (NO italic, NO shadow) */}
+                  <span
+                    style={{
+                      position: "relative",
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      padding: "6px 18px",
+                      borderRadius: 999,
+                      backgroundColor: COLORS.primary,
+                      border: "1.5px solid rgba(255, 255, 255, 0.28)",
+                      boxShadow: "none",
+                      fontFamily: FONTS.statistics,
+                      fontSize: Math.round(matchupFontSize * 0.94),
+                      fontWeight: 800,
+                      fontStyle: "normal",
+                      fontVariantNumeric: "tabular-nums",
+                      lineHeight: 1,
+                      letterSpacing: "0.06em",
+                      color: "#FFFFFF",
+                      whiteSpace: "nowrap",
+                      flexShrink: 0,
+                      textShadow: "none",
                     }}
                   >
                     {sep}
                   </span>
-                  <span>{config.matchupPill.awayName}</span>
-                </span>
-                <Img
-                  src={resolveAsset(config.matchupPill.awayCrest)}
-                  style={{
-                    width: crestSize,
-                    height: crestSize,
-                    objectFit: "contain",
-                    filter:
-                      "drop-shadow(0 0 4px rgba(255, 255, 255, 0.45)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.78))",
-                  }}
-                />
+
+                  <span
+                    style={{
+                      position: "relative",
+                      fontFamily: FONTS.headline,
+                      fontSize: matchupFontSize,
+                      lineHeight: 1,
+                      letterSpacing: "0.03em",
+                      color: "#FFFFFF",
+                      textTransform: "uppercase",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    {config.matchupPill.awayName}
+                  </span>
+                  <Img
+                    src={resolveAsset(config.matchupPill.awayCrest)}
+                    style={{
+                      position: "relative",
+                      width: crestSize,
+                      height: crestSize,
+                      objectFit: "contain",
+                      flexShrink: 0,
+                      filter:
+                        "drop-shadow(0 0 4px rgba(255, 255, 255, 0.42)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.65))",
+                    }}
+                  />
+                </div>
               </div>
             );
           })() : null}
@@ -580,15 +714,16 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
         />
       </div>
 
-      {/* Optional Source Attribution strictly outside & below Card Box */}
+      {/* Optional Source Attribution strictly outside, below Card Box, ALWAYS left-aligned with clean top margin */}
       {hasSourceCredit ? (
         <div
           style={{
             position: "absolute",
-            top: cardTop + cardHeight + 12,
+            top: cardTop + cardHeight + 22,
             left: cardLeft,
             width: cardWidth,
-            textAlign: "center",
+            textAlign: "left",
+            paddingLeft: 4,
             fontFamily: FONTS.secondary,
             fontSize: 18,
             fontWeight: 600,

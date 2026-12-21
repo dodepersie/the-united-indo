@@ -145,6 +145,9 @@ export function computeGlobalDependencies({
     path.join(PROJECT_ROOT, "remotion.config.ts"),
     path.join(PROJECT_ROOT, "src", "Root.tsx"),
     path.join(PROJECT_ROOT, "src", "MasterComposition.tsx"),
+    path.join(PROJECT_ROOT, "src", "ThumbnailComposition.tsx"),
+    path.join(PROJECT_ROOT, "src", "compositions", "PosterComposition.tsx"),
+    path.join(PROJECT_ROOT, "src", "compositions", "Thumbnail9x16Composition.tsx"),
     path.join(PROJECT_ROOT, "src", "scenes", "SceneRenderer.tsx"),
     ...listFilesSorted(path.join(PROJECT_ROOT, "src", "components"), [".ts", ".tsx"]),
     ...listFilesSorted(path.join(PROJECT_ROOT, "src", "lib"), [".ts", ".tsx"]),
@@ -156,6 +159,9 @@ export function computeGlobalDependencies({
   );
   const sharedFonts = listFilesSorted(
     path.join(PROJECT_ROOT, "public", "shared", "fonts"),
+  );
+  const sharedOverlays = listFilesSorted(
+    path.join(PROJECT_ROOT, "public", "shared", "overlays"),
   );
 
   const payload = {
@@ -175,6 +181,8 @@ export function computeGlobalDependencies({
     globalFlags: {
       showProgressBar: config.showProgressBar ?? true,
       showCaptions: config.showCaptions ?? true,
+      showBrandOverlay: config.showBrandOverlay ?? true,
+      showThumbnailFrame0: config.showThumbnailFrame0 ?? true,
       showSafeGuides: Boolean(showSafeGuides),
     },
     defaultBackdrop: hashLocalPublicAsset(
@@ -184,6 +192,7 @@ export function computeGlobalDependencies({
     runtime: getRuntimeVersions(),
     visualSources: hashProjectFileList(visualSources),
     sharedFonts: hashProjectFileList(sharedFonts),
+    sharedOverlays: hashProjectFileList(sharedOverlays),
   };
 
   return {
@@ -398,6 +407,21 @@ export function computeSegmentHash(
           assets: collectVisualAssetsFromCard(config.intro, assetMemo),
         }
       : null,
+    frame0Cover:
+      segment.startFrame === 0
+        ? {
+            showThumbnailFrame0: config.showThumbnailFrame0 ?? true,
+            poster: config.poster ?? null,
+            blurBackdropAsset: hashLocalPublicAsset(
+              config.poster?.blurBackdropImage,
+              assetMemo,
+            ),
+            assets: collectVisualAssetsFromCard(
+              { ...(config.intro ?? {}), ...(config.poster ?? {}) },
+              assetMemo,
+            ),
+          }
+        : null,
     scenes: segment.contributingScenes.map((sc) => ({
       config: stripAudioFieldsFromScene(sc),
       assets: collectVisualAssetsFromScene(sc, assetMemo),
@@ -479,6 +503,8 @@ export function computePosterDependencies({
 }) {
   const posterSources = [
     path.join(PROJECT_ROOT, "src", "compositions", "PosterComposition.tsx"),
+    path.join(PROJECT_ROOT, "src", "compositions", "Thumbnail9x16Composition.tsx"),
+    path.join(PROJECT_ROOT, "src", "ThumbnailComposition.tsx"),
     path.join(PROJECT_ROOT, "src", "components", "CinematicIntro.tsx"),
     path.join(PROJECT_ROOT, "src", "components", "SafeAreaGuides.tsx"),
     path.join(PROJECT_ROOT, "src", "lib", "theme.ts"),
@@ -495,8 +521,14 @@ export function computePosterDependencies({
     schemaVersion: INCREMENTAL_SCHEMA_VERSION,
     width: 1080,
     height: 1350,
+    extended9x16: { width: 1080, height: 1920 },
     format: "png",
+    showBrandOverlay: config.showBrandOverlay ?? true,
     showSafeGuides: Boolean(showSafeGuides),
+    brandOverlay4x5: hashLocalPublicAsset(
+      "shared/overlays/thumbnail-overlay-4x5.png",
+      assetMemo,
+    ),
     defaultBackdrop: hashLocalPublicAsset(
       config.defaultBackdrop ?? "shared/backdrops/old-trafford.jpg",
       assetMemo,
@@ -645,6 +677,13 @@ export function validateCachedPoster(absPath, expectedSha) {
   return Boolean(dims && dims.width === 1080 && dims.height === 1350);
 }
 
+export function validateCachedPoster9x16(absPath, expectedSha) {
+  if (!absPath || !fs.existsSync(absPath)) return false;
+  if (expectedSha && sha256File(absPath) !== expectedSha) return false;
+  const dims = readPngDimensions(absPath);
+  return Boolean(dims && dims.width === 1080 && dims.height === 1920);
+}
+
 /**
  * Compares current episode dependencies against previous render-manifest.json
  * to build an exact incremental render plan.
@@ -772,7 +811,7 @@ export function buildIncrementalPlan({
     }
   }
 
-  // Poster cache check
+  // Poster cache check (4:5 + paired 9:16 blurred-extension cover)
   const posterFileName = `poster-${posterDeps.hash.slice(0, 12)}.png`;
   const posterFilePath = resolveWithin(cachePaths.posterDir, posterFileName);
   let posterCacheHit = false;
@@ -788,6 +827,30 @@ export function buildIncrementalPlan({
       validateCachedPoster(prevPosterAbs, prev.manifest.poster.fileSha256)
     ) {
       posterCacheHit = true;
+    }
+  }
+
+  const poster9x16FileName = `poster-9x16-${posterDeps.hash.slice(0, 12)}.png`;
+  const poster9x16FilePath = resolveWithin(
+    cachePaths.posterDir,
+    poster9x16FileName,
+  );
+  let poster9x16CacheHit = false;
+  if (
+    prev.manifest?.poster9x16?.cacheKey === posterDeps.hash &&
+    prev.manifest?.poster9x16?.file
+  ) {
+    const prevPoster9x16Abs = resolveWithin(
+      cachePaths.cacheDir,
+      prev.manifest.poster9x16.file,
+    );
+    if (
+      validateCachedPoster9x16(
+        prevPoster9x16Abs,
+        prev.manifest.poster9x16.fileSha256,
+      )
+    ) {
+      poster9x16CacheHit = true;
     }
   }
 
@@ -831,6 +894,19 @@ export function buildIncrementalPlan({
         ? resolveWithin(cachePaths.cacheDir, prev.manifest.poster.file)
         : posterFilePath,
       fileSha256: posterCacheHit ? prev.manifest.poster.fileSha256 : null,
+    },
+    poster9x16: {
+      cacheKey: posterDeps.hash,
+      cacheHit: poster9x16CacheHit,
+      fileRel: toPosixPath(
+        path.relative(cachePaths.cacheDir, poster9x16FilePath),
+      ),
+      filePath: poster9x16CacheHit
+        ? resolveWithin(cachePaths.cacheDir, prev.manifest.poster9x16.file)
+        : poster9x16FilePath,
+      fileSha256: poster9x16CacheHit
+        ? prev.manifest.poster9x16.fileSha256
+        : null,
     },
   };
 }
