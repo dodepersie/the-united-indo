@@ -681,6 +681,7 @@ const MatchFixtureView: React.FC<{ readonly scene: MatchFixtureScene }> = ({
         dateIndonesia={scene.dateIndonesia}
         kickoffWib={scene.kickoffWib}
         venue={scene.venue}
+        secondaryFixture={scene.secondaryFixture}
       />
 
       {scene.bottomQuestion ? (

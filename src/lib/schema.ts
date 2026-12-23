@@ -407,6 +407,16 @@ export type TacticalPitchScene = BaseSceneConfig & {
   readonly markers: readonly TacticalMarker[];
 };
 
+export type SecondaryFixtureConfig = {
+  readonly homeName: string;
+  readonly homeCrest: string;
+  readonly awayName: string;
+  readonly awayCrest: string;
+  readonly dateIndonesia: string;
+  readonly kickoffWib: string;
+  readonly venue?: string;
+};
+
 export type MatchFixtureScene = BaseSceneConfig & {
   readonly type: "match-fixture";
   readonly headerBadge?: string;
@@ -420,6 +430,7 @@ export type MatchFixtureScene = BaseSceneConfig & {
   readonly dateIndonesia: string;
   readonly kickoffWib: string;
   readonly venue: string;
+  readonly secondaryFixture?: SecondaryFixtureConfig;
   readonly bottomQuestion?: string;
 };
 

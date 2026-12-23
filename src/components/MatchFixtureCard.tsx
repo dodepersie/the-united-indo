@@ -3,6 +3,12 @@ import { useGsapTimeline } from "@remotion/gsap";
 import { Img } from "remotion";
 import { resolveAsset } from "../lib/assets";
 import { FONTS } from "../lib/fonts";
+import {
+  LIQUID_GLASS_CARD_STYLE,
+  LIQUID_GLASS_PILL_STYLE,
+  LiquidGlassSheen,
+} from "../lib/liquidGlass";
+import type { SecondaryFixtureConfig } from "../lib/schema";
 import { COLORS, DEPTH_LAYERS } from "../lib/theme";
 import {
   FotMobCalendarIcon,
@@ -24,7 +30,219 @@ type MatchFixtureCardProps = {
   readonly dateIndonesia: string;
   readonly kickoffWib: string;
   readonly venue: string;
+  readonly secondaryFixture?: SecondaryFixtureConfig;
 };
+
+type CompactFixtureRowProps = {
+  readonly homeName: string;
+  readonly homeCrest: string;
+  readonly awayName: string;
+  readonly awayCrest: string;
+  readonly dateIndonesia: string;
+  readonly kickoffWib: string;
+  readonly rowIndex: number;
+};
+
+const CompactFixtureRow: React.FC<CompactFixtureRowProps> = ({
+  homeName,
+  homeCrest,
+  awayName,
+  awayCrest,
+  dateIndonesia,
+  kickoffWib,
+  rowIndex,
+}) => (
+  <div
+    data-fx-row={rowIndex}
+    style={{
+      padding: "24px 30px 22px",
+      display: "flex",
+      flexDirection: "column",
+      gap: 16,
+      position: "relative",
+      willChange: "transform, opacity",
+    }}
+  >
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        gap: 16,
+      }}
+    >
+      {/* Home team */}
+      <div
+        style={{
+          flex: 1,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          gap: 10,
+        }}
+      >
+        <div
+          style={{
+            width: 112,
+            height: 112,
+            borderRadius: 24,
+            background:
+              "radial-gradient(circle at 50% 45%, rgba(218, 41, 28, 0.24) 0%, rgba(255, 255, 255, 0.04) 75%)",
+            border: "2px solid rgba(218, 41, 28, 0.72)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            boxShadow: "0 12px 28px rgba(218, 41, 28, 0.28)",
+          }}
+        >
+          <Img
+            src={resolveAsset(homeCrest)}
+            style={{
+              width: 84,
+              height: 84,
+              objectFit: "contain",
+              filter: "drop-shadow(0 6px 14px rgba(0, 0, 0, 0.72))",
+            }}
+          />
+        </div>
+        <div
+          style={{
+            fontFamily: FONTS.headline,
+            fontSize: 34,
+            letterSpacing: "0.025em",
+            color: COLORS.text,
+            textAlign: "center",
+            lineHeight: 1.02,
+            textTransform: "uppercase",
+          }}
+        >
+          {homeName}
+        </div>
+      </div>
+
+      {/* Compact upright VS pill */}
+      <div
+        style={{
+          flexShrink: 0,
+          padding: "10px 24px",
+          borderRadius: 14,
+          backgroundColor: COLORS.primary,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <span
+          style={{
+            fontFamily: FONTS.headline,
+            fontSize: 38,
+            fontStyle: "normal",
+            letterSpacing: "0.04em",
+            color: "#FFFFFF",
+            lineHeight: 1,
+            textShadow: "none",
+          }}
+        >
+          VS
+        </span>
+      </div>
+
+      {/* Away team */}
+      <div
+        style={{
+          flex: 1,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          gap: 10,
+        }}
+      >
+        <div
+          style={{
+            width: 112,
+            height: 112,
+            borderRadius: 24,
+            background:
+              "radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.14) 0%, rgba(29, 78, 216, 0.14) 55%, rgba(255, 255, 255, 0.03) 100%)",
+            border: "2px solid rgba(255, 255, 255, 0.28)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            boxShadow: "0 12px 28px rgba(0, 0, 0, 0.52)",
+          }}
+        >
+          <Img
+            src={resolveAsset(awayCrest)}
+            style={{
+              width: 84,
+              height: 84,
+              objectFit: "contain",
+              filter:
+                "drop-shadow(0 0 6px rgba(255, 255, 255, 0.55)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.72))",
+            }}
+          />
+        </div>
+        <div
+          style={{
+            fontFamily: FONTS.headline,
+            fontSize: 34,
+            letterSpacing: "0.025em",
+            color: COLORS.text,
+            textAlign: "center",
+            lineHeight: 1.02,
+            textTransform: "uppercase",
+          }}
+        >
+          {awayName}
+        </div>
+      </div>
+    </div>
+
+    {/* Compact single-line Date + Kick-off strip */}
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 24,
+        padding: "10px 20px",
+        borderRadius: 14,
+        backgroundColor: "rgba(8, 10, 16, 0.62)",
+        border: "1px solid rgba(255, 255, 255, 0.12)",
+      }}
+    >
+      <div style={{ display: "inline-flex", alignItems: "center", gap: 9 }}>
+        <FotMobCalendarIcon size={20} color="rgba(255, 255, 255, 0.78)" />
+        <span
+          style={{
+            fontFamily: FONTS.secondary,
+            fontSize: 21,
+            fontWeight: 600,
+            color: "#FFFFFF",
+            letterSpacing: "0.02em",
+          }}
+        >
+          {dateIndonesia}
+        </span>
+      </div>
+      <span style={{ color: "rgba(255,255,255,0.35)", fontSize: 18 }}>•</span>
+      <div style={{ display: "inline-flex", alignItems: "center", gap: 9 }}>
+        <FotMobClockIcon size={20} color={COLORS.highlight} />
+        <span
+          style={{
+            fontFamily: FONTS.secondary,
+            fontSize: 21,
+            fontWeight: 700,
+            color: COLORS.highlight,
+            letterSpacing: "0.02em",
+          }}
+        >
+          {kickoffWib}
+        </span>
+      </div>
+    </div>
+  </div>
+);
 
 export const MatchFixtureCard: React.FC<MatchFixtureCardProps> = ({
   competition,
@@ -37,72 +255,223 @@ export const MatchFixtureCard: React.FC<MatchFixtureCardProps> = ({
   dateIndonesia,
   kickoffWib,
   venue,
+  secondaryFixture,
 }) => {
-  const scope = useGsapTimeline<HTMLDivElement>(({ timeline, selector }) => {
-    timeline
-      .fromTo(
+  const isDual = Boolean(secondaryFixture);
+
+  const scope = useGsapTimeline<HTMLDivElement>(
+    ({ timeline, selector }) => {
+      timeline.fromTo(
         selector("[data-fx-panel]"),
-        { opacity: 0, y: 44, rotationX: -12, scale: 0.94 },
+        { opacity: 0, y: 36, scale: 0.95 },
         {
           opacity: 1,
           y: 0,
-          rotationX: 0,
           scale: 1,
-          duration: 0.5,
+          duration: 0.44,
           ease: GSAP_EASES.editorialSnap,
         },
         0,
-      )
-      .fromTo(
-        selector("[data-fx-home]"),
-        { opacity: 0, x: -90, scale: 0.84 },
-        {
-          opacity: 1,
-          x: 0,
-          scale: 1,
-          duration: 0.48,
-          ease: GSAP_EASES.slamImpact,
-        },
-        0.16,
-      )
-      .fromTo(
-        selector("[data-fx-away]"),
-        { opacity: 0, x: 90, scale: 0.84 },
-        {
-          opacity: 1,
-          x: 0,
-          scale: 1,
-          duration: 0.48,
-          ease: GSAP_EASES.slamImpact,
-        },
-        0.16,
-      )
-      .fromTo(
-        selector("[data-fx-vs]"),
-        { opacity: 0, scale: 0.35, rotation: -18 },
-        {
-          opacity: 1,
-          scale: 1,
-          rotation: 0,
-          duration: 0.42,
-          ease: GSAP_EASES.slamImpact,
-        },
-        0.24,
-      )
-      .fromTo(
-        selector("[data-fx-meta]"),
-        { opacity: 0, y: 20 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.34,
-          stagger: 0.1,
-          ease: GSAP_EASES.editorialSnap,
-        },
-        0.42,
       );
-  });
 
+      if (isDual) {
+        timeline.fromTo(
+          selector("[data-fx-row]"),
+          { opacity: 0, y: 22 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.4,
+            stagger: 0.16,
+            ease: GSAP_EASES.editorialSnap,
+          },
+          0.14,
+        );
+        return;
+      }
+
+      timeline
+        .fromTo(
+          selector("[data-fx-home]"),
+          { opacity: 0, x: -90, scale: 0.84 },
+          {
+            opacity: 1,
+            x: 0,
+            scale: 1,
+            duration: 0.48,
+            ease: GSAP_EASES.slamImpact,
+          },
+          0.16,
+        )
+        .fromTo(
+          selector("[data-fx-away]"),
+          { opacity: 0, x: 90, scale: 0.84 },
+          {
+            opacity: 1,
+            x: 0,
+            scale: 1,
+            duration: 0.48,
+            ease: GSAP_EASES.slamImpact,
+          },
+          0.16,
+        )
+        .fromTo(
+          selector("[data-fx-vs]"),
+          { opacity: 0, scale: 0.35, rotation: -18 },
+          {
+            opacity: 1,
+            scale: 1,
+            rotation: 0,
+            duration: 0.42,
+            ease: GSAP_EASES.slamImpact,
+          },
+          0.24,
+        )
+        .fromTo(
+          selector("[data-fx-meta]"),
+          { opacity: 0, y: 20 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.34,
+            stagger: 0.1,
+            ease: GSAP_EASES.editorialSnap,
+          },
+          0.42,
+        );
+    },
+    { dependencies: [isDual] },
+  );
+
+  // =========================================================================
+  // COMPACT DUAL-FIXTURE MODE (e.g., 2 upcoming home fixtures at Old Trafford)
+  // =========================================================================
+  if (secondaryFixture) {
+    return (
+      <div
+        ref={scope}
+        style={{
+          width: 900,
+          perspective: `${DEPTH_LAYERS.perspectivePx}px`,
+        }}
+      >
+        <div
+          data-fx-panel
+          style={{
+            position: "relative",
+            width: 900,
+            borderRadius: 28,
+            overflow: "hidden",
+            ...LIQUID_GLASS_CARD_STYLE,
+            backfaceVisibility: "hidden",
+            willChange: "transform, opacity",
+          }}
+        >
+          <LiquidGlassSheen borderRadius={28} />
+
+          {/* Compact Header: Competition + Shared Venue */}
+          <div
+            style={{
+              position: "relative",
+              padding: "16px 28px",
+              background:
+                "linear-gradient(125deg, rgba(218, 41, 28, 0.72) 0%, rgba(120, 18, 22, 0.56) 54%, rgba(18, 24, 46, 0.52) 100%)",
+              borderBottom: "1px solid rgba(255, 255, 255, 0.18)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+              <Img
+                src={resolveAsset(competitionLogo)}
+                style={{
+                  width: 38,
+                  height: 38,
+                  objectFit: "contain",
+                  filter: "drop-shadow(0 0 8px rgba(255, 255, 255, 0.45))",
+                }}
+              />
+              <span
+                style={{
+                  fontFamily: FONTS.statistics,
+                  fontSize: 28,
+                  fontWeight: 800,
+                  letterSpacing: "0.14em",
+                  color: "#FFFFFF",
+                  textTransform: "uppercase",
+                }}
+              >
+                {competition}
+              </span>
+            </div>
+
+            <div
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 8,
+                padding: "7px 18px",
+                borderRadius: 999,
+                ...LIQUID_GLASS_PILL_STYLE,
+              }}
+            >
+              <FotMobStadiumIcon size={20} color={COLORS.highlight} />
+              <span
+                style={{
+                  fontFamily: FONTS.statistics,
+                  fontSize: 22,
+                  fontWeight: 800,
+                  letterSpacing: "0.10em",
+                  color: "#FFFFFF",
+                  textTransform: "uppercase",
+                  lineHeight: 1,
+                }}
+              >
+                {venue}
+              </span>
+            </div>
+          </div>
+
+          {/* Fixture 1 */}
+          <CompactFixtureRow
+            homeName={homeName}
+            homeCrest={homeCrest}
+            awayName={awayName}
+            awayCrest={awayCrest}
+            dateIndonesia={dateIndonesia}
+            kickoffWib={kickoffWib}
+            rowIndex={0}
+          />
+
+          {/* Subtle glass divider */}
+          <div
+            style={{
+              height: 1.5,
+              margin: "0 28px",
+              background:
+                "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.22) 20%, rgba(255,255,255,0.22) 80%, transparent 100%)",
+            }}
+          />
+
+          {/* Fixture 2 */}
+          <CompactFixtureRow
+            homeName={secondaryFixture.homeName}
+            homeCrest={secondaryFixture.homeCrest}
+            awayName={secondaryFixture.awayName}
+            awayCrest={secondaryFixture.awayCrest}
+            dateIndonesia={secondaryFixture.dateIndonesia}
+            kickoffWib={secondaryFixture.kickoffWib}
+            rowIndex={1}
+          />
+        </div>
+      </div>
+    );
+  }
+
+  // =========================================================================
+  // CLASSIC SINGLE-FIXTURE MODE (100% PRESERVED)
+  // =========================================================================
   return (
     <div
       ref={scope}
