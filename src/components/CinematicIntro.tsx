@@ -715,32 +715,9 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
         />
       </div>
 
-      {/* Source Attribution: below Card Box on static 4:5 & 9:16 thumbnails; bottom-left of video screen once video starts */}
-      {hasSourceCredit ? (
-        isThumb ? (
-          <div
-            style={{
-              position: "absolute",
-              top: cardTop + cardHeight + 22,
-              left: cardLeft,
-              width: cardWidth,
-              textAlign: "left",
-              paddingLeft: 4,
-              fontFamily: FONTS.secondary,
-              fontSize: 18,
-              fontWeight: 600,
-              letterSpacing: "0.04em",
-              color: "rgba(255, 255, 255, 0.68)",
-              textShadow: "0 2px 8px rgba(0, 0, 0, 0.85)",
-            }}
-          >
-            {config.sourceCredit!.trim().toLowerCase().startsWith("source:")
-              ? config.sourceCredit!.trim()
-              : `Source: ${config.sourceCredit!.trim()}`}
-          </div>
-        ) : (
-          <VideoScreenSourceCredit sourceCredit={config.sourceCredit} />
-        )
+      {/* Source Attribution: NEVER rendered on 4:5 / 9:16 thumbnails or Frame-0 cover; bottom-left of video screen once playback starts */}
+      {hasSourceCredit && !isThumb ? (
+        <VideoScreenSourceCredit sourceCredit={config.sourceCredit} />
       ) : null}
 
       {/* Smooth atmospheric gradient into top & bottom 15% reserved branding areas */}
