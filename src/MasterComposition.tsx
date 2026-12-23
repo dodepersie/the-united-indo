@@ -127,10 +127,11 @@ export const MasterComposition: React.FC<MasterCompositionProps> = ({
           visible={!isFrame0Cover && (config.showProgressBar ?? true)}
         />
 
-        {/* Global Burned-in CapCut Selected Text Subtitles (hidden on Frame 0 cover) */}
+        {/* Global Burned-in CapCut Selected Text / Conversational Dialogue Subtitles (hidden on Frame 0 cover) */}
         <SelectedTextCaptions
           groups={config.captions ?? []}
           visible={!isFrame0Cover && (config.showCaptions ?? true)}
+          dialogueConfig={config.captionDialogue}
         />
 
         {/* Official The United Indo 9:16 Video Brand Overlay (Frame 1..end; Frame 0 uses 4:5 Overlay 2 inside cover) */}

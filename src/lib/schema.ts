@@ -35,6 +35,8 @@ export type PhotoGrade =
   | "hopeful-green"
   | "ucl-night";
 
+export type CaptionSpeakerId = "A" | "B";
+
 export type CaptionWord = {
   readonly word: string;
   readonly startMs: number;
@@ -46,7 +48,22 @@ export type CaptionGroup = {
   readonly text: string;
   readonly startMs: number;
   readonly endMs: number;
+  readonly speaker?: CaptionSpeakerId;
   readonly words: readonly CaptionWord[];
+};
+
+export type DialogueSpeakerStyle = {
+  readonly label?: string;
+  readonly accentColor?: string;
+  readonly highlightColor?: string;
+  readonly align?: "left" | "right";
+};
+
+export type CaptionDialogueConfig = {
+  readonly enabled: boolean;
+  readonly showSpeakerLabel?: boolean;
+  readonly showPreviousLine?: boolean;
+  readonly speakers?: Partial<Record<CaptionSpeakerId, DialogueSpeakerStyle>>;
 };
 
 export type SilenceSpan = {
@@ -535,6 +552,7 @@ export type MasterVideoConfig = {
   readonly outroStartMs: number;
   readonly outro: OutroConfig;
   readonly goalEffects?: readonly GoalEffectCue[];
+  readonly captionDialogue?: CaptionDialogueConfig;
   readonly captions?: readonly CaptionGroup[];
   readonly silences?: readonly SilenceSpan[];
 };
