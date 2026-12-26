@@ -101,7 +101,7 @@ const CompactFixtureRow: React.FC<CompactFixtureRowProps> = ({
               width: 84,
               height: 84,
               objectFit: "contain",
-              filter: "drop-shadow(0 6px 14px rgba(0, 0, 0, 0.72))",
+              filter: "none",
             }}
           />
         </div>
@@ -177,8 +177,7 @@ const CompactFixtureRow: React.FC<CompactFixtureRowProps> = ({
               width: 84,
               height: 84,
               objectFit: "contain",
-              filter:
-                "drop-shadow(0 0 6px rgba(255, 255, 255, 0.55)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.72))",
+              filter: "none",
             }}
           />
         </div>
@@ -470,7 +469,7 @@ export const MatchFixtureCard: React.FC<MatchFixtureCardProps> = ({
   }
 
   // =========================================================================
-  // CLASSIC SINGLE-FIXTURE MODE (100% PRESERVED)
+  // CLASSIC SINGLE-FIXTURE MODE (RESTYLED PROGRESSIVE LIQUID-GLASS, ZERO CREST SHADOW)
   // =========================================================================
   return (
     <div
@@ -483,44 +482,61 @@ export const MatchFixtureCard: React.FC<MatchFixtureCardProps> = ({
       <div
         data-fx-panel
         style={{
+          position: "relative",
           width: 900,
-          borderRadius: 30,
-          background:
-            "linear-gradient(155deg, rgba(11, 18, 38, 0.95) 0%, rgba(10, 12, 20, 0.97) 54%, rgba(36, 10, 14, 0.95) 100%)",
-          border: "3px solid rgba(255, 255, 255, 0.24)",
-          boxShadow:
-            "0 34px 92px rgba(0, 0, 0, 0.90), 0 0 48px rgba(29, 78, 216, 0.32)",
-          backfaceVisibility: "hidden",
+          borderRadius: 28,
           overflow: "hidden",
+          ...LIQUID_GLASS_CARD_STYLE,
+          border: "2px solid rgba(255, 255, 255, 0.24)",
+          backfaceVisibility: "hidden",
+          WebkitBackfaceVisibility: "hidden",
           willChange: "transform, opacity",
         }}
       >
+        <LiquidGlassSheen borderRadius={28} />
+
+        {/* Sleek Crimson-to-Obsidian Progressive Liquid-Glass Header */}
         <div
           style={{
-            padding: "18px 28px",
+            position: "relative",
+            padding: "20px 28px",
             background:
-              "linear-gradient(90deg, #1E3A8A 0%, #312E81 48%, #DA291C 100%)",
+              "linear-gradient(125deg, rgba(218, 41, 28, 0.78) 0%, rgba(130, 18, 20, 0.60) 56%, rgba(16, 20, 32, 0.48) 100%)",
+            borderBottom: "1.5px solid rgba(255, 255, 255, 0.20)",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-            <Img
-              src={resolveAsset(competitionLogo)}
+            <div
               style={{
-                width: 44,
-                height: 44,
-                objectFit: "contain",
-                filter: "drop-shadow(0 0 10px rgba(255, 255, 255, 0.45))",
+                width: 48,
+                height: 48,
+                borderRadius: 14,
+                backgroundColor: "rgba(10, 12, 22, 0.65)",
+                border: "1.5px solid rgba(255, 255, 255, 0.26)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                padding: 7,
               }}
-            />
+            >
+              <Img
+                src={resolveAsset(competitionLogo)}
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "contain",
+                }}
+              />
+            </div>
             <span
               style={{
                 fontFamily: FONTS.statistics,
                 fontSize: 30,
                 fontWeight: 800,
-                letterSpacing: "0.18em",
+                letterSpacing: "0.15em",
                 color: "#FFFFFF",
                 textTransform: "uppercase",
               }}
@@ -528,31 +544,45 @@ export const MatchFixtureCard: React.FC<MatchFixtureCardProps> = ({
               {competition}
             </span>
           </div>
-          <span
+
+          <div
             style={{
-              padding: "5px 16px",
+              position: "relative",
+              overflow: "hidden",
+              padding: "8px 20px",
               borderRadius: 999,
-              backgroundColor: "rgba(8, 9, 12, 0.72)",
-              border: "1px solid rgba(255, 212, 59, 0.45)",
-              fontFamily: FONTS.statistics,
-              fontSize: 23,
-              fontWeight: 800,
-              letterSpacing: "0.14em",
-              color: COLORS.highlight,
-              textTransform: "uppercase",
+              ...LIQUID_GLASS_PILL_STYLE,
             }}
           >
-            {matchday}
-          </span>
+            <LiquidGlassSheen
+              borderRadius="999px"
+              tintColor="rgba(255, 212, 59, 0.16)"
+            />
+            <span
+              style={{
+                position: "relative",
+                fontFamily: FONTS.statistics,
+                fontSize: 23,
+                fontWeight: 800,
+                letterSpacing: "0.14em",
+                color: COLORS.highlight,
+                textTransform: "uppercase",
+                lineHeight: 1,
+              }}
+            >
+              {matchday}
+            </span>
+          </div>
         </div>
 
+        {/* Clean Matchup Showcase (NO drop-shadow on club crests, crisp modern VS pill) */}
         <div
           style={{
-            padding: "48px 34px 44px",
+            padding: "44px 36px 40px",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            gap: 18,
+            gap: 20,
             position: "relative",
           }}
         >
@@ -561,7 +591,7 @@ export const MatchFixtureCard: React.FC<MatchFixtureCardProps> = ({
               position: "absolute",
               inset: 0,
               background:
-                "radial-gradient(circle at 50% 45%, rgba(218, 41, 28, 0.22) 0%, rgba(29, 78, 216, 0.14) 36%, transparent 72%)",
+                "radial-gradient(ellipse at 50% 42%, rgba(218, 41, 28, 0.14) 0%, rgba(16, 20, 32, 0.08) 50%, transparent 78%)",
               pointerEvents: "none",
             }}
           />
@@ -580,26 +610,23 @@ export const MatchFixtureCard: React.FC<MatchFixtureCardProps> = ({
           >
             <div
               style={{
-                width: 188,
-                height: 188,
-                borderRadius: 32,
-                background:
-                  "radial-gradient(circle at 50% 45%, rgba(218, 41, 28, 0.24) 0%, rgba(255, 255, 255, 0.04) 75%)",
-                border: "2px solid rgba(218, 41, 28, 0.75)",
+                width: 176,
+                height: 176,
+                borderRadius: 30,
+                backgroundColor: "rgba(255, 255, 255, 0.06)",
+                border: "1.5px solid rgba(255, 255, 255, 0.18)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                boxShadow:
-                  "0 20px 50px rgba(218, 41, 28, 0.35), inset 0 0 24px rgba(218, 41, 28, 0.18)",
               }}
             >
               <Img
                 src={resolveAsset(homeCrest)}
                 style={{
-                  width: 146,
-                  height: 146,
+                  width: 136,
+                  height: 136,
                   objectFit: "contain",
-                  filter: "drop-shadow(0 10px 22px rgba(0, 0, 0, 0.72))",
+                  filter: "none",
                 }}
               />
             </div>
@@ -618,91 +645,63 @@ export const MatchFixtureCard: React.FC<MatchFixtureCardProps> = ({
             </div>
           </div>
 
+          {/* Crisp Upright Editorial VS Pill Badge */}
           <div
             data-fx-vs
             style={{
               position: "relative",
-              width: 132,
-              height: 184,
               display: "flex",
+              flexDirection: "column",
               alignItems: "center",
               justifyContent: "center",
+              gap: 12,
               flexShrink: 0,
               zIndex: 3,
               willChange: "transform, opacity",
             }}
           >
-            <svg
-              width="132"
-              height="184"
-              viewBox="0 0 132 184"
-              style={{ position: "absolute", inset: 0, overflow: "visible" }}
-            >
-              <defs>
-                <linearGradient
-                  id="vsSlashGrad"
-                  x1="0%"
-                  y1="0%"
-                  x2="100%"
-                  y2="100%"
-                >
-                  <stop offset="0%" stopColor="#FFD43B" stopOpacity="0" />
-                  <stop offset="30%" stopColor="#FFD43B" stopOpacity="0.95" />
-                  <stop offset="50%" stopColor="#FFFFFF" stopOpacity="1" />
-                  <stop offset="70%" stopColor="#DA291C" stopOpacity="0.95" />
-                  <stop offset="100%" stopColor="#DA291C" stopOpacity="0" />
-                </linearGradient>
-                <linearGradient
-                  id="vsShieldGrad"
-                  x1="0%"
-                  y1="0%"
-                  x2="100%"
-                  y2="100%"
-                >
-                  <stop offset="0%" stopColor="#DA291C" />
-                  <stop offset="52%" stopColor="#7F1D1D" />
-                  <stop offset="100%" stopColor="#1E3A8A" />
-                </linearGradient>
-              </defs>
-              <line
-                x1="98"
-                y1="6"
-                x2="34"
-                y2="178"
-                stroke="url(#vsSlashGrad)"
-                strokeWidth="5"
-                strokeLinecap="round"
-              />
-              <polygon
-                points="66,28 122,92 66,156 10,92"
-                fill="url(#vsShieldGrad)"
-                stroke="#FFD43B"
-                strokeWidth="3"
-              />
-              <polygon
-                points="66,40 110,92 66,144 22,92"
-                fill="rgba(8, 9, 14, 0.72)"
-                stroke="rgba(255, 255, 255, 0.25)"
-                strokeWidth="1.5"
-              />
-            </svg>
-            <span
+            <div
               style={{
-                position: "relative",
-                fontFamily: FONTS.headline,
-                fontSize: 56,
-                fontStyle: "italic",
-                letterSpacing: "0.02em",
-                paddingRight: 4,
+                width: 2,
+                height: 38,
                 background:
-                  "linear-gradient(180deg, #FFFFFF 0%, #FFD43B 55%, #F59E0B 100%)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                filter: "drop-shadow(0 6px 14px rgba(0, 0, 0, 0.95))",
+                  "linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.35) 100%)",
+              }}
+            />
+            <div
+              style={{
+                padding: "12px 28px",
+                borderRadius: 999,
+                backgroundColor: COLORS.primary,
+                border: "1.5px solid rgba(255, 255, 255, 0.28)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
               }}
             >
-              VS
-            </span>
+              <span
+                style={{
+                  fontFamily: FONTS.statistics,
+                  fontSize: 42,
+                  fontWeight: 800,
+                  fontStyle: "normal",
+                  letterSpacing: "0.08em",
+                  color: "#FFFFFF",
+                  lineHeight: 1,
+                  textShadow: "none",
+                }}
+              >
+                VS
+              </span>
+            </div>
+            <div
+              style={{
+                width: 2,
+                height: 38,
+                background:
+                  "linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, transparent 100%)",
+              }}
+            />
           </div>
 
           <div
@@ -719,27 +718,23 @@ export const MatchFixtureCard: React.FC<MatchFixtureCardProps> = ({
           >
             <div
               style={{
-                width: 188,
-                height: 188,
-                borderRadius: 32,
-                background:
-                  "radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.14) 0%, rgba(29, 78, 216, 0.14) 55%, rgba(255, 255, 255, 0.03) 100%)",
-                border: "2px solid rgba(147, 197, 253, 0.45)",
+                width: 176,
+                height: 176,
+                borderRadius: 30,
+                backgroundColor: "rgba(255, 255, 255, 0.06)",
+                border: "1.5px solid rgba(255, 255, 255, 0.18)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                boxShadow:
-                  "0 20px 50px rgba(0, 0, 0, 0.65), inset 0 0 26px rgba(255, 255, 255, 0.08)",
               }}
             >
               <Img
                 src={resolveAsset(awayCrest)}
                 style={{
-                  width: 150,
-                  height: 150,
+                  width: 136,
+                  height: 136,
                   objectFit: "contain",
-                  filter:
-                    "drop-shadow(0 0 8px rgba(255, 255, 255, 0.65)) drop-shadow(0 10px 22px rgba(0, 0, 0, 0.72))",
+                  filter: "none",
                 }}
               />
             </div>
@@ -761,12 +756,13 @@ export const MatchFixtureCard: React.FC<MatchFixtureCardProps> = ({
 
         <div
           style={{
+            position: "relative",
             display: "flex",
             flexDirection: "column",
             gap: 14,
-            padding: "22px 36px 24px",
+            padding: "22px 36px 26px",
             borderTop: "1px solid rgba(255, 255, 255, 0.14)",
-            backgroundColor: "rgba(8, 9, 14, 0.78)",
+            backgroundColor: "rgba(8, 10, 18, 0.56)",
           }}
         >
           {[

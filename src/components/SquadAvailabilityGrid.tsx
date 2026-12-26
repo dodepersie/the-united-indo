@@ -254,17 +254,29 @@ export const SquadAvailabilityGrid: React.FC<SquadAvailabilityGridProps> = ({
                     <div
                       style={{
                         fontFamily: FONTS.headline,
-                        fontSize:
-                          layout === "three-col"
-                            ? 38
-                            : layout === "two-by-two"
-                              ? 42
-                              : 50,
-                        lineHeight: 0.98,
+                        fontSize: (() => {
+                          const displayName =
+                            layout === "three-col"
+                              ? (player.shortName ?? player.name)
+                              : player.name;
+                          if (layout === "three-col") {
+                            if (displayName.length >= 17) return 28;
+                            if (displayName.length >= 15) return 31;
+                            if (displayName.length >= 13) return 34;
+                            return 38;
+                          }
+                          if (layout === "two-by-two") {
+                            return displayName.length >= 16 ? 36 : 42;
+                          }
+                          return displayName.length >= 16 ? 44 : 50;
+                        })(),
+                        lineHeight: 1.0,
                         color: "#FFFFFF",
                         textTransform: "uppercase",
                         textShadow: "0 6px 20px rgba(0,0,0,0.95)",
                         whiteSpace: "nowrap",
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
                       }}
                     >
                       {layout === "three-col"
