@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "2026-12-27-man-united-vs-forest-preview",
+  "updatedAt": "2026-12-26T21:51:38.234Z",
+  "sources": [
+    {
+      "name": "Manchester United Official (ManUtd.com)",
+      "title": "Every word from Pochettino's Boxing Day press conference & Team News for United v Forest",
+      "date": "2026-12-26",
+      "url": "https://www.manutd.com/en/news/every-word-pochettino-press-conference-26-dec-2026"
+    },
+    {
+      "name": "Premier League Official",
+      "title": "Matchweek 17 Standings, Pre-Match Team News & Manager Press Conferences",
+      "date": "2026-12-26",
+      "url": "https://www.premierleague.com"
+    },
+    {
+      "name": "Opta Analyst / FotMob",
+      "title": "Premier League Christmas Bottom Historical Record & Supercomputer Win Probabilities",
+      "date": "2026-12-26",
+      "url": "https://www.fotmob.com"
+    },
+    {
+      "name": "Goal.com / NBC Sports",
+      "title": "Boxing Day 2026 Results & Relegation Zone Table Update",
+      "date": "2026-12-26",
+      "url": "https://www.goal.com"
+    },
+    {
+      "name": "Football365 / Evening Standard",
+      "title": "Man United vs Nottingham Forest Preview, Team News & Predicted XIs",
+      "date": "2026-12-26",
+      "url": "https://www.football365.com"
+    }
+  ]
+}

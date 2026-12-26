@@ -1,0 +1,2986 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "2026-12-27-man-united-vs-forest-preview",
+  "topicType": "match-preview",
+  "status": "ready",
+  "createdAt": "2026-12-26T21:51:38.234Z",
+  "updatedAt": "2026-12-26T21:51:38.234Z",
+  "projectTitle": "The United Indo: Man United vs Nottingham Forest (Pre-Match Preview)",
+  "fps": 120,
+  "durationMs": 108690,
+  "showProgressBar": true,
+  "showCaptions": true,
+  "showBrandOverlay": true,
+  "showThumbnailFrame0": true,
+  "showSafeGuides": false,
+  "defaultBackdrop": "episodes/2026-12-27-man-united-vs-forest-preview/images/backdrop-old-trafford-night.jpg",
+  "audio": {
+    "narrationSrc": "episodes/2026-12-27-man-united-vs-forest-preview/voiceover.wav",
+    "bgmSrc": "episodes/2026-12-27-man-united-vs-forest-preview/audio/documentary-score.wav",
+    "bgmSpeakingVolume": 0.068,
+    "bgmPauseVolume": 0.115,
+    "bgmSoloVolume": 0.2,
+    "sfx": [
+      {
+        "id": "intro_impact",
+        "src": "shared/sfx/impact-deep.wav",
+        "atMs": 0,
+        "volume": 0.2
+      },
+      {
+        "id": "intro_riser",
+        "src": "shared/sfx/tension-riser.wav",
+        "atMs": 220,
+        "volume": 0.1
+      },
+      {
+        "id": "mu_reveal_hit",
+        "src": "shared/sfx/sub-hit.wav",
+        "atMs": 12700,
+        "volume": 0.22
+      },
+      {
+        "id": "gap_2pts_tick",
+        "src": "shared/sfx/stat-tick.wav",
+        "atMs": 25300,
+        "volume": 0.18
+      },
+      {
+        "id": "goals_35_warning",
+        "src": "shared/sfx/warning-impact.wav",
+        "atMs": 43100,
+        "volume": 0.2
+      },
+      {
+        "id": "opta_427_hit",
+        "src": "shared/sfx/victory-impact.wav",
+        "atMs": 89600,
+        "volume": 0.18
+      },
+      {
+        "id": "outro_comment",
+        "src": "shared/sfx/comment-notification.wav",
+        "atMs": 101500,
+        "volume": 0.2
+      },
+      {
+        "id": "outro_follow",
+        "src": "shared/sfx/victory-impact.wav",
+        "atMs": 103800,
+        "volume": 0.16
+      }
+    ]
+  },
+  "intro": {
+    "durationMs": 2100,
+    "backdropImage": "episodes/2026-12-27-man-united-vs-forest-preview/images/backdrop-old-trafford-night.jpg",
+    "heroPhoto": "episodes/2026-12-27-man-united-vs-forest-preview/images/hero-man-united-forest-preview.jpg",
+    "heroObjectPosition": "56% 18%",
+    "heroDate": "27 DESEMBER 2026",
+    "heroStadium": "OLD TRAFFORD",
+    "heroCaptionColor": "#FFD43B",
+    "competitionBadge": {
+      "logo": "shared/logos/logo-premier-league.png",
+      "label": "MW 17"
+    },
+    "matchupPill": {
+      "homeName": "MAN UNITED",
+      "homeCrest": "shared/logos/crest-man-utd.png",
+      "awayName": "NOTTM FOREST",
+      "awayCrest": "episodes/2026-12-27-man-united-vs-forest-preview/logos/crest-nottingham-forest.png",
+      "separator": "VS"
+    },
+    "headlineLine1": "LAGA HIDUP MATI",
+    "headlineLine2": "KELUAR ZONA MERAH?",
+    "subheadline": "PRE-MATCH PREMIER LEAGUE",
+    "sourceCredit": "ManUtd.com / Opta"
+  },
+  "poster": {
+    "backdropImage": "episodes/2026-12-27-man-united-vs-forest-preview/images/backdrop-old-trafford-night.jpg",
+    "blurBackdropImage": "episodes/2026-12-27-man-united-vs-forest-preview/images/hero-man-united-forest-preview.jpg",
+    "heroPhoto": "episodes/2026-12-27-man-united-vs-forest-preview/images/hero-man-united-forest-preview.jpg",
+    "heroObjectPosition": "56% 18%",
+    "heroDate": "27 DESEMBER 2026",
+    "heroStadium": "OLD TRAFFORD",
+    "heroCaptionColor": "#FFD43B",
+    "competitionBadge": {
+      "logo": "shared/logos/logo-premier-league.png",
+      "label": "MW 17"
+    },
+    "matchupPill": {
+      "homeName": "MAN UNITED",
+      "homeCrest": "shared/logos/crest-man-utd.png",
+      "awayName": "NOTTM FOREST",
+      "awayCrest": "episodes/2026-12-27-man-united-vs-forest-preview/logos/crest-nottingham-forest.png",
+      "separator": "VS"
+    },
+    "headlineLine1": "LAGA HIDUP MATI",
+    "headlineLine2": "KELUAR ZONA MERAH?",
+    "subheadline": "PRE-MATCH PREMIER LEAGUE",
+    "sourceCredit": "ManUtd.com / Opta"
+  },
+  "scenes": [
+    {
+      "id": "scene_01_christmas_curse",
+      "name": "88% Christmas Bottom Relegation Stat",
+      "type": "big-stat",
+      "startMs": 2100,
+      "endMs": 14400,
+      "backdrop": "episodes/2026-12-27-man-united-vs-forest-preview/images/backdrop-old-trafford-night.jpg",
+      "backdropMotion": "dolly-in",
+      "backdropGrade": "crimson-drama",
+      "cameraMovement": "perspective-arc",
+      "cameraEntry": "perspective-swing",
+      "sfx": "shared/sfx/warning-tone.wav",
+      "sfxVolume": 0.14,
+      "badge": "REKOR PREMIER LEAGUE",
+      "badgeAccent": "#DA291C",
+      "statValue": "88%",
+      "statLabel": "JURU KUNCI NATAL DEGRADASI",
+      "statSubLabel": "30 DARI 34 TIM • PERTAMA SEJAK 1936",
+      "photo": "episodes/2026-12-27-man-united-vs-forest-preview/images/backdrop-old-trafford-night.jpg",
+      "photoObjectPosition": "50% 42%",
+      "captionPill": "MAN UNITED DI POSISI 20",
+      "sourceCredit": "Opta / Premier League"
+    },
+    {
+      "id": "scene_02_match_fixture",
+      "name": "Matchweek 17 Fixture Card",
+      "type": "match-fixture",
+      "startMs": 14400,
+      "endMs": 21800,
+      "backdrop": "episodes/2026-12-27-man-united-vs-forest-preview/images/hero-man-united-forest-preview.jpg",
+      "backdropMotion": "pan-left",
+      "backdropGrade": "dark-tension",
+      "cameraMovement": "dolly-in",
+      "cameraEntry": "depth-wipe-left",
+      "sfx": "shared/sfx/scoreboard-flip.wav",
+      "sfxVolume": 0.18,
+      "headerBadge": "PRE-MATCH PREVIEW",
+      "competition": "PREMIER LEAGUE",
+      "competitionLogo": "shared/logos/logo-premier-league.png",
+      "matchday": "MATCHWEEK 17",
+      "homeName": "MAN UNITED",
+      "homeCrest": "shared/logos/crest-man-utd.png",
+      "awayName": "NOTTM FOREST",
+      "awayCrest": "episodes/2026-12-27-man-united-vs-forest-preview/logos/crest-nottingham-forest.png",
+      "dateIndonesia": "MINGGU, 27 DESEMBER 2026",
+      "kickoffWib": "23:30 WIB",
+      "venue": "OLD TRAFFORD, MANCHESTER",
+      "bottomQuestion": "LAGA HIDUP MATI MAURICIO POCHETTINO"
+    },
+    {
+      "id": "scene_03_relegation_table",
+      "name": "Premier League Bottom Table",
+      "type": "league-table",
+      "startMs": 21800,
+      "endMs": 35500,
+      "backdrop": "episodes/2026-12-27-man-united-vs-forest-preview/images/backdrop-old-trafford-night.jpg",
+      "backdropMotion": "dolly-out",
+      "backdropGrade": "dark-tension",
+      "cameraMovement": "orbit",
+      "cameraEntry": "mask-reveal-up",
+      "sfx": "shared/sfx/scoreboard-flip.wav",
+      "sfxVolume": 0.18,
+      "competitionLogo": "shared/logos/logo-premier-league.png",
+      "headerTitle": "KLASEMEN PAPAN BAWAH",
+      "badgeLabel": "MATCHWEEK 17",
+      "relegationCutoffPos": 18,
+      "rows": [
+        {
+          "position": 17,
+          "team": "FULHAM",
+          "crest": "episodes/2026-12-27-man-united-vs-forest-preview/logos/crest-fulham.png",
+          "played": 17,
+          "gd": "-12",
+          "points": 13
+        },
+        {
+          "position": 18,
+          "team": "IPSWICH TOWN",
+          "crest": "episodes/2026-12-27-man-united-vs-forest-preview/logos/crest-ipswich.png",
+          "played": 17,
+          "gd": "-17",
+          "points": 13
+        },
+        {
+          "position": 19,
+          "team": "CRYSTAL PALACE",
+          "crest": "episodes/2026-12-27-man-united-vs-forest-preview/logos/crest-crystal-palace.png",
+          "played": 16,
+          "gd": "-16",
+          "points": 12
+        },
+        {
+          "position": 20,
+          "team": "MAN UNITED",
+          "crest": "shared/logos/crest-man-utd.png",
+          "played": 16,
+          "gd": "-14",
+          "points": 11,
+          "highlight": true,
+          "highlightColor": "#DA291C",
+          "highlightAtSec": 1.4
+        }
+      ]
+    },
+    {
+      "id": "scene_04_defense_crisis",
+      "name": "35 Goals Conceded & 0 Clean Sheets",
+      "type": "big-stat",
+      "startMs": 35500,
+      "endMs": 44500,
+      "backdrop": "episodes/2026-12-27-man-united-vs-forest-preview/images/senne-lammens-2026.jpg",
+      "backdropMotion": "dolly-in",
+      "backdropGrade": "crimson-drama",
+      "cameraMovement": "push-through",
+      "cameraEntry": "push-in-blur",
+      "sfx": "shared/sfx/break-impact.wav",
+      "sfxVolume": 0.18,
+      "badge": "KRISIS PERTAHANAN",
+      "badgeAccent": "#DA291C",
+      "statValue": "35 GOL",
+      "statLabel": "KEBOBOLAN DI PREMIER LEAGUE",
+      "statSubLabel": "0 CLEAN SHEET DARI 16 LAGA",
+      "photo": "episodes/2026-12-27-man-united-vs-forest-preview/images/senne-lammens-2026.jpg",
+      "photoObjectPosition": "50% 14%",
+      "captionPill": "PERTAHANAN RAPUH MAN UNITED",
+      "sourceCredit": "ManUtd.com / Opta"
+    },
+    {
+      "id": "scene_05_injured_cbs",
+      "name": "Three Center-Backs Out",
+      "type": "player-grid",
+      "startMs": 44500,
+      "endMs": 49950,
+      "backdrop": "episodes/2026-12-27-man-united-vs-forest-preview/images/backdrop-old-trafford-night.jpg",
+      "backdropMotion": "pan-right",
+      "backdropGrade": "crimson-drama",
+      "cameraMovement": "track-right",
+      "cameraEntry": "depth-wipe-right",
+      "sfx": "shared/sfx/whoosh-metallic.wav",
+      "sfxVolume": 0.16,
+      "headerBadge": "BADAI CEDERA BEK TENGAH",
+      "titleLine1": "TIGA BEK UTAMA",
+      "titleLine2": "DIPASTIKAN ABSEN",
+      "accentColor": "#DA291C",
+      "layout": "three-col",
+      "items": [
+        {
+          "revealAtSec": 1.4,
+          "player": {
+            "id": "lisandro-martinez",
+            "name": "LISANDRO MARTINEZ",
+            "position": "CB",
+            "category": "injured",
+            "statusLabel": "ABSEN",
+            "photo": "episodes/2026-12-27-man-united-vs-forest-preview/images/lisandro-martinez.jpg",
+            "objectPosition": "50% 15%"
+          }
+        },
+        {
+          "revealAtSec": 2.7,
+          "player": {
+            "id": "matthijs-de-ligt",
+            "name": "MATTHIJS DE LIGT",
+            "position": "CB",
+            "category": "injured",
+            "statusLabel": "ABSEN",
+            "photo": "episodes/2026-12-27-man-united-vs-forest-preview/images/matthijs-de-ligt.jpg",
+            "objectPosition": "50% 15%"
+          }
+        },
+        {
+          "revealAtSec": 3.6,
+          "player": {
+            "id": "leny-yoro",
+            "name": "LENY YORO",
+            "position": "CB",
+            "category": "injured",
+            "statusLabel": "ABSEN",
+            "photo": "episodes/2026-12-27-man-united-vs-forest-preview/images/leny-yoro.jpg",
+            "objectPosition": "50% 15%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scene_06_emergency_cb_duo",
+      "name": "Luke Shaw & Harry Maguire Emergency CB Duo",
+      "type": "player-grid",
+      "startMs": 49950,
+      "endMs": 55400,
+      "backdrop": "episodes/2026-12-27-man-united-vs-forest-preview/images/man-united-team-news.jpg",
+      "backdropMotion": "dolly-in",
+      "backdropGrade": "dark-tension",
+      "cameraMovement": "perspective-arc",
+      "cameraEntry": "mask-reveal-up",
+      "sfx": "shared/sfx/whoosh-news.wav",
+      "sfxVolume": 0.16,
+      "headerBadge": "OPSI DARURAT LINI BELAKANG",
+      "titleLine1": "DUET BEK TENGAH",
+      "titleLine2": "MAN UNITED",
+      "accentColor": "#FFD43B",
+      "layout": "two-col",
+      "items": [
+        {
+          "revealAtSec": 0.08,
+          "player": {
+            "id": "luke-shaw",
+            "name": "LUKE SHAW",
+            "position": "CB",
+            "category": "doubtful",
+            "statusLabel": "DARURAT CB",
+            "photo": "episodes/2026-12-27-man-united-vs-forest-preview/images/luke-shaw.jpg",
+            "objectPosition": "50% 15%"
+          }
+        },
+        {
+          "revealAtSec": 3.5,
+          "player": {
+            "id": "harry-maguire",
+            "name": "HARRY MAGUIRE",
+            "position": "CB",
+            "category": "solution",
+            "statusLabel": "STARTER",
+            "photo": "episodes/2026-12-27-man-united-vs-forest-preview/images/harry-maguire.jpg",
+            "objectPosition": "50% 15%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scene_07_glasner_forest",
+      "name": "Oliver Glasner & Forest 5-Game Unbeaten Run",
+      "type": "hero-story",
+      "startMs": 55400,
+      "endMs": 62450,
+      "backdrop": "episodes/2026-12-27-man-united-vs-forest-preview/images/backdrop-old-trafford-night.jpg",
+      "backdropMotion": "pan-left",
+      "backdropGrade": "cinema",
+      "cameraMovement": "track-left",
+      "cameraEntry": "depth-wipe-left",
+      "sfx": "shared/sfx/remotion-whoosh.wav",
+      "sfxVolume": 0.16,
+      "scoreboard": {
+        "homeName": "MAN UNITED",
+        "homeCrest": "shared/logos/crest-man-utd.png",
+        "awayName": "NOTTM FOREST",
+        "awayCrest": "episodes/2026-12-27-man-united-vs-forest-preview/logos/crest-nottingham-forest.png",
+        "centerLabel": "VS",
+        "subtitle": "FOREST TAK TERKALAHKAN 5 LAGA",
+        "subtitleLogo": "shared/logos/logo-premier-league.png"
+      },
+      "photo": "episodes/2026-12-27-man-united-vs-forest-preview/images/oliver-glasner.jpg",
+      "photoObjectPosition": "50% 18%",
+      "alertBanner": {
+        "title": "OLIVER GLASNER BAWA FOREST PERCAYA DIRI",
+        "accentColor": "#DA291C",
+        "revealAtSec": 2.3
+      },
+      "sourceCredit": "Wikimedia Commons / Premier League"
+    },
+    {
+      "id": "scene_08_forest_threats",
+      "name": "Murillo, Gibbs-White & Liam Delap",
+      "type": "player-grid",
+      "startMs": 62450,
+      "endMs": 68300,
+      "backdrop": "episodes/2026-12-27-man-united-vs-forest-preview/images/backdrop-old-trafford-night.jpg",
+      "backdropMotion": "arc-depth",
+      "backdropGrade": "crimson-drama",
+      "cameraMovement": "dolly-in",
+      "cameraEntry": "perspective-swing",
+      "sfx": "shared/sfx/whoosh-metallic.wav",
+      "sfxVolume": 0.16,
+      "headerBadge": "ANCAMAN NOTTINGHAM FOREST",
+      "titleLine1": "PILAR UTAMA",
+      "titleLine2": "SKUAD TAMU",
+      "accentColor": "#DA291C",
+      "layout": "three-col",
+      "items": [
+        {
+          "revealAtSec": 0.85,
+          "player": {
+            "id": "murillo",
+            "name": "MURILLO",
+            "position": "CB",
+            "category": "highlight",
+            "statusLabel": "KEMBALI",
+            "photo": "episodes/2026-12-27-man-united-vs-forest-preview/images/murillo.jpg",
+            "objectPosition": "50% 16%"
+          }
+        },
+        {
+          "revealAtSec": 3.7,
+          "player": {
+            "id": "morgan-gibbs-white",
+            "name": "MORGAN GIBBS-WHITE",
+            "position": "CAM",
+            "category": "highlight",
+            "statusLabel": "3 GOL 4 ASSIST",
+            "photo": "episodes/2026-12-27-man-united-vs-forest-preview/images/morgan-gibbs-white.jpg",
+            "objectPosition": "50% 16%"
+          }
+        },
+        {
+          "revealAtSec": 4.7,
+          "player": {
+            "id": "liam-delap",
+            "name": "LIAM DELAP",
+            "position": "ST",
+            "category": "highlight",
+            "statusLabel": "5 GOL",
+            "photo": "episodes/2026-12-27-man-united-vs-forest-preview/images/liam-delap.jpg",
+            "objectPosition": "50% 16%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scene_09_mu_attack_trio",
+      "name": "Bruno Fernandes, Matheus Cunha & Bryan Mbeumo",
+      "type": "player-grid",
+      "startMs": 68300,
+      "endMs": 74000,
+      "backdrop": "episodes/2026-12-27-man-united-vs-forest-preview/images/backdrop-old-trafford-night.jpg",
+      "backdropMotion": "dolly-in",
+      "backdropGrade": "triumph-warm",
+      "cameraMovement": "perspective-arc",
+      "cameraEntry": "depth-wipe-left",
+      "sfx": "shared/sfx/remotion-shutter.wav",
+      "sfxVolume": 0.16,
+      "headerBadge": "TUMPUAN SERANGAN MAN UNITED",
+      "titleLine1": "TRIO PENGGEMPUR",
+      "titleLine2": "MAN UNITED",
+      "accentColor": "#43A047",
+      "layout": "three-col",
+      "items": [
+        {
+          "revealAtSec": 2.1,
+          "player": {
+            "id": "bruno-fernandes",
+            "name": "BRUNO FERNANDES",
+            "position": "CAM",
+            "category": "solution",
+            "statusLabel": "7 GOL 4 ASSIST",
+            "photo": "episodes/2026-12-27-man-united-vs-forest-preview/images/bruno-fernandes.jpg",
+            "objectPosition": "50% 15%"
+          }
+        },
+        {
+          "revealAtSec": 3.2,
+          "player": {
+            "id": "matheus-cunha",
+            "name": "MATHEUS CUNHA",
+            "position": "LW",
+            "category": "solution",
+            "statusLabel": "SIAP STARTER",
+            "photo": "episodes/2026-12-27-man-united-vs-forest-preview/images/matheus-cunha.jpg",
+            "objectPosition": "50% 15%"
+          }
+        },
+        {
+          "revealAtSec": 4.25,
+          "player": {
+            "id": "bryan-mbeumo",
+            "name": "BRYAN MBEUMO",
+            "position": "RW",
+            "category": "solution",
+            "statusLabel": "SIAP TAMPIL",
+            "photo": "episodes/2026-12-27-man-united-vs-forest-preview/images/bryan-mbeumo.jpg",
+            "objectPosition": "50% 15%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scene_10_matchup_stats",
+      "name": "Forest Away Drought & Man United Home Edge",
+      "type": "player-stats",
+      "startMs": 74000,
+      "endMs": 83200,
+      "backdrop": "episodes/2026-12-27-man-united-vs-forest-preview/images/backdrop-old-trafford-night.jpg",
+      "backdropMotion": "arc-depth",
+      "backdropGrade": "cinema",
+      "cameraMovement": "perspective-arc",
+      "cameraEntry": "mask-reveal-up",
+      "sfx": "shared/sfx/stat-tick.wav",
+      "sfxVolume": 0.18,
+      "matchLabel": "MAN UNITED VS NOTTM FOREST",
+      "playerTitle": "STATISTIK KUNCI LAGA",
+      "roleBadge": "PRE-MATCH STATS",
+      "sourceCredit": "Opta / Flashscore",
+      "stats": [
+        {
+          "value": 6,
+          "label": "LAGA AWAY FOREST TANPA MENANG",
+          "sublabel": "3 imbang dan 3 kalah di 6 tandang terakhir",
+          "revealAtSec": 1.5,
+          "accent": "#DA291C",
+          "highlight": true
+        },
+        {
+          "value": 7,
+          "label": "MENANG KANDANG MAN UNITED",
+          "sublabel": "Dari 9 laga kandang terakhir lawan Forest",
+          "revealAtSec": 4.9,
+          "accent": "#FFD43B"
+        },
+        {
+          "value": 3.1,
+          "decimals": 1,
+          "label": "RATA-RATA GOL PERTEMUAN",
+          "sublabel": "Mei 2026 berakhir 3-2 untuk Man United",
+          "revealAtSec": 6.4,
+          "accent": "#43A047"
+        }
+      ]
+    },
+    {
+      "id": "scene_11_pochettino_christmas",
+      "name": "Pochettino Christmas Sacrifice Quote",
+      "type": "news-quote",
+      "startMs": 83200,
+      "endMs": 87400,
+      "backdrop": "episodes/2026-12-27-man-united-vs-forest-preview/images/backdrop-old-trafford-night.jpg",
+      "backdropMotion": "dolly-in",
+      "backdropGrade": "dark-tension",
+      "cameraMovement": "dolly-in",
+      "cameraEntry": "depth-wipe-right",
+      "sfx": "shared/sfx/riser-cinematic.wav",
+      "sfxVolume": 0.15,
+      "badge": "KONFERENSI PERS",
+      "kicker": "MAURICIO POCHETTINO",
+      "headline": "LEWATKAN NATAL DEMI 3 POIN",
+      "summary": "Pochettino memilih fokus penuh di Carrington tanpa merayakan Natal bersama keluarga demi laga wajib menang melawan Forest.",
+      "subjectPhoto": "episodes/2026-12-27-man-united-vs-forest-preview/images/pochettino-boxing-day.jpg",
+      "subjectObjectPosition": "50% 18%",
+      "sourceCredit": "ManUtd.com"
+    },
+    {
+      "id": "scene_12_opta_prediction",
+      "name": "Opta Supercomputer 42.7% Prediction",
+      "type": "big-stat",
+      "startMs": 87400,
+      "endMs": 93200,
+      "backdrop": "episodes/2026-12-27-man-united-vs-forest-preview/images/hero-man-united-forest-preview.jpg",
+      "backdropMotion": "dolly-out",
+      "backdropGrade": "hopeful-green",
+      "cameraMovement": "push-through",
+      "cameraEntry": "perspective-swing",
+      "sfx": "shared/sfx/scoreboard-flip.wav",
+      "sfxVolume": 0.18,
+      "badge": "PREDIKSI SUPERCOMPUTER",
+      "badgeAccent": "#43A047",
+      "statValue": "42.7%",
+      "statLabel": "PELUANG MENANG MAN UNITED",
+      "statSubLabel": "IMBANG 26.7% • FOREST MENANG 30.6%",
+      "photo": "episodes/2026-12-27-man-united-vs-forest-preview/images/hero-man-united-forest-preview.jpg",
+      "photoObjectPosition": "56% 18%",
+      "captionPill": "OLD TRAFFORD • MATCHWEEK 17",
+      "sourceCredit": "Opta Analyst"
+    }
+  ],
+  "outroStartMs": 93200,
+  "outro": {
+    "backdropImage": "episodes/2026-12-27-man-united-vs-forest-preview/images/backdrop-old-trafford-night.jpg",
+    "matchupPill": {
+      "homeName": "MAN UNITED",
+      "homeCrest": "shared/logos/crest-man-utd.png",
+      "awayName": "NOTTM FOREST",
+      "awayCrest": "episodes/2026-12-27-man-united-vs-forest-preview/logos/crest-nottingham-forest.png",
+      "separator": "VS"
+    },
+    "subjects": [
+      {
+        "name": "BRUNO FERNANDES",
+        "tag": "KAPTEN",
+        "photo": "episodes/2026-12-27-man-united-vs-forest-preview/images/bruno-fernandes.jpg",
+        "objectPosition": "50% 16%",
+        "accentColor": "#FFD43B",
+        "isCenter": false
+      },
+      {
+        "name": "POCHETTINO",
+        "tag": "PELATIH",
+        "photo": "episodes/2026-12-27-man-united-vs-forest-preview/images/man-united-team-news.jpg",
+        "objectPosition": "50% 18%",
+        "accentColor": "#DA291C",
+        "isCenter": true
+      },
+      {
+        "name": "MATHEUS CUNHA",
+        "tag": "PENYERANG",
+        "photo": "episodes/2026-12-27-man-united-vs-forest-preview/images/matheus-cunha.jpg",
+        "objectPosition": "50% 16%",
+        "accentColor": "#FFD43B",
+        "isCenter": false
+      }
+    ],
+    "questionKicker": "MENURUT KALIAN?",
+    "questionTitle": "MAN UNITED KELUAR ZONA MERAH MALAM INI?",
+    "ctaText": "KOMENTAR!",
+    "ctaDelaySec": 8.3,
+    "followText": "FOLLOW",
+    "followDelaySec": 10.6
+  },
+  "captions": [
+    {
+      "id": 1,
+      "text": "88",
+      "startMs": 520,
+      "endMs": 760,
+      "words": [
+        {
+          "word": "88",
+          "startMs": 520,
+          "endMs": 760
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "text": "persen tim yang jadi",
+      "startMs": 1180,
+      "endMs": 2460,
+      "words": [
+        {
+          "word": "persen",
+          "startMs": 1180,
+          "endMs": 1400
+        },
+        {
+          "word": "tim",
+          "startMs": 1600,
+          "endMs": 1820
+        },
+        {
+          "word": "yang",
+          "startMs": 1820,
+          "endMs": 2060
+        },
+        {
+          "word": "jadi",
+          "startMs": 2220,
+          "endMs": 2460
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "text": "juru kunci",
+      "startMs": 2480,
+      "endMs": 2870,
+      "words": [
+        {
+          "word": "juru",
+          "startMs": 2480,
+          "endMs": 2653
+        },
+        {
+          "word": "kunci",
+          "startMs": 2653,
+          "endMs": 2870
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "text": "saat Natal di Premier",
+      "startMs": 3170,
+      "endMs": 4200,
+      "words": [
+        {
+          "word": "saat",
+          "startMs": 3170,
+          "endMs": 3360
+        },
+        {
+          "word": "Natal",
+          "startMs": 3400,
+          "endMs": 3700
+        },
+        {
+          "word": "di",
+          "startMs": 3750,
+          "endMs": 3940
+        },
+        {
+          "word": "Premier",
+          "startMs": 3940,
+          "endMs": 4200
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "text": "League berakhir terdegradasi.",
+      "startMs": 4560,
+      "endMs": 6500,
+      "words": [
+        {
+          "word": "League",
+          "startMs": 4560,
+          "endMs": 4700
+        },
+        {
+          "word": "berakhir",
+          "startMs": 4700,
+          "endMs": 5300
+        },
+        {
+          "word": "terdegradasi.",
+          "startMs": 5300,
+          "endMs": 6500
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "text": "Dan untuk pertama kalinya,",
+      "startMs": 6580,
+      "endMs": 7980,
+      "words": [
+        {
+          "word": "Dan",
+          "startMs": 6580,
+          "endMs": 6820
+        },
+        {
+          "word": "untuk",
+          "startMs": 6890,
+          "endMs": 7160
+        },
+        {
+          "word": "pertama",
+          "startMs": 7160,
+          "endMs": 7420
+        },
+        {
+          "word": "kalinya,",
+          "startMs": 7420,
+          "endMs": 7980
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "text": "dalam 90 tahun sejak 1936,",
+      "startMs": 7980,
+      "endMs": 11210,
+      "words": [
+        {
+          "word": "dalam",
+          "startMs": 7980,
+          "endMs": 8540
+        },
+        {
+          "word": "90",
+          "startMs": 8540,
+          "endMs": 9240
+        },
+        {
+          "word": "tahun",
+          "startMs": 9240,
+          "endMs": 9420
+        },
+        {
+          "word": "sejak",
+          "startMs": 9420,
+          "endMs": 9860
+        },
+        {
+          "word": "1936,",
+          "startMs": 9860,
+          "endMs": 11210
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "text": "tim itu adalah",
+      "startMs": 11500,
+      "endMs": 12480,
+      "words": [
+        {
+          "word": "tim",
+          "startMs": 11500,
+          "endMs": 11720
+        },
+        {
+          "word": "itu",
+          "startMs": 11720,
+          "endMs": 11960
+        },
+        {
+          "word": "adalah",
+          "startMs": 12020,
+          "endMs": 12480
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "text": "Manchester United.",
+      "startMs": 12780,
+      "endMs": 13540,
+      "words": [
+        {
+          "word": "Manchester",
+          "startMs": 12780,
+          "endMs": 13160
+        },
+        {
+          "word": "United.",
+          "startMs": 13360,
+          "endMs": 13540
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "text": "Malam ini di",
+      "startMs": 14900,
+      "endMs": 15380,
+      "words": [
+        {
+          "word": "Malam",
+          "startMs": 14900,
+          "endMs": 15120
+        },
+        {
+          "word": "ini",
+          "startMs": 15120,
+          "endMs": 15260
+        },
+        {
+          "word": "di",
+          "startMs": 15260,
+          "endMs": 15380
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "text": "Old Trafford,",
+      "startMs": 15380,
+      "endMs": 16080,
+      "words": [
+        {
+          "word": "Old",
+          "startMs": 15380,
+          "endMs": 15540
+        },
+        {
+          "word": "Trafford,",
+          "startMs": 15540,
+          "endMs": 16080
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "text": "bukan sekadar laga pekan",
+      "startMs": 16120,
+      "endMs": 17120,
+      "words": [
+        {
+          "word": "bukan",
+          "startMs": 16120,
+          "endMs": 16310
+        },
+        {
+          "word": "sekadar",
+          "startMs": 16320,
+          "endMs": 16650
+        },
+        {
+          "word": "laga",
+          "startMs": 16700,
+          "endMs": 16920
+        },
+        {
+          "word": "pekan",
+          "startMs": 16930,
+          "endMs": 17120
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "text": "ke-17 melawan",
+      "startMs": 17120,
+      "endMs": 17950,
+      "words": [
+        {
+          "word": "ke-17",
+          "startMs": 17120,
+          "endMs": 17580
+        },
+        {
+          "word": "melawan",
+          "startMs": 17700,
+          "endMs": 17950
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "text": "Nottingham Forest.",
+      "startMs": 17990,
+      "endMs": 18920,
+      "words": [
+        {
+          "word": "Nottingham",
+          "startMs": 17990,
+          "endMs": 18400
+        },
+        {
+          "word": "Forest.",
+          "startMs": 18400,
+          "endMs": 18920
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "text": "Ini laga",
+      "startMs": 19040,
+      "endMs": 19560,
+      "words": [
+        {
+          "word": "Ini",
+          "startMs": 19040,
+          "endMs": 19280
+        },
+        {
+          "word": "laga",
+          "startMs": 19320,
+          "endMs": 19560
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "text": "hidup mati buat",
+      "startMs": 19560,
+      "endMs": 20380,
+      "words": [
+        {
+          "word": "hidup",
+          "startMs": 19560,
+          "endMs": 19800
+        },
+        {
+          "word": "mati",
+          "startMs": 19880,
+          "endMs": 20120
+        },
+        {
+          "word": "buat",
+          "startMs": 20180,
+          "endMs": 20380
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "text": "Mauricio Pochettino.",
+      "startMs": 20480,
+      "endMs": 21190,
+      "words": [
+        {
+          "word": "Mauricio",
+          "startMs": 20480,
+          "endMs": 20720
+        },
+        {
+          "word": "Pochettino.",
+          "startMs": 20860,
+          "endMs": 21190
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "text": "Kabar baiknya?",
+      "startMs": 22160,
+      "endMs": 23230,
+      "words": [
+        {
+          "word": "Kabar",
+          "startMs": 22160,
+          "endMs": 22572
+        },
+        {
+          "word": "baiknya?",
+          "startMs": 22572,
+          "endMs": 23230
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "text": "Jarak Man United dari",
+      "startMs": 23260,
+      "endMs": 24360,
+      "words": [
+        {
+          "word": "Jarak",
+          "startMs": 23260,
+          "endMs": 23500
+        },
+        {
+          "word": "Man",
+          "startMs": 23540,
+          "endMs": 23780
+        },
+        {
+          "word": "United",
+          "startMs": 23960,
+          "endMs": 24160
+        },
+        {
+          "word": "dari",
+          "startMs": 24160,
+          "endMs": 24360
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "text": "zona aman sekarang cuma",
+      "startMs": 24360,
+      "endMs": 25360,
+      "words": [
+        {
+          "word": "zona",
+          "startMs": 24360,
+          "endMs": 24600
+        },
+        {
+          "word": "aman",
+          "startMs": 24620,
+          "endMs": 24860
+        },
+        {
+          "word": "sekarang",
+          "startMs": 24940,
+          "endMs": 25140
+        },
+        {
+          "word": "cuma",
+          "startMs": 25140,
+          "endMs": 25360
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "text": "2 poin.",
+      "startMs": 25360,
+      "endMs": 26160,
+      "words": [
+        {
+          "word": "2",
+          "startMs": 25360,
+          "endMs": 25580
+        },
+        {
+          "word": "poin.",
+          "startMs": 25580,
+          "endMs": 26160
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "text": "Setelah Fulham dibantai",
+      "startMs": 26240,
+      "endMs": 27320,
+      "words": [
+        {
+          "word": "Setelah",
+          "startMs": 26240,
+          "endMs": 26600
+        },
+        {
+          "word": "Fulham",
+          "startMs": 26600,
+          "endMs": 26840
+        },
+        {
+          "word": "dibantai",
+          "startMs": 26840,
+          "endMs": 27320
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "text": "Brighton dan Ipswich",
+      "startMs": 27320,
+      "endMs": 28400,
+      "words": [
+        {
+          "word": "Brighton",
+          "startMs": 27320,
+          "endMs": 27940
+        },
+        {
+          "word": "dan",
+          "startMs": 27940,
+          "endMs": 28140
+        },
+        {
+          "word": "Ipswich",
+          "startMs": 28150,
+          "endMs": 28400
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "text": "cuma main imbang di",
+      "startMs": 28620,
+      "endMs": 29460,
+      "words": [
+        {
+          "word": "cuma",
+          "startMs": 28620,
+          "endMs": 28800
+        },
+        {
+          "word": "main",
+          "startMs": 28800,
+          "endMs": 29040
+        },
+        {
+          "word": "imbang",
+          "startMs": 29080,
+          "endMs": 29320
+        },
+        {
+          "word": "di",
+          "startMs": 29320,
+          "endMs": 29460
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "text": "Boxing Day,",
+      "startMs": 29460,
+      "endMs": 29900,
+      "words": [
+        {
+          "word": "Boxing",
+          "startMs": 29460,
+          "endMs": 29760
+        },
+        {
+          "word": "Day,",
+          "startMs": 29780,
+          "endMs": 29900
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "text": "satu kemenangan malam",
+      "startMs": 30440,
+      "endMs": 31240,
+      "words": [
+        {
+          "word": "satu",
+          "startMs": 30440,
+          "endMs": 30600
+        },
+        {
+          "word": "kemenangan",
+          "startMs": 30600,
+          "endMs": 30920
+        },
+        {
+          "word": "malam",
+          "startMs": 31020,
+          "endMs": 31240
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "text": "ini bakal langsung",
+      "startMs": 31240,
+      "endMs": 32100,
+      "words": [
+        {
+          "word": "ini",
+          "startMs": 31240,
+          "endMs": 31480
+        },
+        {
+          "word": "bakal",
+          "startMs": 31480,
+          "endMs": 31720
+        },
+        {
+          "word": "langsung",
+          "startMs": 31860,
+          "endMs": 32100
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "text": "mengangkat Man United",
+      "startMs": 32220,
+      "endMs": 33240,
+      "words": [
+        {
+          "word": "mengangkat",
+          "startMs": 32220,
+          "endMs": 32650
+        },
+        {
+          "word": "Man",
+          "startMs": 32680,
+          "endMs": 32920
+        },
+        {
+          "word": "United",
+          "startMs": 33000,
+          "endMs": 33240
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "text": "keluar dari",
+      "startMs": 33420,
+      "endMs": 33980,
+      "words": [
+        {
+          "word": "keluar",
+          "startMs": 33420,
+          "endMs": 33660
+        },
+        {
+          "word": "dari",
+          "startMs": 33740,
+          "endMs": 33980
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "text": "zona degradasi.",
+      "startMs": 33980,
+      "endMs": 34560,
+      "words": [
+        {
+          "word": "zona",
+          "startMs": 33980,
+          "endMs": 34160
+        },
+        {
+          "word": "degradasi.",
+          "startMs": 34160,
+          "endMs": 34560
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "text": "Tapi tantangannya bukan main.",
+      "startMs": 36280,
+      "endMs": 37470,
+      "words": [
+        {
+          "word": "Tapi",
+          "startMs": 36280,
+          "endMs": 36520
+        },
+        {
+          "word": "tantangannya",
+          "startMs": 36540,
+          "endMs": 36820
+        },
+        {
+          "word": "bukan",
+          "startMs": 37020,
+          "endMs": 37260
+        },
+        {
+          "word": "main.",
+          "startMs": 37320,
+          "endMs": 37470
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "text": "Pertahanan Man United",
+      "startMs": 38000,
+      "endMs": 39040,
+      "words": [
+        {
+          "word": "Pertahanan",
+          "startMs": 38000,
+          "endMs": 38400
+        },
+        {
+          "word": "Man",
+          "startMs": 38400,
+          "endMs": 38640
+        },
+        {
+          "word": "United",
+          "startMs": 38800,
+          "endMs": 39040
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "text": "masih belum mencatat",
+      "startMs": 39140,
+      "endMs": 40000,
+      "words": [
+        {
+          "word": "masih",
+          "startMs": 39140,
+          "endMs": 39340
+        },
+        {
+          "word": "belum",
+          "startMs": 39340,
+          "endMs": 39520
+        },
+        {
+          "word": "mencatat",
+          "startMs": 39520,
+          "endMs": 40000
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "text": "satu pun",
+      "startMs": 40160,
+      "endMs": 40640,
+      "words": [
+        {
+          "word": "satu",
+          "startMs": 40160,
+          "endMs": 40400
+        },
+        {
+          "word": "pun",
+          "startMs": 40400,
+          "endMs": 40640
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "text": "clean sheet musim ini,",
+      "startMs": 40640,
+      "endMs": 41500,
+      "words": [
+        {
+          "word": "clean",
+          "startMs": 40640,
+          "endMs": 40880
+        },
+        {
+          "word": "sheet",
+          "startMs": 40940,
+          "endMs": 41100
+        },
+        {
+          "word": "musim",
+          "startMs": 41100,
+          "endMs": 41340
+        },
+        {
+          "word": "ini,",
+          "startMs": 41380,
+          "endMs": 41500
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "text": "dan sudah kebobolan 35 gol.",
+      "startMs": 41820,
+      "endMs": 43960,
+      "words": [
+        {
+          "word": "dan",
+          "startMs": 41820,
+          "endMs": 42060
+        },
+        {
+          "word": "sudah",
+          "startMs": 42060,
+          "endMs": 42200
+        },
+        {
+          "word": "kebobolan",
+          "startMs": 42200,
+          "endMs": 43160
+        },
+        {
+          "word": "35",
+          "startMs": 43160,
+          "endMs": 43690
+        },
+        {
+          "word": "gol.",
+          "startMs": 43840,
+          "endMs": 43960
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "text": "Lebih parahnya lagi,",
+      "startMs": 44860,
+      "endMs": 46030,
+      "words": [
+        {
+          "word": "Lebih",
+          "startMs": 44860,
+          "endMs": 45060
+        },
+        {
+          "word": "parahnya",
+          "startMs": 45060,
+          "endMs": 45350
+        },
+        {
+          "word": "lagi,",
+          "startMs": 45520,
+          "endMs": 46030
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "text": "Lisandro Martinez,",
+      "startMs": 46040,
+      "endMs": 47220,
+      "words": [
+        {
+          "word": "Lisandro",
+          "startMs": 46040,
+          "endMs": 46410
+        },
+        {
+          "word": "Martinez,",
+          "startMs": 46540,
+          "endMs": 47220
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "text": "Matthijs de Ligt,",
+      "startMs": 47280,
+      "endMs": 48040,
+      "words": [
+        {
+          "word": "Matthijs",
+          "startMs": 47280,
+          "endMs": 47500
+        },
+        {
+          "word": "de",
+          "startMs": 47500,
+          "endMs": 47620
+        },
+        {
+          "word": "Ligt,",
+          "startMs": 47620,
+          "endMs": 48040
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "text": "dan Leny Yoro semua absen.",
+      "startMs": 48040,
+      "endMs": 49920,
+      "words": [
+        {
+          "word": "dan",
+          "startMs": 48040,
+          "endMs": 48200
+        },
+        {
+          "word": "Leny",
+          "startMs": 48200,
+          "endMs": 48460
+        },
+        {
+          "word": "Yoro",
+          "startMs": 48460,
+          "endMs": 48840
+        },
+        {
+          "word": "semua",
+          "startMs": 48840,
+          "endMs": 49290
+        },
+        {
+          "word": "absen.",
+          "startMs": 49300,
+          "endMs": 49920
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "text": "Luke Shaw kemungkinan",
+      "startMs": 50040,
+      "endMs": 50940,
+      "words": [
+        {
+          "word": "Luke",
+          "startMs": 50040,
+          "endMs": 50280
+        },
+        {
+          "word": "Shaw",
+          "startMs": 50280,
+          "endMs": 50440
+        },
+        {
+          "word": "kemungkinan",
+          "startMs": 50440,
+          "endMs": 50940
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "text": "besar harus kembali",
+      "startMs": 50940,
+      "endMs": 51960,
+      "words": [
+        {
+          "word": "besar",
+          "startMs": 50940,
+          "endMs": 51300
+        },
+        {
+          "word": "harus",
+          "startMs": 51300,
+          "endMs": 51480
+        },
+        {
+          "word": "kembali",
+          "startMs": 51480,
+          "endMs": 51960
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "text": "dipaksa main jadi",
+      "startMs": 52020,
+      "endMs": 52780,
+      "words": [
+        {
+          "word": "dipaksa",
+          "startMs": 52020,
+          "endMs": 52362
+        },
+        {
+          "word": "main",
+          "startMs": 52362,
+          "endMs": 52590
+        },
+        {
+          "word": "jadi",
+          "startMs": 52620,
+          "endMs": 52780
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "text": "bek tengah bareng",
+      "startMs": 52840,
+      "endMs": 53660,
+      "words": [
+        {
+          "word": "bek",
+          "startMs": 52840,
+          "endMs": 52947
+        },
+        {
+          "word": "tengah",
+          "startMs": 52947,
+          "endMs": 53280
+        },
+        {
+          "word": "bareng",
+          "startMs": 53280,
+          "endMs": 53660
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "text": "Harry Maguire.",
+      "startMs": 53660,
+      "endMs": 54190,
+      "words": [
+        {
+          "word": "Harry",
+          "startMs": 53660,
+          "endMs": 53860
+        },
+        {
+          "word": "Maguire.",
+          "startMs": 53860,
+          "endMs": 54190
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "text": "Di sisi lain,",
+      "startMs": 55920,
+      "endMs": 56520,
+      "words": [
+        {
+          "word": "Di",
+          "startMs": 55920,
+          "endMs": 56000
+        },
+        {
+          "word": "sisi",
+          "startMs": 56000,
+          "endMs": 56220
+        },
+        {
+          "word": "lain,",
+          "startMs": 56380,
+          "endMs": 56520
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "text": "Nottingham Forest asuhan",
+      "startMs": 56880,
+      "endMs": 57780,
+      "words": [
+        {
+          "word": "Nottingham",
+          "startMs": 56880,
+          "endMs": 57120
+        },
+        {
+          "word": "Forest",
+          "startMs": 57260,
+          "endMs": 57500
+        },
+        {
+          "word": "asuhan",
+          "startMs": 57540,
+          "endMs": 57780
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "text": "Oliver Glasner",
+      "startMs": 57980,
+      "endMs": 58480,
+      "words": [
+        {
+          "word": "Oliver",
+          "startMs": 57980,
+          "endMs": 58220
+        },
+        {
+          "word": "Glasner",
+          "startMs": 58240,
+          "endMs": 58480
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "text": "datang dengan percaya diri.",
+      "startMs": 58740,
+      "endMs": 60040,
+      "words": [
+        {
+          "word": "datang",
+          "startMs": 58740,
+          "endMs": 58920
+        },
+        {
+          "word": "dengan",
+          "startMs": 59020,
+          "endMs": 59220
+        },
+        {
+          "word": "percaya",
+          "startMs": 59220,
+          "endMs": 59470
+        },
+        {
+          "word": "diri.",
+          "startMs": 59480,
+          "endMs": 60040
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "text": "Mereka belum terkalahkan",
+      "startMs": 60080,
+      "endMs": 61120,
+      "words": [
+        {
+          "word": "Mereka",
+          "startMs": 60080,
+          "endMs": 60380
+        },
+        {
+          "word": "belum",
+          "startMs": 60440,
+          "endMs": 60580
+        },
+        {
+          "word": "terkalahkan",
+          "startMs": 60580,
+          "endMs": 61120
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "text": "dalam 5 laga terakhir,",
+      "startMs": 61120,
+      "endMs": 62520,
+      "words": [
+        {
+          "word": "dalam",
+          "startMs": 61120,
+          "endMs": 61440
+        },
+        {
+          "word": "5",
+          "startMs": 61440,
+          "endMs": 61620
+        },
+        {
+          "word": "laga",
+          "startMs": 61620,
+          "endMs": 61760
+        },
+        {
+          "word": "terakhir,",
+          "startMs": 61760,
+          "endMs": 62520
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "text": "plus bek andalan Murillo",
+      "startMs": 62520,
+      "endMs": 63750,
+      "words": [
+        {
+          "word": "plus",
+          "startMs": 62520,
+          "endMs": 62760
+        },
+        {
+          "word": "bek",
+          "startMs": 62820,
+          "endMs": 62988
+        },
+        {
+          "word": "andalan",
+          "startMs": 62988,
+          "endMs": 63380
+        },
+        {
+          "word": "Murillo",
+          "startMs": 63420,
+          "endMs": 63750
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "text": "kembali dari skorsing,",
+      "startMs": 63820,
+      "endMs": 64720,
+      "words": [
+        {
+          "word": "kembali",
+          "startMs": 63820,
+          "endMs": 64110
+        },
+        {
+          "word": "dari",
+          "startMs": 64220,
+          "endMs": 64420
+        },
+        {
+          "word": "skorsing,",
+          "startMs": 64420,
+          "endMs": 64720
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "text": "siap menopang ancaman",
+      "startMs": 65120,
+      "endMs": 66080,
+      "words": [
+        {
+          "word": "siap",
+          "startMs": 65120,
+          "endMs": 65360
+        },
+        {
+          "word": "menopang",
+          "startMs": 65360,
+          "endMs": 65680
+        },
+        {
+          "word": "ancaman",
+          "startMs": 65820,
+          "endMs": 66080
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "text": "Morgan Gibbs-White dan",
+      "startMs": 66280,
+      "endMs": 67300,
+      "words": [
+        {
+          "word": "Morgan",
+          "startMs": 66280,
+          "endMs": 66520
+        },
+        {
+          "word": "Gibbs-White",
+          "startMs": 66540,
+          "endMs": 67060
+        },
+        {
+          "word": "dan",
+          "startMs": 67060,
+          "endMs": 67300
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "text": "Liam Delap.",
+      "startMs": 67300,
+      "endMs": 67690,
+      "words": [
+        {
+          "word": "Liam",
+          "startMs": 67300,
+          "endMs": 67440
+        },
+        {
+          "word": "Delap.",
+          "startMs": 67440,
+          "endMs": 67690
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "text": "Satu-satunya",
+      "startMs": 68720,
+      "endMs": 68960,
+      "words": [
+        {
+          "word": "Satu-satunya",
+          "startMs": 68720,
+          "endMs": 68960
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "text": "celah yang wajib dimanfaatkan",
+      "startMs": 69240,
+      "endMs": 70400,
+      "words": [
+        {
+          "word": "celah",
+          "startMs": 69240,
+          "endMs": 69480
+        },
+        {
+          "word": "yang",
+          "startMs": 69500,
+          "endMs": 69620
+        },
+        {
+          "word": "wajib",
+          "startMs": 69620,
+          "endMs": 69860
+        },
+        {
+          "word": "dimanfaatkan",
+          "startMs": 69880,
+          "endMs": 70400
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "text": "Bruno Fernandes,",
+      "startMs": 70500,
+      "endMs": 71380,
+      "words": [
+        {
+          "word": "Bruno",
+          "startMs": 70500,
+          "endMs": 70740
+        },
+        {
+          "word": "Fernandes,",
+          "startMs": 70740,
+          "endMs": 71380
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "text": "Matheus Cunha,",
+      "startMs": 71600,
+      "endMs": 72400,
+      "words": [
+        {
+          "word": "Matheus",
+          "startMs": 71600,
+          "endMs": 71850
+        },
+        {
+          "word": "Cunha,",
+          "startMs": 71860,
+          "endMs": 72400
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "text": "dan Bryan Mbeumo adalah",
+      "startMs": 72400,
+      "endMs": 73960,
+      "words": [
+        {
+          "word": "dan",
+          "startMs": 72400,
+          "endMs": 72660
+        },
+        {
+          "word": "Bryan",
+          "startMs": 72660,
+          "endMs": 72960
+        },
+        {
+          "word": "Mbeumo",
+          "startMs": 72960,
+          "endMs": 73680
+        },
+        {
+          "word": "adalah",
+          "startMs": 73720,
+          "endMs": 73960
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "text": "rekor tandang Forest",
+      "startMs": 74030,
+      "endMs": 74920,
+      "words": [
+        {
+          "word": "rekor",
+          "startMs": 74030,
+          "endMs": 74240
+        },
+        {
+          "word": "tandang",
+          "startMs": 74340,
+          "endMs": 74580
+        },
+        {
+          "word": "Forest",
+          "startMs": 74660,
+          "endMs": 74920
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "text": "yang gagal menang di",
+      "startMs": 74920,
+      "endMs": 75980,
+      "words": [
+        {
+          "word": "yang",
+          "startMs": 74920,
+          "endMs": 75160
+        },
+        {
+          "word": "gagal",
+          "startMs": 75160,
+          "endMs": 75400
+        },
+        {
+          "word": "menang",
+          "startMs": 75480,
+          "endMs": 75720
+        },
+        {
+          "word": "di",
+          "startMs": 75740,
+          "endMs": 75980
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "text": "6 laga away beruntun,",
+      "startMs": 76000,
+      "endMs": 77320,
+      "words": [
+        {
+          "word": "6",
+          "startMs": 76000,
+          "endMs": 76240
+        },
+        {
+          "word": "laga",
+          "startMs": 76240,
+          "endMs": 76480
+        },
+        {
+          "word": "away",
+          "startMs": 76540,
+          "endMs": 76720
+        },
+        {
+          "word": "beruntun,",
+          "startMs": 76720,
+          "endMs": 77320
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "text": "serta catatan kuat",
+      "startMs": 77420,
+      "endMs": 78360,
+      "words": [
+        {
+          "word": "serta",
+          "startMs": 77420,
+          "endMs": 77660
+        },
+        {
+          "word": "catatan",
+          "startMs": 77760,
+          "endMs": 78000
+        },
+        {
+          "word": "kuat",
+          "startMs": 78140,
+          "endMs": 78360
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "text": "Man United yang menang",
+      "startMs": 78360,
+      "endMs": 79360,
+      "words": [
+        {
+          "word": "Man",
+          "startMs": 78360,
+          "endMs": 78600
+        },
+        {
+          "word": "United",
+          "startMs": 78660,
+          "endMs": 78900
+        },
+        {
+          "word": "yang",
+          "startMs": 78900,
+          "endMs": 79020
+        },
+        {
+          "word": "menang",
+          "startMs": 79020,
+          "endMs": 79360
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "text": "7 kali dari 9",
+      "startMs": 79360,
+      "endMs": 80440,
+      "words": [
+        {
+          "word": "7",
+          "startMs": 79360,
+          "endMs": 79600
+        },
+        {
+          "word": "kali",
+          "startMs": 79660,
+          "endMs": 79860
+        },
+        {
+          "word": "dari",
+          "startMs": 79860,
+          "endMs": 80100
+        },
+        {
+          "word": "9",
+          "startMs": 80200,
+          "endMs": 80440
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "text": "pertemuan kandang",
+      "startMs": 80470,
+      "endMs": 81120,
+      "words": [
+        {
+          "word": "pertemuan",
+          "startMs": 80470,
+          "endMs": 80700
+        },
+        {
+          "word": "kandang",
+          "startMs": 80900,
+          "endMs": 81120
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "text": "terakhir lawan Forest.",
+      "startMs": 81120,
+      "endMs": 82000,
+      "words": [
+        {
+          "word": "terakhir",
+          "startMs": 81120,
+          "endMs": 81450
+        },
+        {
+          "word": "lawan",
+          "startMs": 81480,
+          "endMs": 81730
+        },
+        {
+          "word": "Forest.",
+          "startMs": 81860,
+          "endMs": 82000
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "text": "Pochettino bahkan rela",
+      "startMs": 83740,
+      "endMs": 84800,
+      "words": [
+        {
+          "word": "Pochettino",
+          "startMs": 83740,
+          "endMs": 84140
+        },
+        {
+          "word": "bahkan",
+          "startMs": 84280,
+          "endMs": 84520
+        },
+        {
+          "word": "rela",
+          "startMs": 84600,
+          "endMs": 84800
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "text": "melewatkan perayaan",
+      "startMs": 84800,
+      "endMs": 85590,
+      "words": [
+        {
+          "word": "melewatkan",
+          "startMs": 84800,
+          "endMs": 85210
+        },
+        {
+          "word": "perayaan",
+          "startMs": 85260,
+          "endMs": 85590
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "text": "Natal demi laga wajib",
+      "startMs": 85680,
+      "endMs": 86600,
+      "words": [
+        {
+          "word": "Natal",
+          "startMs": 85680,
+          "endMs": 85880
+        },
+        {
+          "word": "demi",
+          "startMs": 85880,
+          "endMs": 86085
+        },
+        {
+          "word": "laga",
+          "startMs": 86085,
+          "endMs": 86290
+        },
+        {
+          "word": "wajib",
+          "startMs": 86360,
+          "endMs": 86600
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "text": "menang ini.",
+      "startMs": 86620,
+      "endMs": 86980,
+      "words": [
+        {
+          "word": "menang",
+          "startMs": 86620,
+          "endMs": 86860
+        },
+        {
+          "word": "ini.",
+          "startMs": 86860,
+          "endMs": 86980
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "text": "Supercomputer Opta masih",
+      "startMs": 87540,
+      "endMs": 88760,
+      "words": [
+        {
+          "word": "Supercomputer",
+          "startMs": 87540,
+          "endMs": 88100
+        },
+        {
+          "word": "Opta",
+          "startMs": 88160,
+          "endMs": 88440
+        },
+        {
+          "word": "masih",
+          "startMs": 88560,
+          "endMs": 88760
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "text": "memberi peluang 42,7%",
+      "startMs": 88760,
+      "endMs": 90480,
+      "words": [
+        {
+          "word": "memberi",
+          "startMs": 88760,
+          "endMs": 88980
+        },
+        {
+          "word": "peluang",
+          "startMs": 88980,
+          "endMs": 89660
+        },
+        {
+          "word": "42,7%",
+          "startMs": 89660,
+          "endMs": 90480
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "text": "buat Man United menang",
+      "startMs": 91030,
+      "endMs": 91940,
+      "words": [
+        {
+          "word": "buat",
+          "startMs": 91030,
+          "endMs": 91140
+        },
+        {
+          "word": "Man",
+          "startMs": 91140,
+          "endMs": 91380
+        },
+        {
+          "word": "United",
+          "startMs": 91460,
+          "endMs": 91700
+        },
+        {
+          "word": "menang",
+          "startMs": 91700,
+          "endMs": 91940
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "text": "di kandang.",
+      "startMs": 91940,
+      "endMs": 92240,
+      "words": [
+        {
+          "word": "di",
+          "startMs": 91940,
+          "endMs": 92040
+        },
+        {
+          "word": "kandang.",
+          "startMs": 92040,
+          "endMs": 92240
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "text": "Menurut kalian,",
+      "startMs": 93620,
+      "endMs": 94540,
+      "words": [
+        {
+          "word": "Menurut",
+          "startMs": 93620,
+          "endMs": 93860
+        },
+        {
+          "word": "kalian,",
+          "startMs": 94000,
+          "endMs": 94540
+        }
+      ]
+    },
+    {
+      "id": 79,
+      "text": "mampukah Man United",
+      "startMs": 94540,
+      "endMs": 95720,
+      "words": [
+        {
+          "word": "mampukah",
+          "startMs": 94540,
+          "endMs": 94960
+        },
+        {
+          "word": "Man",
+          "startMs": 95060,
+          "endMs": 95300
+        },
+        {
+          "word": "United",
+          "startMs": 95480,
+          "endMs": 95720
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "text": "bangkit dan keluar dari",
+      "startMs": 95760,
+      "endMs": 96880,
+      "words": [
+        {
+          "word": "bangkit",
+          "startMs": 95760,
+          "endMs": 96120
+        },
+        {
+          "word": "dan",
+          "startMs": 96120,
+          "endMs": 96360
+        },
+        {
+          "word": "keluar",
+          "startMs": 96380,
+          "endMs": 96650
+        },
+        {
+          "word": "dari",
+          "startMs": 96660,
+          "endMs": 96880
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "text": "zona degradasi malam ini,",
+      "startMs": 96880,
+      "endMs": 98010,
+      "words": [
+        {
+          "word": "zona",
+          "startMs": 96880,
+          "endMs": 97120
+        },
+        {
+          "word": "degradasi",
+          "startMs": 97120,
+          "endMs": 97520
+        },
+        {
+          "word": "malam",
+          "startMs": 97520,
+          "endMs": 97740
+        },
+        {
+          "word": "ini,",
+          "startMs": 97890,
+          "endMs": 98010
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "text": "atau justru Forest yang",
+      "startMs": 98440,
+      "endMs": 99460,
+      "words": [
+        {
+          "word": "atau",
+          "startMs": 98440,
+          "endMs": 98680
+        },
+        {
+          "word": "justru",
+          "startMs": 98700,
+          "endMs": 98940
+        },
+        {
+          "word": "Forest",
+          "startMs": 99100,
+          "endMs": 99340
+        },
+        {
+          "word": "yang",
+          "startMs": 99340,
+          "endMs": 99460
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "text": "memperpanjang mimpi",
+      "startMs": 99460,
+      "endMs": 100280,
+      "words": [
+        {
+          "word": "memperpanjang",
+          "startMs": 99460,
+          "endMs": 99940
+        },
+        {
+          "word": "mimpi",
+          "startMs": 100040,
+          "endMs": 100280
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "text": "buruk di",
+      "startMs": 100360,
+      "endMs": 100700,
+      "words": [
+        {
+          "word": "buruk",
+          "startMs": 100360,
+          "endMs": 100560
+        },
+        {
+          "word": "di",
+          "startMs": 100560,
+          "endMs": 100700
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "text": "Old Trafford?",
+      "startMs": 100700,
+      "endMs": 101040,
+      "words": [
+        {
+          "word": "Old",
+          "startMs": 100700,
+          "endMs": 100870
+        },
+        {
+          "word": "Trafford?",
+          "startMs": 100880,
+          "endMs": 101040
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "text": "Tulis prediksi skor",
+      "startMs": 101640,
+      "endMs": 102480,
+      "words": [
+        {
+          "word": "Tulis",
+          "startMs": 101640,
+          "endMs": 101880
+        },
+        {
+          "word": "prediksi",
+          "startMs": 101920,
+          "endMs": 102160
+        },
+        {
+          "word": "skor",
+          "startMs": 102240,
+          "endMs": 102480
+        }
+      ]
+    },
+    {
+      "id": 87,
+      "text": "kalian di",
+      "startMs": 102540,
+      "endMs": 102780,
+      "words": [
+        {
+          "word": "kalian",
+          "startMs": 102540,
+          "endMs": 102680
+        },
+        {
+          "word": "di",
+          "startMs": 102680,
+          "endMs": 102780
+        }
+      ]
+    },
+    {
+      "id": 88,
+      "text": "kolom komentar,",
+      "startMs": 102780,
+      "endMs": 103600,
+      "words": [
+        {
+          "word": "kolom",
+          "startMs": 102780,
+          "endMs": 103000
+        },
+        {
+          "word": "komentar,",
+          "startMs": 103000,
+          "endMs": 103600
+        }
+      ]
+    },
+    {
+      "id": 89,
+      "text": "dan jangan lupa follow",
+      "startMs": 103600,
+      "endMs": 104660,
+      "words": [
+        {
+          "word": "dan",
+          "startMs": 103600,
+          "endMs": 103800
+        },
+        {
+          "word": "jangan",
+          "startMs": 103800,
+          "endMs": 103940
+        },
+        {
+          "word": "lupa",
+          "startMs": 103940,
+          "endMs": 104300
+        },
+        {
+          "word": "follow",
+          "startMs": 104300,
+          "endMs": 104660
+        }
+      ]
+    },
+    {
+      "id": 90,
+      "text": "The United Indo biar",
+      "startMs": 104660,
+      "endMs": 105940,
+      "words": [
+        {
+          "word": "The",
+          "startMs": 104660,
+          "endMs": 104960
+        },
+        {
+          "word": "United",
+          "startMs": 104960,
+          "endMs": 105300
+        },
+        {
+          "word": "Indo",
+          "startMs": 105300,
+          "endMs": 105640
+        },
+        {
+          "word": "biar",
+          "startMs": 105720,
+          "endMs": 105940
+        }
+      ]
+    },
+    {
+      "id": 91,
+      "text": "nggak ketinggalan update",
+      "startMs": 105940,
+      "endMs": 106840,
+      "words": [
+        {
+          "word": "nggak",
+          "startMs": 105940,
+          "endMs": 106020
+        },
+        {
+          "word": "ketinggalan",
+          "startMs": 106020,
+          "endMs": 106620
+        },
+        {
+          "word": "update",
+          "startMs": 106640,
+          "endMs": 106840
+        }
+      ]
+    },
+    {
+      "id": 92,
+      "text": "terbaru seputar",
+      "startMs": 106840,
+      "endMs": 107510,
+      "words": [
+        {
+          "word": "terbaru",
+          "startMs": 106840,
+          "endMs": 107140
+        },
+        {
+          "word": "seputar",
+          "startMs": 107140,
+          "endMs": 107510
+        }
+      ]
+    },
+    {
+      "id": 93,
+      "text": "Manchester United lainnya.",
+      "startMs": 107700,
+      "endMs": 108530,
+      "words": [
+        {
+          "word": "Manchester",
+          "startMs": 107700,
+          "endMs": 108000
+        },
+        {
+          "word": "United",
+          "startMs": 108080,
+          "endMs": 108320
+        },
+        {
+          "word": "lainnya.",
+          "startMs": 108340,
+          "endMs": 108530
+        }
+      ]
+    }
+  ],
+  "silences": [
+    {
+      "startMs": 4240,
+      "endMs": 4570,
+      "durationMs": 330
+    },
+    {
+      "startMs": 6050,
+      "endMs": 6470,
+      "durationMs": 420
+    },
+    {
+      "startMs": 11020,
+      "endMs": 11390,
+      "durationMs": 370
+    },
+    {
+      "startMs": 12080,
+      "endMs": 12310,
+      "durationMs": 230
+    },
+    {
+      "startMs": 13510,
+      "endMs": 14760,
+      "durationMs": 1250
+    },
+    {
+      "startMs": 18530,
+      "endMs": 18880,
+      "durationMs": 350
+    },
+    {
+      "startMs": 21150,
+      "endMs": 21690,
+      "durationMs": 540
+    },
+    {
+      "startMs": 21760,
+      "endMs": 22080,
+      "durationMs": 320
+    },
+    {
+      "startMs": 22610,
+      "endMs": 23070,
+      "durationMs": 460
+    },
+    {
+      "startMs": 25720,
+      "endMs": 26090,
+      "durationMs": 370
+    },
+    {
+      "startMs": 27580,
+      "endMs": 27830,
+      "durationMs": 250
+    },
+    {
+      "startMs": 29830,
+      "endMs": 30160,
+      "durationMs": 330
+    },
+    {
+      "startMs": 34520,
+      "endMs": 35180,
+      "durationMs": 660
+    },
+    {
+      "startMs": 35310,
+      "endMs": 35560,
+      "durationMs": 250
+    },
+    {
+      "startMs": 37440,
+      "endMs": 37880,
+      "durationMs": 440
+    },
+    {
+      "startMs": 41410,
+      "endMs": 41730,
+      "durationMs": 320
+    },
+    {
+      "startMs": 43920,
+      "endMs": 44400,
+      "durationMs": 480
+    },
+    {
+      "startMs": 44530,
+      "endMs": 44750,
+      "durationMs": 220
+    },
+    {
+      "startMs": 45570,
+      "endMs": 45870,
+      "durationMs": 300
+    },
+    {
+      "startMs": 46790,
+      "endMs": 47070,
+      "durationMs": 280
+    },
+    {
+      "startMs": 47720,
+      "endMs": 47900,
+      "durationMs": 180
+    },
+    {
+      "startMs": 49450,
+      "endMs": 49900,
+      "durationMs": 450
+    },
+    {
+      "startMs": 54160,
+      "endMs": 54820,
+      "durationMs": 660
+    },
+    {
+      "startMs": 54850,
+      "endMs": 55520,
+      "durationMs": 670
+    },
+    {
+      "startMs": 55550,
+      "endMs": 55820,
+      "durationMs": 270
+    },
+    {
+      "startMs": 56490,
+      "endMs": 56750,
+      "durationMs": 260
+    },
+    {
+      "startMs": 59610,
+      "endMs": 60000,
+      "durationMs": 390
+    },
+    {
+      "startMs": 62050,
+      "endMs": 62290,
+      "durationMs": 240
+    },
+    {
+      "startMs": 64690,
+      "endMs": 64980,
+      "durationMs": 290
+    },
+    {
+      "startMs": 67580,
+      "endMs": 68140,
+      "durationMs": 560
+    },
+    {
+      "startMs": 68260,
+      "endMs": 68550,
+      "durationMs": 290
+    },
+    {
+      "startMs": 71120,
+      "endMs": 71400,
+      "durationMs": 280
+    },
+    {
+      "startMs": 73270,
+      "endMs": 73520,
+      "durationMs": 250
+    },
+    {
+      "startMs": 77000,
+      "endMs": 77280,
+      "durationMs": 280
+    },
+    {
+      "startMs": 81920,
+      "endMs": 82560,
+      "durationMs": 640
+    },
+    {
+      "startMs": 82710,
+      "endMs": 83060,
+      "durationMs": 350
+    },
+    {
+      "startMs": 83320,
+      "endMs": 83650,
+      "durationMs": 330
+    },
+    {
+      "startMs": 86880,
+      "endMs": 87350,
+      "durationMs": 470
+    },
+    {
+      "startMs": 92210,
+      "endMs": 92930,
+      "durationMs": 720
+    },
+    {
+      "startMs": 93070,
+      "endMs": 93520,
+      "durationMs": 450
+    },
+    {
+      "startMs": 94120,
+      "endMs": 94420,
+      "durationMs": 300
+    },
+    {
+      "startMs": 97730,
+      "endMs": 98180,
+      "durationMs": 450
+    },
+    {
+      "startMs": 101000,
+      "endMs": 101550,
+      "durationMs": 550
+    },
+    {
+      "startMs": 103310,
+      "endMs": 103460,
+      "durationMs": 150
+    },
+    {
+      "startMs": 105340,
+      "endMs": 105630,
+      "durationMs": 290
+    },
+    {
+      "startMs": 108490,
+      "endMs": 108690,
+      "durationMs": 200
+    }
+  ]
+}

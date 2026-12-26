@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "2026-12-27-man-united-vs-forest-preview",
+  "topicType": "match-preview",
+  "createdAt": "2026-12-26T21:51:38.234Z",
+  "userPrompt": "Gunakan skill /the-united-indo dan buatkan video nya dan render di github actions. Subtitle Matheus Kunya nya ditulis Matheus Cunha",
+  "renderTarget": "github",
+  "notes": [
+    "Pre-match review Man United vs Nottingham Forest (Premier League Matchweek 17, 27 Dec 2026).",
+    "Subtitle spelling verified: Matheus Cunha (never Matheus Kunya), Bryan Mbeumo, Mauricio Pochettino, Oliver Glasner, Morgan Gibbs-White, Liam Delap.",
+    "Club naming rule applied across all on-screen text: Man United.",
+    "Dynamic Old Trafford night backdrop and fresh Dec 26 2026 Pochettino press/matchday photos used."
+  ]
+}
