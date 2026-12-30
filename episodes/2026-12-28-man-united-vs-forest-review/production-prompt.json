@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "2026-12-28-man-united-vs-forest-review",
+  "topicType": "post-match-review",
+  "createdAt": "2026-12-27T19:09:42.427Z",
+  "userPrompt": "Gunakan skill /the-united-indo dan buatkan video nya dan render di github actions",
+  "renderTarget": "github",
+  "notes": [
+    "Post-match review Man United 2-0 Nottingham Forest (Premier League Matchweek 17, 27 Dec 2026).",
+    "Subtitle spelling verified: Senne Lammens, Youri Tielemans, Noussair Mazraoui, Patrick Dorgu, Matheus Cunha, Kobbie Mainoo, Marcus Rashford, Bruno Fernandes, Mauricio Pochettino.",
+    "Club naming rule applied across all on-screen text: Man United.",
+    "100% authentic Dec 27 2026 match photos from ManUtd.com report + current 2026/27 official studio portraits + fresh Old Trafford Trinity backdrop & fresh night Pochettino portrait."
+  ]
+}

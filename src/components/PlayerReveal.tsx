@@ -245,8 +245,10 @@ export const PlayerReveal: React.FC<PlayerRevealProps> = ({
                 style={{
                   width: "100%",
                   height: "100%",
-                  objectFit: "cover",
+                  objectFit: player.photoFit ?? "cover",
                   objectPosition: player.objectPosition ?? "50% 14%",
+                  transform: player.photoScale ? `scale(${player.photoScale})` : undefined,
+                  transformOrigin: "50% 25%",
                   filter: "contrast(1.08) saturate(1.06)",
                 }}
               />

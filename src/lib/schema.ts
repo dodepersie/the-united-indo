@@ -171,8 +171,11 @@ export type PlayerCardData = {
   readonly subTag?: string;
   readonly photo: string;
   readonly objectPosition?: string;
+  readonly photoFit?: "cover" | "contain";
+  readonly photoScale?: number;
   readonly goals?: number;
   readonly assists?: number;
+  readonly yellowCard?: boolean;
 };
 
 export type PlayerRatingData = {
@@ -277,6 +280,7 @@ export type PlayerSpotlightScene = BaseSceneConfig & {
   readonly type: "player-spotlight";
   readonly direction?: "left" | "right" | "up";
   readonly badgeHeader?: string;
+  readonly clubCrest?: string;
   readonly extraCrest?: string;
   readonly extraCrestLabel?: string;
   readonly hideNumberBadge?: boolean;
@@ -290,7 +294,7 @@ export type PlayerGridScene = BaseSceneConfig & {
   readonly titleLine1: string;
   readonly titleLine2: string;
   readonly accentColor: string;
-  readonly layout: "three-col" | "two-by-two" | "two-col";
+  readonly layout: "three-col" | "two-by-two" | "two-col" | "five-grid" | "six-grid";
   readonly footerNote?: string;
   readonly items: ReadonlyArray<{
     readonly player: PlayerCardData;

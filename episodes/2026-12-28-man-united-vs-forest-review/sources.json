@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "2026-12-28-man-united-vs-forest-review",
+  "updatedAt": "2026-12-27T19:09:42.427Z",
+  "sources": [
+    {
+      "name": "Manchester United Official (ManUtd.com)",
+      "title": "Report: Manchester United 2 Nottingham Forest 0 (27 Dec 2026) & Official Match Photos",
+      "date": "2026-12-27",
+      "url": "https://www.manutd.com/en/news/report-manchester-united-2-nottingham-forest-0-dec-2026"
+    },
+    {
+      "name": "FotMob",
+      "title": "Man United 2-0 Nottingham Forest — Live Match Stats, Lineups & Player Ratings (MW17)",
+      "date": "2026-12-27",
+      "url": "https://www.fotmob.com/matches/nottingham-forest-vs-manchester-united/3gnwkc#5795582"
+    },
+    {
+      "name": "Opta Analyst / The Guardian",
+      "title": "Rashford ends 756-day drought & Man United become 92nd team in top 4 tiers to keep a clean sheet",
+      "date": "2026-12-27",
+      "url": "https://www.theguardian.com"
+    },
+    {
+      "name": "Evening Standard / Sports Mole",
+      "title": "Why Matheus Cunha missed Man United vs Nottingham Forest (minor injury & illness)",
+      "date": "2026-12-27",
+      "url": "https://www.standard.co.uk"
+    }
+  ]
+}

@@ -33,7 +33,7 @@ type SquadAvailabilityGridProps = {
   readonly titleLine2: string;
   readonly accentColor: string;
   readonly items: readonly GridItem[];
-  readonly layout: "three-col" | "two-by-two" | "two-col";
+  readonly layout: "three-col" | "two-by-two" | "two-col" | "five-grid" | "six-grid";
   readonly footerNote?: string;
 };
 
@@ -73,8 +73,16 @@ export const SquadAvailabilityGrid: React.FC<SquadAvailabilityGridProps> = ({
     },
   );
 
+  const isCompactMulti = layout === "five-grid" || layout === "six-grid";
+  const isThreeWide = layout === "three-col" || isCompactMulti;
   const cardHeight =
-    layout === "two-by-two" ? 335 : layout === "three-col" ? 585 : 630;
+    isCompactMulti
+      ? 338
+      : layout === "two-by-two"
+        ? 335
+        : layout === "three-col"
+          ? 585
+          : 630;
 
   return (
     <AbsoluteFill
@@ -143,7 +151,7 @@ export const SquadAvailabilityGrid: React.FC<SquadAvailabilityGridProps> = ({
           <div
             style={{
               fontFamily: FONTS.headline,
-              fontSize: layout === "two-by-two" ? 66 : 74,
+              fontSize: isCompactMulti ? 62 : layout === "two-by-two" ? 66 : 74,
               lineHeight: 0.96,
               letterSpacing: "0.025em",
               color: COLORS.text,
@@ -158,13 +166,24 @@ export const SquadAvailabilityGrid: React.FC<SquadAvailabilityGridProps> = ({
         </div>
 
         <div
-          style={{
-            display: "grid",
-            gridTemplateColumns:
-              layout === "three-col" ? "repeat(3, 1fr)" : "repeat(2, 1fr)",
-            gap: layout === "three-col" ? 16 : 20,
-            width: 900,
-          }}
+          style={
+            layout === "five-grid"
+              ? {
+                  display: "flex",
+                  flexWrap: "wrap",
+                  justifyContent: "center",
+                  gap: 16,
+                  width: 900,
+                }
+              : {
+                  display: "grid",
+                  gridTemplateColumns: isThreeWide
+                    ? "repeat(3, 1fr)"
+                    : "repeat(2, 1fr)",
+                  gap: isThreeWide ? 16 : 20,
+                  width: 900,
+                }
+          }
         >
           {items.map(({ player, revealAtSec }, idx) => {
             const pColor = getStatusColor(player.category);
@@ -199,6 +218,7 @@ export const SquadAvailabilityGrid: React.FC<SquadAvailabilityGridProps> = ({
                 key={player.id}
                 data-grid-card={player.id}
                 style={{
+                  width: layout === "five-grid" ? 286 : undefined,
                   height: cardHeight,
                   borderRadius: 24,
                   overflow: "hidden",
@@ -218,8 +238,12 @@ export const SquadAvailabilityGrid: React.FC<SquadAvailabilityGridProps> = ({
                   style={{
                     width: "100%",
                     height: "100%",
-                    objectFit: "cover",
+                    objectFit: player.photoFit ?? "cover",
                     objectPosition: player.objectPosition ?? "50% 14%",
+                    transform: player.photoScale
+                      ? `scale(${player.photoScale})`
+                      : undefined,
+                    transformOrigin: "50% 28%",
                     filter: "contrast(1.08) saturate(1.04)",
                   }}
                 />
@@ -255,15 +279,14 @@ export const SquadAvailabilityGrid: React.FC<SquadAvailabilityGridProps> = ({
                       style={{
                         fontFamily: FONTS.headline,
                         fontSize: (() => {
-                          const displayName =
-                            layout === "three-col"
-                              ? (player.shortName ?? player.name)
-                              : player.name;
-                          if (layout === "three-col") {
-                            if (displayName.length >= 17) return 28;
-                            if (displayName.length >= 15) return 31;
-                            if (displayName.length >= 13) return 34;
-                            return 38;
+                          const displayName = isThreeWide
+                            ? (player.shortName ?? player.name)
+                            : player.name;
+                          if (isThreeWide) {
+                            if (displayName.length >= 17) return 26;
+                            if (displayName.length >= 15) return 29;
+                            if (displayName.length >= 13) return 32;
+                            return 36;
                           }
                           if (layout === "two-by-two") {
                             return displayName.length >= 16 ? 36 : 42;
@@ -279,18 +302,22 @@ export const SquadAvailabilityGrid: React.FC<SquadAvailabilityGridProps> = ({
                         textOverflow: "ellipsis",
                       }}
                     >
-                      {layout === "three-col"
+                      {isThreeWide
                         ? (player.shortName ?? player.name)
                         : player.name}
                     </div>
-                    {(player.goals ?? 0) > 0 || (player.assists ?? 0) > 0 ? (
+                    {(player.goals ?? 0) > 0 ||
+                    (player.assists ?? 0) > 0 ||
+                    Boolean(player.yellowCard) ? (
                       <div style={{ flexShrink: 0 }}>
                         <FotMobContributionBadges
                           goals={player.goals}
                           assists={player.assists}
+                          yellowCard={player.yellowCard}
                           goalsAtSec={revealAtSec + 0.12}
                           assistsAtSec={revealAtSec + 0.18}
-                          size={layout === "three-col" ? 32 : 38}
+                          yellowCardAtSec={revealAtSec + 0.16}
+                          size={isThreeWide ? 30 : 38}
                         />
                       </div>
                     ) : null}

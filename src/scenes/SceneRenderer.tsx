@@ -747,7 +747,69 @@ const ScoreboardStoryView: React.FC<{
       />
 
       {scene.headlineLines && scene.headlineLines.length > 0 ? (
-        <KineticTypography lines={scene.headlineLines} delaySec={0.2} />
+        <div
+          style={{
+            position: "relative",
+            overflow: "hidden",
+            width: 900,
+            padding: "26px 36px 24px",
+            borderRadius: 22,
+            background:
+              "linear-gradient(180deg, rgba(16, 18, 24, 0.86) 0%, rgba(8, 9, 12, 0.94) 100%)",
+            backdropFilter: "blur(24px) saturate(160%)",
+            WebkitBackdropFilter: "blur(24px) saturate(160%)",
+            border: "1.5px solid rgba(255, 255, 255, 0.14)",
+            boxShadow: "0 18px 44px rgba(0, 0, 0, 0.55)",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 6,
+            textAlign: "center",
+            backfaceVisibility: "hidden",
+          }}
+        >
+          <div
+            style={{
+              position: "absolute",
+              top: 0,
+              left: 0,
+              right: 0,
+              height: 4,
+              background: `linear-gradient(90deg, transparent 0%, ${COLORS.primary} 20%, ${COLORS.primary} 80%, transparent 100%)`,
+            }}
+          />
+          <div
+            style={{
+              position: "relative",
+              fontFamily: FONTS.headline,
+              fontSize: 56,
+              lineHeight: 1.04,
+              letterSpacing: "0.02em",
+              color: scene.headlineLines[0].color ?? "#FFFFFF",
+              textTransform: "uppercase",
+              textShadow: "0 4px 16px rgba(0, 0, 0, 0.7)",
+            }}
+          >
+            {scene.headlineLines[0].text}
+          </div>
+          {scene.headlineLines[1] ? (
+            <div
+              style={{
+                position: "relative",
+                fontFamily: FONTS.headline,
+                fontSize: 52,
+                lineHeight: 1.04,
+                letterSpacing: "0.02em",
+                color: scene.headlineLines[1].color ?? COLORS.highlight,
+                textTransform: "uppercase",
+                textShadow: "0 4px 16px rgba(0, 0, 0, 0.7)",
+              }}
+            >
+              {scene.headlineLines[1].text}
+            </div>
+          ) : null}
+        </div>
       ) : null}
     </div>
   );
@@ -780,6 +842,7 @@ export const SceneRenderer: React.FC<SceneRendererProps> = ({
             player={scene.player}
             direction={scene.direction}
             badgeHeader={scene.badgeHeader}
+            clubCrest={scene.clubCrest ?? scene.extraCrest}
             extraCrest={scene.extraCrest}
             extraCrestLabel={scene.extraCrestLabel}
             hideNumberBadge={scene.hideNumberBadge}

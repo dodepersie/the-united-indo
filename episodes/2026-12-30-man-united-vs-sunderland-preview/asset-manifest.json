@@ -1,0 +1,349 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "2026-12-30-man-united-vs-sunderland-preview",
+  "updatedAt": "2026-12-29T22:21:39.925Z",
+  "assets": [
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/voiceover.wav",
+      "role": "narration",
+      "sourcePageUrl": "user-upload://uploaded_media_1798582084668.wav",
+      "creatorCredit": "User-uploaded Google AI Studio TTS narration (Enya)",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "User-supplied original narration"
+    },
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/audio/documentary-score.wav",
+      "role": "bgm",
+      "sourcePageUrl": "local://scripts/generate-bgm.mjs",
+      "creatorCredit": "Synthesized locally by scripts/generate-bgm.mjs",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "Project-generated original BGM"
+    },
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/images/andrey-santos.jpg",
+      "role": "player-or-coach-portrait",
+      "sourcePageUrl": "https://www.manutd.com",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27)",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "Official club photography / squad portrait"
+    },
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/images/backdrop-old-trafford-sunderland.jpg",
+      "role": "dynamic-backdrop",
+      "sourcePageUrl": "https://commons.wikimedia.org",
+      "creatorCredit": "Wikimedia Commons (CC BY-SA)",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "Creative Commons / Wikimedia editorial"
+    },
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/images/benjamin-sesko.jpg",
+      "role": "player-or-coach-portrait",
+      "sourcePageUrl": "https://www.manutd.com",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27)",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "Official club photography / squad portrait"
+    },
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/images/brian-brobbey.jpg",
+      "role": "player-or-coach-portrait",
+      "sourcePageUrl": "https://commons.wikimedia.org",
+      "creatorCredit": "Wikimedia Commons (CC BY-SA)",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "Creative Commons / Wikimedia editorial"
+    },
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/images/bruno-fernandes.jpg",
+      "role": "player-or-coach-portrait",
+      "sourcePageUrl": "https://www.manutd.com",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27)",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "Official club photography / squad portrait"
+    },
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/images/carlos-baleba.jpg",
+      "role": "player-or-coach-portrait",
+      "sourcePageUrl": "https://www.manutd.com",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27)",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "Official club photography / squad portrait"
+    },
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/images/granit-xhaka.jpg",
+      "role": "player-or-coach-portrait",
+      "sourcePageUrl": "https://commons.wikimedia.org",
+      "creatorCredit": "Wikimedia Commons (CC BY-SA)",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "Creative Commons / Wikimedia editorial"
+    },
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/images/harry-maguire.jpg",
+      "role": "player-or-coach-portrait",
+      "sourcePageUrl": "https://www.manutd.com",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27)",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "Official club photography / squad portrait"
+    },
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/images/hero-man-united-sunderland-preview.jpg",
+      "role": "editorial-photo",
+      "sourcePageUrl": "https://www.manutd.com",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27)",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "Official club photography / squad portrait"
+    },
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/images/joshua-zirkzee.jpg",
+      "role": "player-or-coach-portrait",
+      "sourcePageUrl": "https://www.manutd.com",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27)",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "Official club photography / squad portrait"
+    },
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/images/leny-yoro.jpg",
+      "role": "player-or-coach-portrait",
+      "sourcePageUrl": "https://www.manutd.com",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27)",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "Official club photography / squad portrait"
+    },
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/images/lisandro-martinez.jpg",
+      "role": "player-or-coach-portrait",
+      "sourcePageUrl": "https://www.manutd.com",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27)",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "Official club photography / squad portrait"
+    },
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/images/luke-shaw.jpg",
+      "role": "player-or-coach-portrait",
+      "sourcePageUrl": "https://www.manutd.com",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27)",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "Official club photography / squad portrait"
+    },
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/images/man-united-training-sunderland.jpg",
+      "role": "editorial-photo",
+      "sourcePageUrl": "https://www.manutd.com",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27)",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "Official club photography / squad portrait"
+    },
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/images/manuel-ugarte.jpg",
+      "role": "player-or-coach-portrait",
+      "sourcePageUrl": "https://www.manutd.com",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27)",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "Official club photography / squad portrait"
+    },
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/images/marcus-rashford.jpg",
+      "role": "player-or-coach-portrait",
+      "sourcePageUrl": "https://www.manutd.com",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27)",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "Official club photography / squad portrait"
+    },
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/images/martinez-training-sunderland.jpg",
+      "role": "editorial-photo",
+      "sourcePageUrl": "https://www.manutd.com",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27)",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "Official club photography / squad portrait"
+    },
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/images/mason-mount.jpg",
+      "role": "player-or-coach-portrait",
+      "sourcePageUrl": "https://www.manutd.com",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27)",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "Official club photography / squad portrait"
+    },
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/images/matheus-cunha.jpg",
+      "role": "player-or-coach-portrait",
+      "sourcePageUrl": "https://www.manutd.com",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27)",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "Official club photography / squad portrait"
+    },
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/images/matthijs-de-ligt.jpg",
+      "role": "player-or-coach-portrait",
+      "sourcePageUrl": "https://www.manutd.com",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27)",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "Official club photography / squad portrait"
+    },
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/images/nilson-angulo.jpg",
+      "role": "player-or-coach-portrait",
+      "sourcePageUrl": "https://commons.wikimedia.org",
+      "creatorCredit": "Wikimedia Commons (CC BY-SA)",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "Creative Commons / Wikimedia editorial"
+    },
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/images/patrick-dorgu.jpg",
+      "role": "player-or-coach-portrait",
+      "sourcePageUrl": "https://www.manutd.com",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27)",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "Official club photography / squad portrait"
+    },
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/images/pochettino-privilege-sunderland.jpg",
+      "role": "editorial-photo",
+      "sourcePageUrl": "https://www.manutd.com",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27)",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "Official club photography / squad portrait"
+    },
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/images/pochettino-sunderland-presser.jpg",
+      "role": "editorial-photo",
+      "sourcePageUrl": "https://www.manutd.com",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27)",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "Official club photography / squad portrait"
+    },
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/images/rashford-action-forest.jpg",
+      "role": "player-or-coach-portrait",
+      "sourcePageUrl": "https://www.manutd.com",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27)",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "Official club photography / squad portrait"
+    },
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/images/regis-le-bris.jpg",
+      "role": "player-or-coach-portrait",
+      "sourcePageUrl": "https://commons.wikimedia.org",
+      "creatorCredit": "Wikimedia Commons (CC BY-SA)",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "Creative Commons / Wikimedia editorial"
+    },
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/images/senne-lammens-celebration.jpg",
+      "role": "player-or-coach-portrait",
+      "sourcePageUrl": "https://www.manutd.com",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27)",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "Official club photography / squad portrait"
+    },
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/images/senne-lammens.jpg",
+      "role": "player-or-coach-portrait",
+      "sourcePageUrl": "https://www.manutd.com",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27)",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "Official club photography / squad portrait"
+    },
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/images/tielemans-celebration-forest.jpg",
+      "role": "player-or-coach-portrait",
+      "sourcePageUrl": "https://www.manutd.com",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27)",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "Official club photography / squad portrait"
+    },
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/images/wilson-isidor.jpg",
+      "role": "player-or-coach-portrait",
+      "sourcePageUrl": "https://commons.wikimedia.org",
+      "creatorCredit": "Wikimedia Commons (CC BY-SA)",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "Creative Commons / Wikimedia editorial"
+    },
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/images/youri-tielemans.jpg",
+      "role": "player-or-coach-portrait",
+      "sourcePageUrl": "https://www.manutd.com",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27)",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "Official club photography / squad portrait"
+    },
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/logos/crest-crystal-palace.png",
+      "role": "club-crest",
+      "sourcePageUrl": "https://football-logos.cc",
+      "creatorCredit": "Official club crest (transparent PNG)",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "Editorial club crest emblem"
+    },
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/logos/crest-fulham.png",
+      "role": "club-crest",
+      "sourcePageUrl": "https://football-logos.cc",
+      "creatorCredit": "Official club crest (transparent PNG)",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "Editorial club crest emblem"
+    },
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/logos/crest-ipswich.png",
+      "role": "club-crest",
+      "sourcePageUrl": "https://football-logos.cc",
+      "creatorCredit": "Official club crest (transparent PNG)",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "Editorial club crest emblem"
+    },
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/logos/crest-nottingham-forest.png",
+      "role": "club-crest",
+      "sourcePageUrl": "https://football-logos.cc",
+      "creatorCredit": "Official club crest (transparent PNG)",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "Editorial club crest emblem"
+    },
+    {
+      "path": "episodes/2026-12-30-man-united-vs-sunderland-preview/logos/crest-sunderland.png",
+      "role": "club-crest",
+      "sourcePageUrl": "https://football-logos.cc",
+      "creatorCredit": "Official club crest (transparent PNG)",
+      "date": "2026-12-30",
+      "verified": true,
+      "usagePermission": "Editorial club crest emblem"
+    }
+  ]
+}

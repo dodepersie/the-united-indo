@@ -1,6 +1,6 @@
 import React from "react";
 import { useGsapTimeline } from "@remotion/gsap";
-import { Img, useCurrentFrame, useVideoConfig } from "remotion";
+import { Easing, Img, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { resolveAsset } from "../lib/assets";
 import {
   formatCountUpNumber,
@@ -252,6 +252,27 @@ export const LeagueTableCard: React.FC<LeagueTableCardProps> = ({
           {rows.map((row, idx) => {
             const isHighlighted = Boolean(row.highlight);
             const accent = row.highlightColor ?? COLORS.primary;
+            const hlStartFrame =
+              isHighlighted && row.highlightAtSec !== undefined
+                ? Math.round(row.highlightAtSec * fps)
+                : 0;
+            const hlT = isHighlighted
+              ? row.highlightAtSec !== undefined
+                ? interpolate(
+                    frame,
+                    [hlStartFrame, hlStartFrame + Math.max(1, Math.round(0.42 * fps))],
+                    [0, 1],
+                    {
+                      extrapolateLeft: "clamp",
+                      extrapolateRight: "clamp",
+                      easing: Easing.out(Easing.cubic),
+                    },
+                  )
+                : 1
+              : 0;
+            const hlSweepX = interpolate(hlT, [0, 1], [-260, 920]);
+            const hlSweepOp = interpolate(hlT, [0, 0.25, 0.85, 1], [0, 0.85, 0.35, 0]);
+            const rowActive = hlT > 0.05;
             const rowCountT = getCountUpProgress(
               frame,
               fps,
@@ -317,19 +338,20 @@ export const LeagueTableCard: React.FC<LeagueTableCardProps> = ({
                     display: "grid",
                     gridTemplateColumns: "74px 1fr 78px 92px 104px",
                     alignItems: "center",
-                    padding: isHighlighted
-                      ? "18px 18px 18px 22px"
-                      : "14px 18px 14px 22px",
+                    padding: "16px 18px 16px 22px",
                     borderRadius: 16,
                     overflow: "hidden",
-                    backgroundColor: isHighlighted
-                      ? "rgba(18, 12, 18, 0.68)"
+                    backgroundColor: rowActive
+                      ? "rgba(22, 14, 22, 0.72)"
                       : "rgba(16, 20, 32, 0.44)",
-                    border: isHighlighted
+                    border: rowActive
                       ? `2.5px solid ${accent}`
                       : "1.5px solid rgba(255,255,255,0.14)",
-                    boxShadow: isHighlighted
-                      ? "0 12px 30px rgba(0, 0, 0, 0.52)"
+                    boxShadow: rowActive
+                      ? `0 12px 32px rgba(0, 0, 0, 0.56), 0 0 ${Math.round(24 * hlT)}px ${accent}48`
+                      : "none",
+                    transform: rowActive
+                      ? `scale(${interpolate(hlT, [0, 0.5, 1], [1, 1.022, 1.01])})`
                       : "none",
                     backfaceVisibility: "hidden",
                     WebkitBackfaceVisibility: "hidden",
@@ -342,8 +364,8 @@ export const LeagueTableCard: React.FC<LeagueTableCardProps> = ({
                       top: 0,
                       bottom: 0,
                       left: 0,
-                      width: isHighlighted ? 8 : 4,
-                      backgroundColor: isHighlighted
+                      width: rowActive ? 9 : 4,
+                      backgroundColor: rowActive
                         ? accent
                         : row.position >= relegationCutoffPos
                           ? "rgba(229, 57, 53, 0.55)"
@@ -351,18 +373,31 @@ export const LeagueTableCard: React.FC<LeagueTableCardProps> = ({
                     }}
                   />
 
-                  {/* Animated highlight tint overlay on spoken cue */}
+                  {/* Animated highlight tint overlay + light sweep on spoken cue */}
                   {isHighlighted ? (
-                    <div
-                      data-lt-glow={idx}
-                      style={{
-                        position: "absolute",
-                        inset: 0,
-                        background: `linear-gradient(90deg, ${accent}38 0%, ${accent}14 60%, transparent 100%)`,
-                        opacity: row.highlightAtSec !== undefined ? 0 : 1,
-                        pointerEvents: "none",
-                      }}
-                    />
+                    <>
+                      <div
+                        style={{
+                          position: "absolute",
+                          inset: 0,
+                          background: `linear-gradient(90deg, ${accent}44 0%, ${accent}1A 62%, transparent 100%)`,
+                          opacity: hlT,
+                          pointerEvents: "none",
+                        }}
+                      />
+                      <div
+                        style={{
+                          position: "absolute",
+                          top: 0,
+                          bottom: 0,
+                          width: 240,
+                          transform: `translate3d(${hlSweepX}px, 0, 0)`,
+                          background: `linear-gradient(90deg, transparent 0%, ${accent}66 50%, transparent 100%)`,
+                          opacity: hlSweepOp,
+                          pointerEvents: "none",
+                        }}
+                      />
+                    </>
                   ) : null}
 
                   {/* Position pill */}
@@ -378,7 +413,7 @@ export const LeagueTableCard: React.FC<LeagueTableCardProps> = ({
                         width: 52,
                         height: 46,
                         borderRadius: 11,
-                        backgroundColor: isHighlighted
+                        backgroundColor: rowActive
                           ? accent
                           : row.position >= relegationCutoffPos
                             ? "rgba(229, 57, 53, 0.26)"
@@ -388,7 +423,7 @@ export const LeagueTableCard: React.FC<LeagueTableCardProps> = ({
                         justifyContent: "center",
                         fontFamily: FONTS.headline,
                         fontSize: 32,
-                        color: "#FFFFFF",
+                        color: rowActive && accent === "#FFD43B" ? "#0A0B10" : "#FFFFFF",
                       }}
                     >
                       {row.position}

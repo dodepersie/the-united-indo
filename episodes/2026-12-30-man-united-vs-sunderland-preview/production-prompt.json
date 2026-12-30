@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "2026-12-30-man-united-vs-sunderland-preview",
+  "createdAt": "2026-12-29T22:21:39.925Z",
+  "mode": "AUTO_PRODUCTION",
+  "topicType": "match-preview",
+  "userPrompt": "Gunakan skill /the-united-indo dan edit video prematch Manchester United vs Sunderland ini",
+  "narrationFile": "episodes/2026-12-30-man-united-vs-sunderland-preview/voiceover.wav",
+  "durationMs": 164090,
+  "fps": 120
+}

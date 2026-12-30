@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "2026-12-30-man-united-vs-sunderland-preview",
+  "updatedAt": "2026-12-29T22:21:39.925Z",
+  "sources": [
+    {
+      "name": "Manchester United Official (manutd.com)",
+      "url": "https://www.manutd.com/en/news/team-news-for-united-v-sunderland-30-dec-2026",
+      "type": "official",
+      "date": "2026-12-29",
+      "notes": "Team news, Lisandro Martinez training return, Pochettino press conference quotes"
+    },
+    {
+      "name": "Fabrizio Romano / Diario AS",
+      "url": "https://www.facebook.com/fabrizioromanoherewego",
+      "type": "journalist",
+      "date": "2026-12-30",
+      "notes": "Breaking: Matheus Cunha to miss Sunderland match with minor muscle discomfort, expected back in under two weeks"
+    },
+    {
+      "name": "Premier League Official / ESPN Standings API",
+      "url": "https://www.premierleague.com",
+      "type": "official",
+      "date": "2026-12-30",
+      "notes": "MW17 table (15th Sunderland 17 pts, 16th Coventry 16 pts, 17th Man United 14 pts, 18th Fulham 13 pts), MW18 schedule & referee Stuart Attwell"
+    },
+    {
+      "name": "Opta / WhoScored / Sports Mole",
+      "url": "https://www.whoscored.com",
+      "type": "stats",
+      "date": "2026-12-30",
+      "notes": "Man United 322 shots, 95 SOT, 23 goals, 35 conceded; Sunderland 56 SOT, 16 goals; Premier League H2H 24-3"
+    },
+    {
+      "name": "Evening Standard & Manchester Evening News",
+      "url": "https://www.standard.co.uk",
+      "type": "press",
+      "date": "2026-12-29",
+      "notes": "Open training absences (Mount, Zirkzee), Patrick Dorgu training return, Bruno Fernandes & Andrey Santos yellow card watch"
+    },
+    {
+      "name": "The Northern Echo",
+      "url": "https://www.thenorthernecho.co.uk",
+      "type": "press",
+      "date": "2026-12-29",
+      "notes": "Regis Le Bris press conference: Wilson Isidor ready to start, Brian Brobbey rehab setback, Nilson Angulo suspended, Xhaka/Meunier/Talbi/Browne out"
+    }
+  ]
+}

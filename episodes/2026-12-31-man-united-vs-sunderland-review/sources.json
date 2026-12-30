@@ -1,0 +1,39 @@
+{
+  "episodeId": "2026-12-31-man-united-vs-sunderland-review",
+  "verifiedAt": "2026-12-30T22:14:45.663Z",
+  "sources": [
+    {
+      "name": "FotMob",
+      "url": "https://www.fotmob.com/matches/sunderland-vs-manchester-united/2wgr5i#5795592",
+      "type": "match-stats-and-table",
+      "verifiedFacts": [
+        "Final score Man United 2-0 Sunderland (HT 1-0), Premier League MW 18, Dec 30, 2026, Old Trafford",
+        "Goals: Marcus Rashford 2' (assist Bryan Mbeumo), Bruno Fernandes 67' (assist Marcus Rashford)",
+        "25' Bruno Fernandes penalty saved by Robin Roefs",
+        "Possession 59%-41%, xG 1.64-0.33, Shots 9-6, Shots on target 4-0, Big chances 3-0",
+        "MOTM Marcus Rashford 8.6; Bruno Fernandes 8.2; Harry Maguire 8.2; Kobbie Mainoo 7.9 (95% passes); Andrey Santos 7.5 (98% passes)",
+        "Table MW 18: 15. Man United (17 pts, GD -10), 16. Sunderland (17 pts, GD -11), 17. Coventry City (16 pts, GD -21), 18. Fulham (13 pts, GD -13)"
+      ]
+    },
+    {
+      "name": "ManUtd.com",
+      "url": "https://www.manutd.com/en/news/report-manchester-united-2-sunderland-0",
+      "type": "official-club-report-and-photos"
+    },
+    {
+      "name": "Instagram @manutd",
+      "url": "https://www.instagram.com/manutd/",
+      "type": "official-club-match-photos"
+    },
+    {
+      "name": "BBC Sport",
+      "url": "https://www.bbc.co.uk/sport/football/live/cm6227gd9776t",
+      "type": "match-live-report-and-photos"
+    },
+    {
+      "name": "Evening Standard",
+      "url": "https://www.standard.co.uk/sport/football/man-utd-sunderland-premier-league-relegation-b1310694.html",
+      "type": "match-report-and-photos"
+    }
+  ]
+}

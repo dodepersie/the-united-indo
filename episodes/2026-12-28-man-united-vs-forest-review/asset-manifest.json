@@ -1,0 +1,277 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "2026-12-28-man-united-vs-forest-review",
+  "updatedAt": "2026-12-27T19:09:42.427Z",
+  "assets": [
+    {
+      "path": "episodes/2026-12-28-man-united-vs-forest-review/voiceover.wav",
+      "role": "narration",
+      "sourcePageUrl": "user-upload://uploaded_media_1798398046605.wav",
+      "creatorCredit": "User-uploaded Google AI Studio TTS narration (female voice, corrected pronunciations)",
+      "date": "2026-12-28",
+      "verified": true,
+      "usagePermission": "User-supplied original narration"
+    },
+    {
+      "path": "episodes/2026-12-28-man-united-vs-forest-review/audio/documentary-score.wav",
+      "role": "bgm",
+      "sourcePageUrl": "local://scripts/generate-bgm.mjs",
+      "creatorCredit": "Synthesized locally by scripts/generate-bgm.mjs",
+      "date": "2026-12-28",
+      "verified": true,
+      "usagePermission": "Project-generated original BGM"
+    },
+    {
+      "path": "episodes/2026-12-28-man-united-vs-forest-review/images/backdrop-old-trafford-trinity.jpg",
+      "role": "dynamic-backdrop",
+      "sourcePageUrl": "https://www.manutd.com/en/news/report-manchester-united-2-nottingham-forest-0-dec-2026",
+      "creatorCredit": "Manchester United Official (manutd.com)",
+      "date": "2026-12-27",
+      "verified": true,
+      "usagePermission": "Editorial stadium backdrop photography"
+    },
+    {
+      "path": "episodes/2026-12-28-man-united-vs-forest-review/images/hero-rashford-celebration.jpg",
+      "role": "match-photo-hero",
+      "sourcePageUrl": "https://www.manutd.com/en/news/report-manchester-united-2-nottingham-forest-0-dec-2026",
+      "creatorCredit": "Manchester United Official (manutd.com)",
+      "date": "2026-12-27",
+      "verified": true,
+      "usagePermission": "Authentic Dec 27 2026 match photography (Marcus Rashford goal celebration vs Forest)"
+    },
+    {
+      "path": "episodes/2026-12-28-man-united-vs-forest-review/images/tielemans-celebration-forest.jpg",
+      "role": "match-photo",
+      "sourcePageUrl": "https://www.manutd.com/en/news/report-manchester-united-2-nottingham-forest-0-dec-2026",
+      "creatorCredit": "Manchester United Official (manutd.com)",
+      "date": "2026-12-27",
+      "verified": true,
+      "usagePermission": "Authentic Dec 27 2026 match photography (Youri Tielemans heart celebration vs Forest)"
+    },
+    {
+      "path": "episodes/2026-12-28-man-united-vs-forest-review/images/tielemans-goal-action.jpg",
+      "role": "match-photo",
+      "sourcePageUrl": "https://www.manutd.com/en/news/report-manchester-united-2-nottingham-forest-0-dec-2026",
+      "creatorCredit": "Manchester United Official (manutd.com)",
+      "date": "2026-12-27",
+      "verified": true,
+      "usagePermission": "Authentic Dec 27 2026 match photography (Youri Tielemans strike vs Forest)"
+    },
+    {
+      "path": "episodes/2026-12-28-man-united-vs-forest-review/images/rashford-action-forest.jpg",
+      "role": "match-photo",
+      "sourcePageUrl": "https://www.manutd.com/en/news/united-beat-forest-player-of-the-match-voting-open-27-dec-2026",
+      "creatorCredit": "Manchester United Official (manutd.com)",
+      "date": "2026-12-27",
+      "verified": true,
+      "usagePermission": "Authentic Dec 27 2026 match photography (Marcus Rashford action vs Forest)"
+    },
+    {
+      "path": "episodes/2026-12-28-man-united-vs-forest-review/images/mainoo-tackle-forest.jpg",
+      "role": "match-photo",
+      "sourcePageUrl": "https://www.manutd.com/en/news/report-manchester-united-2-nottingham-forest-0-dec-2026",
+      "creatorCredit": "Manchester United Official (manutd.com)",
+      "date": "2026-12-27",
+      "verified": true,
+      "usagePermission": "Authentic Dec 27 2026 match photography (Kobbie Mainoo tackle vs Forest)"
+    },
+    {
+      "path": "episodes/2026-12-28-man-united-vs-forest-review/images/bruno-tunnel-forest.jpg",
+      "role": "match-photo",
+      "sourcePageUrl": "https://www.manutd.com/en/news/united-beat-forest-player-of-the-match-voting-open-27-dec-2026",
+      "creatorCredit": "Manchester United Official (manutd.com)",
+      "date": "2026-12-27",
+      "verified": true,
+      "usagePermission": "Authentic Dec 27 2026 matchday photography (Bruno Fernandes tunnel walkout)"
+    },
+    {
+      "path": "episodes/2026-12-28-man-united-vs-forest-review/images/pochettino-old-trafford-night.jpg",
+      "role": "coach-photo",
+      "sourcePageUrl": "https://www.manutd.com/en/news/united-beat-forest-player-of-the-match-voting-open-27-dec-2026",
+      "creatorCredit": "Manchester United Official (manutd.com)",
+      "date": "2026-12-27",
+      "verified": true,
+      "usagePermission": "Fresh Dec 27 2026 touchline photography (Mauricio Pochettino)"
+    },
+    {
+      "path": "episodes/2026-12-28-man-united-vs-forest-review/images/senne-lammens-celebration.jpg",
+      "role": "match-photo",
+      "sourcePageUrl": "https://www.manutd.com/en/news/senne-lammens-a-lot-to-learn-from-today",
+      "creatorCredit": "Manchester United Official (manutd.com)",
+      "date": "2026-12-27",
+      "verified": true,
+      "usagePermission": "Editorial club matchday photography (Senne Lammens 2026/27 kit)"
+    },
+    {
+      "path": "episodes/2026-12-28-man-united-vs-forest-review/images/marcus-rashford.jpg",
+      "role": "official-player-portrait",
+      "sourcePageUrl": "https://www.manutd.com/en/players-and-staff/detail/marcus-rashford",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27 Squad)",
+      "date": "2026-12-28",
+      "verified": true,
+      "usagePermission": "Official club first-team studio portrait"
+    },
+    {
+      "path": "episodes/2026-12-28-man-united-vs-forest-review/images/youri-tielemans.jpg",
+      "role": "official-player-portrait",
+      "sourcePageUrl": "https://www.manutd.com/en/players-and-staff/detail/youri-tielemans",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27 Squad)",
+      "date": "2026-12-28",
+      "verified": true,
+      "usagePermission": "Official club first-team studio portrait"
+    },
+    {
+      "path": "episodes/2026-12-28-man-united-vs-forest-review/images/bruno-fernandes.jpg",
+      "role": "official-player-portrait",
+      "sourcePageUrl": "https://www.manutd.com/en/players-and-staff/detail/bruno-fernandes",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27 Squad)",
+      "date": "2026-12-28",
+      "verified": true,
+      "usagePermission": "Official club first-team studio portrait"
+    },
+    {
+      "path": "episodes/2026-12-28-man-united-vs-forest-review/images/kobbie-mainoo.jpg",
+      "role": "official-player-portrait",
+      "sourcePageUrl": "https://www.manutd.com/en/players-and-staff/detail/kobbie-mainoo",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27 Squad)",
+      "date": "2026-12-28",
+      "verified": true,
+      "usagePermission": "Official club first-team studio portrait"
+    },
+    {
+      "path": "episodes/2026-12-28-man-united-vs-forest-review/images/patrick-dorgu.jpg",
+      "role": "official-player-portrait",
+      "sourcePageUrl": "https://www.manutd.com/en/players-and-staff/detail/patrick-dorgu",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27 Squad)",
+      "date": "2026-12-28",
+      "verified": true,
+      "usagePermission": "Official club first-team studio portrait"
+    },
+    {
+      "path": "episodes/2026-12-28-man-united-vs-forest-review/images/noussair-mazraoui.jpg",
+      "role": "official-player-portrait",
+      "sourcePageUrl": "https://www.manutd.com/en/players-and-staff/detail/noussair-mazraoui",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27 Squad)",
+      "date": "2026-12-28",
+      "verified": true,
+      "usagePermission": "Official club first-team studio portrait"
+    },
+    {
+      "path": "episodes/2026-12-28-man-united-vs-forest-review/images/mason-mount.jpg",
+      "role": "official-player-portrait",
+      "sourcePageUrl": "https://www.manutd.com/en/players-and-staff/detail/mason-mount",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27 Squad)",
+      "date": "2026-12-28",
+      "verified": true,
+      "usagePermission": "Official club first-team studio portrait"
+    },
+    {
+      "path": "episodes/2026-12-28-man-united-vs-forest-review/images/senne-lammens.jpg",
+      "role": "official-player-portrait",
+      "sourcePageUrl": "https://www.manutd.com/en/players-and-staff/detail/senne-lammens",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27 Squad)",
+      "date": "2026-12-28",
+      "verified": true,
+      "usagePermission": "Official club first-team studio portrait"
+    },
+    {
+      "path": "episodes/2026-12-28-man-united-vs-forest-review/images/harry-maguire.jpg",
+      "role": "official-player-portrait",
+      "sourcePageUrl": "https://www.manutd.com/en/players-and-staff/detail/harry-maguire",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27 Squad)",
+      "date": "2026-12-28",
+      "verified": true,
+      "usagePermission": "Official club first-team studio portrait"
+    },
+    {
+      "path": "episodes/2026-12-28-man-united-vs-forest-review/images/luke-shaw.jpg",
+      "role": "official-player-portrait",
+      "sourcePageUrl": "https://www.manutd.com/en/players-and-staff/detail/luke-shaw",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27 Squad)",
+      "date": "2026-12-28",
+      "verified": true,
+      "usagePermission": "Official club first-team studio portrait"
+    },
+    {
+      "path": "episodes/2026-12-28-man-united-vs-forest-review/images/matheus-cunha.jpg",
+      "role": "official-player-portrait",
+      "sourcePageUrl": "https://www.manutd.com/en/players-and-staff/detail/matheus-cunha",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27 Squad)",
+      "date": "2026-12-28",
+      "verified": true,
+      "usagePermission": "Official club first-team studio portrait"
+    },
+    {
+      "path": "episodes/2026-12-28-man-united-vs-forest-review/images/lisandro-martinez.jpg",
+      "role": "official-player-portrait",
+      "sourcePageUrl": "https://www.manutd.com/en/players-and-staff/detail/lisandro-martinez",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27 Squad)",
+      "date": "2026-12-28",
+      "verified": true,
+      "usagePermission": "Official club first-team studio portrait"
+    },
+    {
+      "path": "episodes/2026-12-28-man-united-vs-forest-review/images/matthijs-de-ligt.jpg",
+      "role": "official-player-portrait",
+      "sourcePageUrl": "https://www.manutd.com/en/players-and-staff/detail/matthijs-de-ligt",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27 Squad)",
+      "date": "2026-12-28",
+      "verified": true,
+      "usagePermission": "Official club first-team studio portrait"
+    },
+    {
+      "path": "episodes/2026-12-28-man-united-vs-forest-review/images/leny-yoro.jpg",
+      "role": "official-player-portrait",
+      "sourcePageUrl": "https://www.manutd.com/en/players-and-staff/detail/leny-yoro",
+      "creatorCredit": "Manchester United Official (manutd.com, 2026/27 Squad)",
+      "date": "2026-12-28",
+      "verified": true,
+      "usagePermission": "Official club first-team studio portrait"
+    },
+    {
+      "path": "episodes/2026-12-28-man-united-vs-forest-review/logos/crest-nottingham-forest.png",
+      "role": "club-crest",
+      "sourcePageUrl": "https://football-logos.cc",
+      "creatorCredit": "Official club crest (transparent PNG)",
+      "date": "2026-12-28",
+      "verified": true,
+      "usagePermission": "Editorial club crest emblem"
+    },
+    {
+      "path": "episodes/2026-12-28-man-united-vs-forest-review/logos/crest-fulham.png",
+      "role": "club-crest",
+      "sourcePageUrl": "https://football-logos.cc",
+      "creatorCredit": "Official club crest (transparent PNG)",
+      "date": "2026-12-28",
+      "verified": true,
+      "usagePermission": "Editorial club crest emblem"
+    },
+    {
+      "path": "episodes/2026-12-28-man-united-vs-forest-review/logos/crest-ipswich.png",
+      "role": "club-crest",
+      "sourcePageUrl": "https://football-logos.cc",
+      "creatorCredit": "Official club crest (transparent PNG)",
+      "date": "2026-12-28",
+      "verified": true,
+      "usagePermission": "Editorial club crest emblem"
+    },
+    {
+      "path": "episodes/2026-12-28-man-united-vs-forest-review/logos/crest-crystal-palace.png",
+      "role": "club-crest",
+      "sourcePageUrl": "https://football-logos.cc",
+      "creatorCredit": "Official club crest (transparent PNG)",
+      "date": "2026-12-28",
+      "verified": true,
+      "usagePermission": "Editorial club crest emblem"
+    },
+    {
+      "path": "episodes/2026-12-28-man-united-vs-forest-review/logos/crest-sunderland.png",
+      "role": "club-crest",
+      "sourcePageUrl": "https://football-logos.cc",
+      "creatorCredit": "Official club crest (transparent PNG)",
+      "date": "2026-12-28",
+      "verified": true,
+      "usagePermission": "Editorial club crest emblem"
+    }
+  ]
+}

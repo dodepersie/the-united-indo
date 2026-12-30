@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "2026-12-31-man-united-vs-sunderland-review",
+  "createdAt": "2026-12-30T21:50:31.502Z",
+  "topicType": "news-story",
+  "editorialBrief": {
+    "title": "The United Indo — 2026-12-31-man-united-vs-sunderland-review",
+    "summary": "",
+    "language": "id-ID",
+    "deliverables": {
+      "video": true,
+      "thumbnail": false,
+      "poster": false
+    }
+  },
+  "narration": {
+    "provider": "elevenlabs",
+    "audioFile": "",
+    "scriptText": ""
+  },
+  "notes": []
+}

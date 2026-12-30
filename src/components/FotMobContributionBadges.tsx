@@ -59,6 +59,39 @@ export const FotMobAssistIcon: React.FC<IconProps> = ({ size }) => (
   </svg>
 );
 
+/**
+ * Official FotMob Yellow Card icon inside dark circular FotMob badge.
+ */
+export const FotMobYellowCardIcon: React.FC<IconProps> = ({ size }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 40 40"
+    fill="none"
+    style={{ display: "block", flexShrink: 0 }}
+  >
+    <circle
+      cx="20"
+      cy="20"
+      r="18.5"
+      fill="#1C1E26"
+      stroke="rgba(255, 212, 59, 0.55)"
+      strokeWidth="2.4"
+    />
+    <rect
+      x="13.5"
+      y="9.5"
+      width="13"
+      height="20"
+      rx="2.6"
+      fill="#FFD43B"
+      stroke="#FFF3BF"
+      strokeWidth="1"
+      transform="rotate(-8 20 19.5)"
+    />
+  </svg>
+);
+
 type StackedIconGroupProps = {
   readonly kind: "goal" | "assist";
   readonly count: number;
@@ -172,26 +205,45 @@ export const FotMobIconStack: React.FC<StackedIconGroupProps> = ({
 type FotMobContributionBadgesProps = {
   readonly goals?: number;
   readonly assists?: number;
+  readonly yellowCard?: boolean;
   readonly goalsAtSec?: number;
   readonly assistsAtSec?: number;
+  readonly yellowCardAtSec?: number;
   readonly size?: number;
   readonly showLabel?: boolean;
 };
 
 /**
- * Renders FotMob Goal and/or Assist badge stacks together for a player.
+ * Renders FotMob Goal, Assist, and/or Yellow Card badges together for a player.
  */
 export const FotMobContributionBadges: React.FC<
   FotMobContributionBadgesProps
 > = ({
   goals = 0,
   assists = 0,
+  yellowCard = false,
   goalsAtSec = 0.16,
   assistsAtSec = 0.22,
+  yellowCardAtSec = 0.2,
   size = 42,
   showLabel = false,
 }) => {
-  if (goals <= 0 && assists <= 0) return null;
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  if (goals <= 0 && assists <= 0 && !yellowCard) return null;
+
+  const ycStart = Math.max(0, Math.round(yellowCardAtSec * fps));
+  const ycT = interpolate(
+    frame,
+    [ycStart, ycStart + Math.max(1, Math.round(0.32 * fps))],
+    [0, 1],
+    {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+      easing: Easing.out(Easing.cubic),
+    },
+  );
 
   return (
     <div
@@ -219,6 +271,20 @@ export const FotMobContributionBadges: React.FC<
           revealAtSec={assistsAtSec}
           showLabel={showLabel}
         />
+      ) : null}
+      {yellowCard && ycT > 0.001 ? (
+        <div
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            opacity: ycT,
+            transform: `translate3d(0, ${interpolate(ycT, [0, 1], [10, 0])}px, 0) scale(${interpolate(ycT, [0, 1], [0.82, 1])})`,
+            filter: "drop-shadow(0 4px 10px rgba(255, 212, 59, 0.45))",
+            backfaceVisibility: "hidden",
+          }}
+        >
+          <FotMobYellowCardIcon size={size} />
+        </div>
       ) : null}
     </div>
   );
