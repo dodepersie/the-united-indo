@@ -92,6 +92,30 @@ export const FotMobYellowCardIcon: React.FC<IconProps> = ({ size }) => (
   </svg>
 );
 
+/**
+ * Official FotMob-style Injury icon (crisp white medical cross inside red circular badge).
+ */
+export const FotMobInjuryIcon: React.FC<IconProps> = ({ size }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 40 40"
+    fill="none"
+    style={{ display: "block", flexShrink: 0 }}
+  >
+    <circle
+      cx="20"
+      cy="20"
+      r="18.5"
+      fill="#E53935"
+      stroke="rgba(255, 255, 255, 0.72)"
+      strokeWidth="2.2"
+    />
+    <rect x="17" y="10.5" width="6" height="19" rx="1.6" fill="#FFFFFF" />
+    <rect x="10.5" y="17" width="19" height="6" rx="1.6" fill="#FFFFFF" />
+  </svg>
+);
+
 type StackedIconGroupProps = {
   readonly kind: "goal" | "assist";
   readonly count: number;
@@ -206,15 +230,17 @@ type FotMobContributionBadgesProps = {
   readonly goals?: number;
   readonly assists?: number;
   readonly yellowCard?: boolean;
+  readonly injured?: boolean;
   readonly goalsAtSec?: number;
   readonly assistsAtSec?: number;
   readonly yellowCardAtSec?: number;
+  readonly injuredAtSec?: number;
   readonly size?: number;
   readonly showLabel?: boolean;
 };
 
 /**
- * Renders FotMob Goal, Assist, and/or Yellow Card badges together for a player.
+ * Renders FotMob Goal, Assist, Yellow Card, and/or Injury badges together for a player.
  */
 export const FotMobContributionBadges: React.FC<
   FotMobContributionBadgesProps
@@ -222,21 +248,35 @@ export const FotMobContributionBadges: React.FC<
   goals = 0,
   assists = 0,
   yellowCard = false,
+  injured = false,
   goalsAtSec = 0.16,
   assistsAtSec = 0.22,
   yellowCardAtSec = 0.2,
+  injuredAtSec = 0.16,
   size = 42,
   showLabel = false,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  if (goals <= 0 && assists <= 0 && !yellowCard) return null;
+  if (goals <= 0 && assists <= 0 && !yellowCard && !injured) return null;
 
   const ycStart = Math.max(0, Math.round(yellowCardAtSec * fps));
   const ycT = interpolate(
     frame,
     [ycStart, ycStart + Math.max(1, Math.round(0.32 * fps))],
+    [0, 1],
+    {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+      easing: Easing.out(Easing.cubic),
+    },
+  );
+
+  const injStart = Math.max(0, Math.round(injuredAtSec * fps));
+  const injT = interpolate(
+    frame,
+    [injStart, injStart + Math.max(1, Math.round(0.3 * fps))],
     [0, 1],
     {
       extrapolateLeft: "clamp",
@@ -284,6 +324,20 @@ export const FotMobContributionBadges: React.FC<
           }}
         >
           <FotMobYellowCardIcon size={size} />
+        </div>
+      ) : null}
+      {injured && injT > 0.001 ? (
+        <div
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            opacity: injT,
+            transform: `translate3d(0, ${interpolate(injT, [0, 1], [10, 0])}px, 0) scale(${interpolate(injT, [0, 1], [0.82, 1])})`,
+            filter: "drop-shadow(0 4px 10px rgba(229, 57, 53, 0.55))",
+            backfaceVisibility: "hidden",
+          }}
+        >
+          <FotMobInjuryIcon size={size} />
         </div>
       ) : null}
     </div>

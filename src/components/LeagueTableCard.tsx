@@ -290,9 +290,52 @@ export const LeagueTableCard: React.FC<LeagueTableCardProps> = ({
               idx > 0 &&
               row.position === relegationCutoffPos &&
               rows[idx - 1].position < relegationCutoffPos;
+            const showGapDivider =
+              idx > 0 &&
+              !showCutoffDivider &&
+              row.position - rows[idx - 1].position > 1;
 
             return (
               <React.Fragment key={row.team}>
+                {showGapDivider ? (
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 14,
+                      padding: "4px 12px",
+                    }}
+                  >
+                    <div
+                      style={{
+                        flex: 1,
+                        height: 1.5,
+                        background:
+                          "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.28) 100%)",
+                      }}
+                    />
+                    <span
+                      style={{
+                        fontFamily: FONTS.statistics,
+                        fontSize: 18,
+                        fontWeight: 800,
+                        letterSpacing: "0.32em",
+                        color: "rgba(255,255,255,0.52)",
+                        lineHeight: 1,
+                      }}
+                    >
+                      • • •
+                    </span>
+                    <div
+                      style={{
+                        flex: 1,
+                        height: 1.5,
+                        background:
+                          "linear-gradient(90deg, rgba(255,255,255,0.28) 0%, transparent 100%)",
+                      }}
+                    />
+                  </div>
+                ) : null}
                 {showCutoffDivider ? (
                   <div
                     style={{

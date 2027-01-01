@@ -308,15 +308,18 @@ export const SquadAvailabilityGrid: React.FC<SquadAvailabilityGridProps> = ({
                     </div>
                     {(player.goals ?? 0) > 0 ||
                     (player.assists ?? 0) > 0 ||
-                    Boolean(player.yellowCard) ? (
+                    Boolean(player.yellowCard) ||
+                    Boolean(player.injured) ? (
                       <div style={{ flexShrink: 0 }}>
                         <FotMobContributionBadges
                           goals={player.goals}
                           assists={player.assists}
                           yellowCard={player.yellowCard}
+                          injured={player.injured}
                           goalsAtSec={revealAtSec + 0.12}
                           assistsAtSec={revealAtSec + 0.18}
                           yellowCardAtSec={revealAtSec + 0.16}
+                          injuredAtSec={revealAtSec + 0.12}
                           size={isThreeWide ? 30 : 38}
                         />
                       </div>

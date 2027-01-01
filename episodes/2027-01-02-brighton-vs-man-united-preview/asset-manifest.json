@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "2027-01-02-brighton-vs-man-united-preview",
+  "updatedAt": "2027-01-01T03:36:09.494305+00:00",
+  "assets": [
+    {
+      "path": "episodes/2027-01-02-brighton-vs-man-united-preview/voiceover.wav",
+      "type": "audio",
+      "credit": "Google AI Studio TTS (Enya)",
+      "verified": true
+    },
+    {
+      "path": "episodes/2027-01-02-brighton-vs-man-united-preview/audio/documentary-score.wav",
+      "type": "music",
+      "credit": "The United Indo shared library",
+      "verified": true
+    },
+    {
+      "path": "episodes/2027-01-02-brighton-vs-man-united-preview/logos/crest-brighton.png",
+      "type": "logo",
+      "credit": "Premier League badges (t36)",
+      "verified": true
+    },
+    {
+      "path": "episodes/2027-01-02-brighton-vs-man-united-preview/logos/crest-tottenham.png",
+      "type": "logo",
+      "credit": "Premier League badges (t6)",
+      "verified": true
+    },
+    {
+      "path": "episodes/2027-01-02-brighton-vs-man-united-preview/images/backdrop-amex-stadium.jpg",
+      "type": "backdrop",
+      "credit": "StadiumGuide (Amex Stadium)",
+      "verified": true
+    },
+    {
+      "path": "episodes/2027-01-02-brighton-vs-man-united-preview/images/mu-pochettino-jan-signings.jpg",
+      "type": "photo",
+      "credit": "ManUtd.com (scoreplay.io)",
+      "verified": true
+    },
+    {
+      "path": "episodes/2027-01-02-brighton-vs-man-united-preview/images/mu-pochettino-sunderland-react.jpg",
+      "type": "photo",
+      "credit": "ManUtd.com (scoreplay.io)",
+      "verified": true
+    },
+    {
+      "path": "episodes/2027-01-02-brighton-vs-man-united-preview/images/mu-pochettino-mainoo-mid.jpg",
+      "type": "photo",
+      "credit": "ManUtd.com (scoreplay.io)",
+      "verified": true
+    },
+    {
+      "path": "episodes/2027-01-02-brighton-vs-man-united-preview/images/mu-pochettino-rashford-top.jpg",
+      "type": "photo",
+      "credit": "ManUtd.com (scoreplay.io)",
+      "verified": true
+    },
+    {
+      "path": "episodes/2027-01-02-brighton-vs-man-united-preview/images/fabian-hurzeler-presser.jpg",
+      "type": "photo",
+      "credit": "Brighton & Hove Albion Official (30 Dec 2026)",
+      "verified": true
+    },
+    {
+      "path": "episodes/2027-01-02-brighton-vs-man-united-preview/images/match-brighton-0-3-mu-clean.webp",
+      "type": "photo",
+      "credit": "The Guardian (24 May 2026)",
+      "verified": true
+    },
+    {
+      "path": "episodes/2027-01-02-brighton-vs-man-united-preview/images/brighton-gross.png",
+      "type": "portrait",
+      "credit": "Brighton & Hove Albion Official 2026/27",
+      "verified": true
+    },
+    {
+      "path": "episodes/2027-01-02-brighton-vs-man-united-preview/images/brighton-kostoulas.png",
+      "type": "portrait",
+      "credit": "Brighton & Hove Albion Official 2026/27",
+      "verified": true
+    },
+    {
+      "path": "episodes/2027-01-02-brighton-vs-man-united-preview/images/brighton-hinshelwood.png",
+      "type": "portrait",
+      "credit": "Brighton & Hove Albion Official 2026/27",
+      "verified": true
+    },
+    {
+      "path": "episodes/2027-01-02-brighton-vs-man-united-preview/images/brighton-verbruggen.png",
+      "type": "portrait",
+      "credit": "Brighton & Hove Albion Official 2026/27",
+      "verified": true
+    },
+    {
+      "path": "episodes/2027-01-02-brighton-vs-man-united-preview/images/brighton-boscagli.png",
+      "type": "portrait",
+      "credit": "Brighton & Hove Albion Official 2026/27",
+      "verified": true
+    },
+    {
+      "path": "episodes/2027-01-02-brighton-vs-man-united-preview/images/brighton-dunk.png",
+      "type": "portrait",
+      "credit": "Brighton & Hove Albion Official 2026/27",
+      "verified": true
+    },
+    {
+      "path": "episodes/2027-01-02-brighton-vs-man-united-preview/images/brighton-mitoma.png",
+      "type": "portrait",
+      "credit": "Brighton & Hove Albion Official 2026/27",
+      "verified": true
+    },
+    {
+      "path": "episodes/2027-01-02-brighton-vs-man-united-preview/images/brighton-ferguson.png",
+      "type": "portrait",
+      "credit": "Brighton & Hove Albion Official 2026/27",
+      "verified": true
+    }
+  ]
+}

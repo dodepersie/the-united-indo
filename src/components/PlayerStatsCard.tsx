@@ -62,6 +62,204 @@ export const PlayerStatsCard: React.FC<PlayerStatsCardProps> = ({
     config: { damping: 18, stiffness: 200 },
   });
 
+  const isUnifiedBars =
+    stats.length > 0 && stats.every((s) => s.suffix === "%");
+
+  if (isUnifiedBars) {
+    return (
+      <div style={{ width: 900 }}>
+        <div
+          style={{
+            position: "relative",
+            width: 900,
+            borderRadius: 28,
+            overflow: "hidden",
+            ...LIQUID_GLASS_CARD_STYLE,
+            backfaceVisibility: "hidden",
+            opacity: interpolate(frame, [0, Math.round(0.14 * fps)], [0, 1], {
+              extrapolateLeft: "clamp",
+              extrapolateRight: "clamp",
+            }),
+            transform: `translateY(${interpolate(headerEnter, [0, 1], [-22, 0])}px)`,
+          }}
+        >
+          <LiquidGlassSheen borderRadius={28} />
+
+          {/* Unified Crimson-to-Obsidian Header */}
+          <div
+            style={{
+              position: "relative",
+              padding: "22px 30px",
+              background:
+                "linear-gradient(125deg, rgba(218, 41, 28, 0.72) 0%, rgba(130, 18, 22, 0.56) 56%, rgba(16, 20, 32, 0.44) 100%)",
+              borderBottom: "1.5px solid rgba(255, 255, 255, 0.20)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}
+          >
+            <div>
+              {matchLabel?.trim() ? (
+                <div
+                  style={{
+                    fontFamily: FONTS.statistics,
+                    fontSize: 21,
+                    fontWeight: 800,
+                    letterSpacing: "0.14em",
+                    color: COLORS.highlight,
+                    textTransform: "uppercase",
+                    marginBottom: 4,
+                  }}
+                >
+                  {matchLabel}
+                </div>
+              ) : null}
+              <div
+                style={{
+                  fontFamily: FONTS.headline,
+                  fontSize: 48,
+                  color: "#FFFFFF",
+                  letterSpacing: "0.025em",
+                  lineHeight: 1.0,
+                  textTransform: "uppercase",
+                }}
+              >
+                {playerTitle}
+              </div>
+            </div>
+            {roleBadge?.trim() ? (
+              <div
+                style={{
+                  padding: "8px 18px",
+                  borderRadius: 999,
+                  ...LIQUID_GLASS_PILL_STYLE,
+                  fontFamily: FONTS.statistics,
+                  fontSize: 20,
+                  fontWeight: 800,
+                  color: COLORS.highlight,
+                  letterSpacing: "0.12em",
+                  textTransform: "uppercase",
+                  lineHeight: 1,
+                }}
+              >
+                {roleBadge}
+              </div>
+            ) : null}
+          </div>
+
+          {/* All percentage bar rows inside ONE unified liquid-glass card */}
+          <div style={{ position: "relative", padding: "12px 30px 26px" }}>
+            {stats.map((stat, idx) => {
+              const revealFrame = Math.round(stat.revealAtSec * fps);
+              const isRevealed = frame >= revealFrame;
+              const local = Math.max(0, frame - revealFrame);
+              const rawT = isRevealed
+                ? interpolate(local, [0, Math.round(0.9 * fps)], [0, 1], {
+                    extrapolateLeft: "clamp",
+                    extrapolateRight: "clamp",
+                  })
+                : 0;
+              const easedT = 1 - Math.pow(1 - rawT, 3);
+              const displayNum = Math.round(stat.value * easedT);
+
+              return (
+                <div
+                  key={stat.label}
+                  style={{
+                    padding: "22px 0 20px",
+                    borderTop:
+                      idx === 0
+                        ? "none"
+                        : "1px solid rgba(255, 255, 255, 0.14)",
+                    opacity: isRevealed
+                      ? interpolate(local, [0, Math.round(0.22 * fps)], [0, 1], {
+                          extrapolateLeft: "clamp",
+                          extrapolateRight: "clamp",
+                        })
+                      : 0.25,
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 12,
+                  }}
+                >
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "flex-end",
+                      justifyContent: "space-between",
+                    }}
+                  >
+                    <div>
+                      <div
+                        style={{
+                          fontFamily: FONTS.headline,
+                          fontSize: 44,
+                          color: "#FFFFFF",
+                          letterSpacing: "0.025em",
+                          lineHeight: 1.0,
+                          textTransform: "uppercase",
+                        }}
+                      >
+                        {stat.label}
+                      </div>
+                      {stat.sublabel?.trim() ? (
+                        <div
+                          style={{
+                            fontFamily: FONTS.secondary,
+                            fontSize: 20,
+                            fontWeight: 600,
+                            color: "rgba(255,255,255,0.68)",
+                            marginTop: 4,
+                            letterSpacing: "0.05em",
+                            textTransform: "uppercase",
+                          }}
+                        >
+                          {stat.sublabel}
+                        </div>
+                      ) : null}
+                    </div>
+                    <span
+                      style={{
+                        fontFamily: FONTS.statistics,
+                        fontSize: 66,
+                        fontWeight: 800,
+                        lineHeight: 0.88,
+                        fontVariantNumeric: "tabular-nums",
+                        color: stat.highlight ? COLORS.highlight : stat.accent,
+                        textShadow: `0 6px 20px rgba(0,0,0,0.65), 0 0 18px ${stat.accent}44`,
+                      }}
+                    >
+                      {displayNum}%
+                    </span>
+                  </div>
+                  <div
+                    style={{
+                      width: "100%",
+                      height: 18,
+                      borderRadius: 999,
+                      backgroundColor: "rgba(255, 255, 255, 0.14)",
+                      overflow: "hidden",
+                    }}
+                  >
+                    <div
+                      style={{
+                        height: "100%",
+                        width: `${Math.min(100, Math.max(0, stat.value * easedT))}%`,
+                        borderRadius: 999,
+                        background: `linear-gradient(90deg, ${stat.accent}CC 0%, ${stat.accent} 100%)`,
+                        boxShadow: `0 0 18px ${stat.accent}88`,
+                      }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div
       style={{
@@ -223,19 +421,17 @@ export const PlayerStatsCard: React.FC<PlayerStatsCardProps> = ({
               ? String(Math.round(currentVal))
               : currentVal.toFixed(decimals);
 
-          const barWidth = easedT * 100;
-
           return (
             <div
               key={stat.label}
               style={{
                 height: rowHeight,
-                borderRadius: 20,
+                borderRadius: 22,
                 ...LIQUID_GLASS_CARD_STYLE,
                 border: stat.highlight
-                  ? `2.5px solid ${COLORS.highlight}`
-                  : "1.5px solid rgba(255,255,255,0.24)",
-                padding: hasContributors ? "12px 24px" : "16px 26px",
+                  ? `1.5px solid ${stat.accent}99`
+                  : "1.5px solid rgba(255,255,255,0.18)",
+                padding: hasContributors ? "12px 26px" : "16px 30px",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
@@ -245,42 +441,47 @@ export const PlayerStatsCard: React.FC<PlayerStatsCardProps> = ({
                 backfaceVisibility: "hidden",
               }}
             >
-              {/* Animated bottom progress bar */}
+              <LiquidGlassSheen borderRadius={22} tintColor={`${stat.accent}1A`} />
+
+              {/* Sleek inner left vertical accent bar (anti-glitch) */}
               <div
                 style={{
                   position: "absolute",
                   left: 0,
+                  top: 0,
                   bottom: 0,
-                  height: 6,
-                  width: `${barWidth}%`,
+                  width: 6,
                   backgroundColor: stat.accent,
+                  opacity: rawT,
                 }}
               />
 
-              <div style={{ display: "flex", alignItems: "center", gap: 26 }}>
+              <div
+                style={{
+                  position: "relative",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 28,
+                  paddingLeft: 6,
+                }}
+              >
                 <div
                   style={{
-                    minWidth: hasContributors ? 132 : 146,
-                    height: hasContributors ? 72 : 88,
-                    padding: "0 16px",
-                    borderRadius: 14,
-                    background: stat.highlight
-                      ? "linear-gradient(135deg, #FFD43B 0%, #F59E0B 100%)"
-                      : "linear-gradient(135deg, #DA291C 0%, #991B1B 100%)",
+                    minWidth: hasContributors ? 124 : 138,
                     display: "flex",
-                    alignItems: "center",
+                    alignItems: "baseline",
                     justifyContent: "center",
-                    boxShadow: "0 10px 24px rgba(0,0,0,0.48)",
                   }}
                 >
                   <span
                     style={{
                       fontFamily: FONTS.statistics,
-                      fontSize: hasContributors ? 56 : 66,
+                      fontSize: hasContributors ? 66 : 78,
                       fontWeight: 800,
-                      lineHeight: 1,
+                      lineHeight: 0.92,
                       fontVariantNumeric: "tabular-nums",
-                      color: stat.highlight ? "#08090C" : "#FFFFFF",
+                      color: stat.highlight ? COLORS.highlight : stat.accent,
+                      textShadow: `0 6px 22px rgba(0,0,0,0.68), 0 0 18px ${stat.accent}40`,
                     }}
                   >
                     {displayNum}
@@ -288,13 +489,23 @@ export const PlayerStatsCard: React.FC<PlayerStatsCardProps> = ({
                   </span>
                 </div>
 
+                {/* Crisp vertical hairline divider */}
+                <div
+                  style={{
+                    width: 1.5,
+                    height: 58,
+                    background:
+                      "linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.28) 50%, transparent 100%)",
+                  }}
+                />
+
                 <div>
                   <div
                     style={{
                       fontFamily: FONTS.headline,
-                      fontSize: hasContributors ? 44 : 48,
-                      color: stat.highlight ? COLORS.highlight : "#FFFFFF",
-                      letterSpacing: "0.02em",
+                      fontSize: hasContributors ? 42 : 46,
+                      color: "#FFFFFF",
+                      letterSpacing: "0.025em",
                       lineHeight: 1.02,
                       textTransform: "uppercase",
                     }}
@@ -305,11 +516,12 @@ export const PlayerStatsCard: React.FC<PlayerStatsCardProps> = ({
                     <div
                       style={{
                         fontFamily: FONTS.secondary,
-                        fontSize: 22,
+                        fontSize: 21,
                         fontWeight: 600,
-                        color: COLORS.textMuted,
-                        marginTop: 6,
-                        letterSpacing: "0.03em",
+                        color: "rgba(255,255,255,0.68)",
+                        marginTop: 5,
+                        letterSpacing: "0.04em",
+                        textTransform: "uppercase",
                       }}
                     >
                       {stat.sublabel}

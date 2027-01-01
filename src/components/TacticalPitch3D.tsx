@@ -201,39 +201,41 @@ export const TacticalPitch3D: React.FC<TacticalPitch3DProps> = ({
             >
               <div
                 style={{
-                  width: 46,
-                  height: 46,
+                  width: 58,
+                  height: 58,
                   borderRadius: "50%",
                   backgroundColor: bg,
                   border: "3px solid #FFFFFF",
-                  boxShadow: `0 8px 22px rgba(0,0,0,0.75), 0 0 18px ${bg}`,
+                  boxShadow: `0 10px 26px rgba(0,0,0,0.8), 0 0 18px ${bg}99`,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                   fontFamily: FONTS.statistics,
-                  fontSize: 20,
+                  fontSize: 22,
                   fontWeight: 800,
-                  color: "#FFFFFF",
-                }}
-              >
-                {m.label}
-              </div>
-              <div
-                style={{
-                  padding: "2px 10px",
-                  borderRadius: 6,
-                  backgroundColor: "rgba(8, 9, 12, 0.88)",
-                  border: `1px solid ${bg}`,
-                  fontFamily: FONTS.statistics,
-                  fontSize: 16,
-                  fontWeight: 800,
-                  letterSpacing: "0.08em",
-                  color: "#FFFFFF",
-                  whiteSpace: "nowrap",
-                  textTransform: "uppercase",
+                  letterSpacing: "0.04em",
+                  color: m.status === "concern" ? "#0A0B10" : "#FFFFFF",
                 }}
               >
                 {m.role}
+              </div>
+              <div
+                style={{
+                  padding: "3px 12px",
+                  borderRadius: 8,
+                  backgroundColor: "rgba(8, 9, 12, 0.92)",
+                  border: `1.5px solid ${bg}`,
+                  fontFamily: FONTS.statistics,
+                  fontSize: 18,
+                  fontWeight: 800,
+                  letterSpacing: "0.06em",
+                  color: "#FFFFFF",
+                  whiteSpace: "nowrap",
+                  textTransform: "uppercase",
+                  boxShadow: "0 6px 16px rgba(0,0,0,0.7)",
+                }}
+              >
+                {m.label}
               </div>
             </div>
           );

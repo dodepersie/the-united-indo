@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "2027-01-02-brighton-vs-man-united-preview",
+  "updatedAt": "2027-01-01T03:36:09.494305+00:00",
+  "sources": [
+    {
+      "name": "Premier League Official",
+      "url": "https://www.premierleague.com",
+      "type": "official",
+      "date": "2027-01-01",
+      "notes": "MW19 schedule (Sat 2 Jan 2027, 12:30 GMT / 19:30 WIB), referee Paul Tierney, Amex Stadium, MW18 standings"
+    },
+    {
+      "name": "Brighton & Hove Albion Official",
+      "url": "https://www.brightonandhovealbion.com/media-article/every-word-from-fabian-hurzelers-pre-manchester-united-press-conference",
+      "type": "official",
+      "date": "2026-12-30",
+      "notes": "Fabian Hurzeler pre-Man United presser: Olivier Boscagli available, Lewis Dunk/Kaoru Mitoma/Evan Ferguson out, 2026/27 squad portraits"
+    },
+    {
+      "name": "Manchester United Official (ManUtd.com)",
+      "url": "https://www.manutd.com",
+      "type": "official",
+      "date": "2026-12-31",
+      "notes": "Pochettino reaction & January transfer presser, Bruno-Rashford 15th assist club record, official 2026/27 studio portraits"
+    },
+    {
+      "name": "Opta / FotMob / FootyStats / Statz.ai",
+      "url": "https://www.fotmob.com",
+      "type": "stats",
+      "date": "2027-01-01",
+      "notes": "Brighton 34 pts (37 GF, 12 GA, +25; 6W-1D-1L home); Man United 17 pts (25 GF, 35 GA, -10; 0W-3D-6L away); H2H last 5 (Brighton 3-2 Man United)"
+    },
+    {
+      "name": "Sports Mole / Evening Standard / The Stats Zone",
+      "url": "https://www.standard.co.uk",
+      "type": "press",
+      "date": "2027-01-01",
+      "notes": "Andrey Santos 1-match ban (5th yellow), Bruno Fernandes 4 yellows watch, Mount/Ugarte injured, De Ligt/Cunha doubtful, predicted 4-2-3-1 XIs"
+    },
+    {
+      "name": "Stats Insider",
+      "url": "https://www.statsinsider.com.au",
+      "type": "model",
+      "date": "2027-01-01",
+      "notes": "Win probability model: Brighton 50%, Man United 28%, Draw 22%"
+    },
+    {
+      "name": "The Guardian",
+      "url": "https://www.theguardian.com/football/2026/may/24/brighton-manchester-united-premier-league-match-report",
+      "type": "press-photo",
+      "date": "2026-05-24",
+      "notes": "Authentic unwatermarked match photo from Brighton 0-3 Man United (May 24, 2026)"
+    }
+  ]
+}

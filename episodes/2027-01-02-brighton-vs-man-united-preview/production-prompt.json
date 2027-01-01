@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "2027-01-02-brighton-vs-man-united-preview",
+  "createdAt": "2027-01-01T03:36:09.494305+00:00",
+  "mode": "AUTO_PRODUCTION",
+  "topicType": "match-preview",
+  "userPrompt": "Gunakan skill /the-united-indo dan edit video prematch Brighton vs Man United ini. Tampilkan preview nya dulu sebelum render",
+  "narrationFile": "episodes/2027-01-02-brighton-vs-man-united-preview/voiceover.wav",
+  "durationMs": 126190,
+  "fps": 120
+}

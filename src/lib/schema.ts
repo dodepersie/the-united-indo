@@ -176,6 +176,7 @@ export type PlayerCardData = {
   readonly goals?: number;
   readonly assists?: number;
   readonly yellowCard?: boolean;
+  readonly injured?: boolean;
 };
 
 export type PlayerRatingData = {
@@ -435,6 +436,8 @@ export type MatchFixtureScene = BaseSceneConfig & {
   readonly kickoffWib: string;
   readonly venue: string;
   readonly secondaryFixture?: SecondaryFixtureConfig;
+  readonly bottomLabel?: string;
+  readonly bottomPhoto?: string;
   readonly bottomQuestion?: string;
 };
 

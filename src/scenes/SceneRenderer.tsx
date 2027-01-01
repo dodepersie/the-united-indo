@@ -263,10 +263,14 @@ const HeroStoryView: React.FC<{ readonly scene: HeroStoryScene }> = ({
               data-hs-alert
               style={{
                 width: "100%",
-                padding: "18px 28px 26px",
+                padding: "16px 28px 24px",
                 background:
-                  "linear-gradient(180deg, #0A0B10 0%, rgba(16, 10, 14, 0.99) 100%)",
-                textAlign: "left",
+                  "linear-gradient(180deg, rgba(10, 11, 16, 0.94) 0%, rgba(16, 14, 22, 0.98) 100%)",
+                textAlign: "center",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                gap: 6,
                 opacity: 0,
                 backfaceVisibility: "hidden",
                 willChange: "transform, opacity",
@@ -276,12 +280,11 @@ const HeroStoryView: React.FC<{ readonly scene: HeroStoryScene }> = ({
                 <div
                   style={{
                     fontFamily: FONTS.statistics,
-                    fontSize: 24,
+                    fontSize: 23,
                     fontWeight: 800,
-                    letterSpacing: "0.16em",
+                    letterSpacing: "0.18em",
                     color: COLORS.highlight,
                     textTransform: "uppercase",
-                    marginBottom: 6,
                     lineHeight: 1.05,
                   }}
                 >
@@ -291,12 +294,13 @@ const HeroStoryView: React.FC<{ readonly scene: HeroStoryScene }> = ({
               <div
                 style={{
                   fontFamily: FONTS.headline,
-                  fontSize: 52,
+                  fontSize: scene.alertBanner.title.length >= 30 ? 40 : 48,
                   lineHeight: 1.04,
                   color: "#FFFFFF",
                   letterSpacing: "0.02em",
                   textTransform: "uppercase",
                   textShadow: "0 8px 24px rgba(0, 0, 0, 0.9)",
+                  whiteSpace: "nowrap",
                 }}
               >
                 {scene.alertBanner.title}
@@ -687,26 +691,82 @@ const MatchFixtureView: React.FC<{ readonly scene: MatchFixtureScene }> = ({
       {scene.bottomQuestion ? (
         <div
           style={{
+            position: "relative",
+            overflow: "hidden",
             width: 900,
-            padding: "20px 28px",
-            borderRadius: 20,
-            backgroundColor: "rgba(10, 12, 18, 0.92)",
-            border: `2px solid ${COLORS.highlight}`,
-            textAlign: "center",
-            boxShadow: "0 18px 46px rgba(0, 0, 0, 0.78)",
+            padding: scene.bottomPhoto ? "16px 28px" : "20px 28px",
+            borderRadius: 24,
+            ...LIQUID_GLASS_CARD_STYLE,
+            border: "1.5px solid rgba(255, 255, 255, 0.24)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: scene.bottomPhoto ? "flex-start" : "center",
+            gap: 22,
+            backfaceVisibility: "hidden",
           }}
         >
+          <LiquidGlassSheen borderRadius={24} tintColor="rgba(255, 212, 59, 0.14)" />
+          {scene.bottomPhoto ? (
+            <div
+              style={{
+                position: "relative",
+                width: 92,
+                height: 92,
+                borderRadius: 16,
+                overflow: "hidden",
+                flexShrink: 0,
+                border: "2px solid rgba(255, 255, 255, 0.34)",
+                boxShadow: "0 10px 26px rgba(0, 0, 0, 0.58)",
+              }}
+            >
+              <Img
+                src={resolveAsset(scene.bottomPhoto)}
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                  objectPosition: "50% 24%",
+                }}
+              />
+            </div>
+          ) : null}
           <div
             style={{
-              fontFamily: FONTS.headline,
-              fontSize: 48,
-              color: COLORS.highlight,
-              letterSpacing: "0.025em",
-              lineHeight: 1.05,
-              textTransform: "uppercase",
+              position: "relative",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: scene.bottomPhoto ? "flex-start" : "center",
+              gap: 10,
             }}
           >
-            {scene.bottomQuestion}
+            {scene.bottomLabel?.trim() ? (
+              <div
+                style={{
+                  fontFamily: FONTS.statistics,
+                  fontSize: 21,
+                  fontWeight: 800,
+                  letterSpacing: "0.18em",
+                  color: "rgba(255, 255, 255, 0.72)",
+                  textTransform: "uppercase",
+                  lineHeight: 1.05,
+                }}
+              >
+                {scene.bottomLabel}
+              </div>
+            ) : null}
+            <div
+              style={{
+                fontFamily: FONTS.headline,
+                fontSize: 46,
+                color: COLORS.highlight,
+                letterSpacing: "0.025em",
+                lineHeight: 1.02,
+                textTransform: "uppercase",
+                textShadow: "0 4px 16px rgba(0, 0, 0, 0.65)",
+              }}
+            >
+              {scene.bottomQuestion}
+            </div>
           </div>
         </div>
       ) : null}
